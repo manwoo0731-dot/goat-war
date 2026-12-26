@@ -84,25 +84,32 @@ html[lang="ar"] body,html[lang="hi"] body{line-height:1.5}
 html[lang="ar"] *,html[lang="hi"] *{letter-spacing:0 !important}
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);overflow-x:hidden}
-@supports (overflow-x:clip){html,body{overflow-x:clip}} /* clip keeps position:sticky search/filters working while still preventing sideways scroll */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden}
+/* Only <html> carries the horizontal clip — its value propagates to the viewport, so the page never scrolls
+   sideways while position:sticky still works. Putting overflow-x on <body> as well (or on body alone) makes
+   <body> a second scroll container on Android Chrome; keep body overflow visible. */
+@supports (overflow-x:clip){html{overflow-x:clip}}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
 body{
   font-family:var(--font-body);font-size:15px;line-height:1.45;
   font-weight:500;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;
   min-height:100vh;min-height:100dvh;
   padding-bottom:calc(128px + env(safe-area-inset-bottom));
-  background:
-    radial-gradient(1100px 500px at 50% -8%, rgba(255,225,77,.11), transparent 62%),
-    radial-gradient(800px 440px at 102% 0%, rgba(255,110,70,.09), transparent 60%),
-    var(--bg);
-  background-attachment:fixed;
+  background:var(--bg);
   -webkit-tap-highlight-color:transparent;
 }
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1.4px);
   background-size:8px 8px;opacity:.6;
+}
+/* ambient glow used to be background-attachment:fixed on body — that is broken/janky on Android Chrome
+   (fixed backgrounds are not composited there), so the glows live on their own fixed layer instead. */
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(1100px 500px at 50% -8%, rgba(255,225,77,.11), transparent 62%),
+    radial-gradient(800px 440px at 102% 0%, rgba(255,110,70,.09), transparent 60%);
 }
 .app{position:relative;z-index:1}
 button{font-family:inherit;touch-action:manipulation}
@@ -272,7 +279,7 @@ button{font-family:inherit;touch-action:manipulation}
 @media (min-width:1000px){ .zero-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
 
 /* ---------- log ---------- */
-.log{list-style:none;margin:0;padding:0 12px 8px;display:flex;flex-direction:column;gap:0;max-height:262px;overflow-y:auto;overscroll-behavior:contain}
+.log{list-style:none;margin:0;padding:0 12px 8px;display:flex;flex-direction:column;gap:0;max-height:262px;overflow-y:auto} /* no overscroll-behavior:contain — it swallowed the page's swipe-back-up on Android Chrome */
 .log li{display:flex;align-items:center;gap:8px;min-height:28px;padding:3px 0;font:600 13.5px/1.35 var(--font-body);color:var(--ink-2);border-bottom:1px dashed rgba(255,255,255,.07)}
 .log li:last-child{border-bottom:0}
 .log .dot{width:8px;height:8px;border-radius:2px;flex:none}
@@ -284,7 +291,11 @@ button{font-family:inherit;touch-action:manipulation}
 .log-empty{color:var(--muted);font:600 13px var(--font-body);display:block;padding:6px 0}
 
 /* ---------- leaderboard ---------- */
-.board-scroll{overflow-x:hidden;overscroll-behavior:contain}
+.board-scroll{overflow-x:clip}
+@supports not (overflow-x:clip){.board-scroll{overflow-x:hidden}}
+/* (was: overflow-x:hidden + overscroll-behavior:contain → the wrapper became a non-scrolling scroll container
+   that ate every upward swipe over the 4000px leaderboard. Clip does not create a scroll container and the
+   contained-overscroll is gone, so touch scroll chains back to the page.) */
 .board{width:100%;border-collapse:collapse;table-layout:fixed}
 .board col.c-rk{width:32px}
 .board col.c-am{width:58px}
@@ -3719,16 +3730,21 @@ function openArtistModal(id){
   if(el.amPioNote){ el.amPioNote.value = ''; el.amPioNote.classList.remove('bad'); }
   if(el.amPioErr) el.amPioErr.textContent = '';
   openModal(el.artistModal);
+  navPushModal('artist', navArtistUrl(a.id));
   updateArtistModal(computeRanking(), totalPool());
 }
-function closeArtistModal(){
+function hideArtistModal(){
   modalId = null;
   closeModal(el.artistModal);
+}
+function closeArtistModal(){
+  if(el.artistModal.hidden){ modalId = null; return; }
+  navCloseModal(hideArtistModal);
 }
 function updateArtistModal(ranked, total){
   if(modalId === null || el.artistModal.hidden) return;
   const a = state.byId.get(modalId);
-  if(!a){ closeArtistModal(); return; }
+  if(!a){ hideArtistModal(); return; }
   const t = T();
   if(!ranked){ ranked = computeRanking(); total = totalPool(); }
   const rank = ranked.findIndex(function(x){ return x.id === a.id; }) + 1;
@@ -3781,8 +3797,8 @@ function updateArtistModal(ranked, total){
 
 /* ---------- ?artist=<slug|name> deep link (shared battle links) ---------- */
 function resolveDeepLinkArtist(){
-  let v = '';
-  try{ v = new URLSearchParams(location.search).get('artist') || ''; }catch(e){ v = ''; }
+  let v = navBootArtist || '';
+  if(!v){ try{ v = new URLSearchParams(location.search).get('artist') || ''; }catch(e){ v = ''; } }
   v = String(v).trim();
   if(!v) return null;
   const low = v.toLowerCase();
@@ -3800,7 +3816,11 @@ function resolveDeepLinkArtist(){
 }
 function applyDeepLink(){
   const a = resolveDeepLinkArtist();
-  if(!a) return false;
+  if(!a){
+    /* unknown slug — put the original URL back so nothing looks broken */
+    if(navBootArtist){ try{ history.replaceState({ awNav: 'base' }, '', navBootHref); }catch(e){} }
+    return false;
+  }
   state.view = 'artists';
   state.region = '';
   state.filter = 'ALL';
@@ -4339,10 +4359,14 @@ function setAddManual(open){
     el.nameInput.classList.remove('warn', 'bad');
   }
 }
-function closeAddModal(){
+function hideAddModal(){
   if(addLive.timer){ clearTimeout(addLive.timer); addLive.timer = null; }
   addLive.seq++;
   closeModal(el.addModal);
+}
+function closeAddModal(){
+  if(el.addModal.hidden) return;
+  navCloseModal(hideAddModal);
 }
 
 function addCustomArtist(name, color, cat, isLive, ids, region){
@@ -4389,6 +4413,7 @@ function addCustomArtist(name, color, cat, isLive, ids, region){
   }
   Sound.vote(1, 1);
   toast('', '✨', T().toastAdded(name), '', 2400);
+  navSync();
   return a;
 }
 
@@ -4754,6 +4779,141 @@ function addLiveArtist(item){
 /* ---------- modals ---------- */
 function openModal(m){ m.hidden = false; }
 function closeModal(m){ m.hidden = true; }
+function hideShareModal(){ closeModal(el.shareOverlay); }
+function closeShareModal(){
+  if(el.shareOverlay.hidden) return;
+  navCloseModal(hideShareModal);
+}
+function openResetModal(){
+  openModal(el.resetModal);
+  navPushModal('reset', navArtistUrl(null));
+}
+function hideResetModal(){ closeModal(el.resetModal); }
+function closeResetModal(){
+  if(el.resetModal.hidden) return;
+  navCloseModal(hideResetModal);
+}
+
+/* ============================================================
+   BACK BUTTON / HISTORY LAYERS (Android back gesture + browser Back)
+   History stack: base (clean arena) → layer (category / region / search / REGIONS view)
+   → modal (artist boost · add artist · share card · reset).
+   One entry per layer: switching between filter chips replaces the layer in place, so a
+   single Back returns to the clean arena instead of stepping through every chip.
+   ============================================================ */
+let navBootArtist = '';
+let navBootHref = '';
+let navClosing = false;
+
+function navCur(){
+  try{ return (history.state && history.state.awNav) || 'base'; }catch(e){ return 'base'; }
+}
+function navArtistUrl(id){
+  try{
+    const u = new URL(location.href);
+    if(id) u.searchParams.set('artist', id);
+    else u.searchParams.delete('artist');
+    return u.pathname + (u.search || '') + (u.hash || '');
+  }catch(e){ return location.href; }
+}
+function navUrlCleanArtist(){ return navArtistUrl(null); }
+function navInitBase(){
+  try{
+    navBootHref = location.href;
+    const u = new URL(location.href);
+    navBootArtist = u.searchParams.get('artist') || '';
+    u.searchParams.delete('artist');
+    const clean = u.pathname + (u.search || '') + (u.hash || '');
+    history.replaceState({ awNav: 'base' }, '', clean);
+  }catch(e){
+    navBootArtist = '';
+    try{ history.replaceState({ awNav: 'base' }, '', location.href); }catch(e2){}
+  }
+}
+function navLayerActive(){
+  return state.filter !== 'ALL' || !!state.region || state.view === 'regions' || !!String(state.q || '').trim();
+}
+function anyModalOpen(){
+  return !el.artistModal.hidden || !el.addModal.hidden || !el.shareOverlay.hidden || !el.resetModal.hidden;
+}
+function navPushModal(kind, url){
+  try{
+    const s = history.state;
+    const cur = (s && s.awNav) || 'base';
+    const target = url || location.href;
+    if(cur === 'modal'){
+      /* a modal is already on top (e.g. Add → existing artist) — swap it in place */
+      history.replaceState({ awNav: 'modal', modal: kind, from: (s && s.from) || 'base' }, '', target);
+    } else {
+      history.pushState({ awNav: 'modal', modal: kind, from: cur }, '', target);
+    }
+  }catch(e){}
+}
+function navSync(){
+  try{
+    const cur = navCur();
+    if(anyModalOpen()) return;                 /* navPushModal already owns the entry */
+    const active = navLayerActive();
+    if(cur === 'modal'){
+      /* modal closed programmatically (submitAdd · useExistingArtist …) */
+      history.replaceState({ awNav: active ? 'layer' : 'base' }, '', navUrlCleanArtist());
+      return;
+    }
+    if(active && cur === 'base') history.pushState({ awNav: 'layer' }, '', location.href);
+    else if(!active && cur === 'layer') history.back();
+  }catch(e){}
+}
+function navResetToBase(){
+  try{
+    const s = history.state;
+    if(!s || s.awNav === 'base') return;
+    if(s.awNav === 'layer'){ history.back(); return; }
+    if(s.awNav === 'modal') history.go(-((s.from === 'layer') ? 2 : 1));
+  }catch(e){}
+}
+function navCloseModal(hide){
+  if(navClosing) return;
+  try{
+    if(navCur() === 'modal'){
+      navClosing = true;
+      try{ history.back(); }catch(e){ navClosing = false; hide(); }
+      setTimeout(function(){ navClosing = false; }, 500);
+      return;
+    }
+  }catch(e){}
+  hide();
+}
+function navResetArena(){
+  state.filter = 'ALL'; LS.sset('goatwar.filter', 'ALL');
+  state.region = ''; LS.sset('goatwar.region', '');
+  state.view = 'artists'; LS.sset('goatwar.view', 'artists');
+  state.q = ''; el.q.value = ''; LS.sset('goatwar.q', '');
+  cancelLive();
+  render();
+}
+function hideAllModalsSilent(){
+  hideArtistModal();
+  hideAddModal();
+  hideShareModal();
+  hideResetModal();
+  try{
+    const a = document.activeElement;
+    if(a && a.closest && a.closest('.modal-back')) a.blur();
+  }catch(e){}
+}
+function onNavPopState(e){
+  navClosing = false;
+  const dest = (e.state && e.state.awNav) || 'base';
+  if(dest === 'modal') return;            /* forward into a modal entry — leave the page as is */
+  const hadModal = anyModalOpen();
+  if(hadModal) hideAllModalsSilent();
+  if(dest === 'base'){
+    if(navLayerActive()) navResetArena();
+  } else if(dest === 'layer'){
+    if(!hadModal) navResetArena();       /* stacked duplicate layer → collapse to the arena */
+  }
+}
+window.addEventListener('popstate', onNavPopState);
 
 function buildSwatches(){
   el.swatches.innerHTML = PALETTE.map(function(c){
@@ -4859,13 +5019,14 @@ function useExistingArtist(a){
   pendingLiveItem = null;
   addLive.selected = null;
   addLive.pickedBy = '';
-  closeAddModal();
+  hideAddModal();
   cancelLive();
   state.filter = 'ALL'; LS.sset('goatwar.filter', 'ALL');
   state.region = ''; LS.sset('goatwar.region', '');
   state.q = a.name; el.q.value = a.name; LS.sset('goatwar.q', a.name);
   state.lastHit = a.id;
   render();
+  navSync();
   openArtistModal(a.id);
   Sound.tick();
   try{
@@ -4919,6 +5080,7 @@ function openAddModal(prefill, opts){
   renderAddResults();
   refreshDupCheck();
   openModal(el.addModal);
+  navPushModal('add', navArtistUrl(null));
   if(opts.liveItem){
     const dup = findPossibleDuplicate(opts.liveItem.name, opts.liveItem);
     if(dup) showDupUI(dup, { from: 'card' });
@@ -4975,7 +5137,8 @@ function submitAdd(){
   pendingLiveItem = null;
   addLive.selected = null;
   addLive.pickedBy = '';
-  closeAddModal();
+  hideAddModal();
+  navSync();
   Sound.tick();
 }
 
@@ -5006,7 +5169,8 @@ function doReset(){
   render();
   toast('', '↺', T().toastReset, '', 2400);
   Sound.tick();
-  closeModal(el.resetModal);
+  hideResetModal();
+  navResetToBase();
 }
 
 /* ---------- share poster ---------- */
@@ -5076,6 +5240,7 @@ function openShare(){
   const total = totalPool();
   if(total <= 0){ toast('', '👑', T().posterZero, '', 2600); return; }
   el.shareOverlay.hidden = false;
+  navPushModal('share', navArtistUrl(null));
   buildPoster(ranked, total);
 }
 
@@ -5244,6 +5409,7 @@ function bindEvents(){
     LS.sset('goatwar.q', state.q);
     render();
     scheduleLive(state.q);
+    navSync();
   });
   el.qClear.addEventListener('click', function(){
     state.q = '';
@@ -5251,6 +5417,7 @@ function bindEvents(){
     LS.sset('goatwar.q', '');
     cancelLive();
     render();
+    navSync();
     try{ el.q.focus(); }catch(e){}
   });
   el.apiList.addEventListener('click', function(e){
@@ -5266,6 +5433,7 @@ function bindEvents(){
     LS.sset('goatwar.filter', state.filter);
     Sound.tick();
     render();
+    navSync();
   });
   el.chips.addEventListener('click', function(e){
     const b = e.target.closest('.chip');
@@ -5304,11 +5472,13 @@ function bindEvents(){
     LS.sset('goatwar.view', state.view);
     Sound.tick();
     render();
+    navSync();
   });
   el.regionChip.addEventListener('click', function(){
     state.region = '';
     LS.sset('goatwar.region', '');
     render();
+    navSync();
   });
   el.regionList.addEventListener('click', function(e){
     const b = e.target.closest('.region-row');
@@ -5319,6 +5489,7 @@ function bindEvents(){
     LS.sset('goatwar.view', 'artists');
     Sound.tick();
     render();
+    navSync();
     try{ el.boardPanel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(err){ try{ el.boardPanel.scrollIntoView(); }catch(e2){} }
   });
   el.amBoost.addEventListener('click', function(e){
@@ -5437,22 +5608,22 @@ function bindEvents(){
   });
   el.addModal.addEventListener('click', function(e){ if(e.target === el.addModal) closeAddModal(); });
 
-  el.resetBtn.addEventListener('click', function(){ openModal(el.resetModal); });
-  el.resetCancel.addEventListener('click', function(){ closeModal(el.resetModal); });
+  el.resetBtn.addEventListener('click', openResetModal);
+  el.resetCancel.addEventListener('click', closeResetModal);
   el.resetOk.addEventListener('click', doReset);
-  el.resetModal.addEventListener('click', function(e){ if(e.target === el.resetModal) closeModal(el.resetModal); });
+  el.resetModal.addEventListener('click', function(e){ if(e.target === el.resetModal) closeResetModal(); });
 
   el.shareBtn.addEventListener('click', openShare);
-  el.posterClose.addEventListener('click', function(){ closeModal(el.shareOverlay); });
-  el.shareOverlay.addEventListener('click', function(e){ if(e.target === el.shareOverlay) closeModal(el.shareOverlay); });
+  el.posterClose.addEventListener('click', closeShareModal);
+  el.shareOverlay.addEventListener('click', function(e){ if(e.target === el.shareOverlay) closeShareModal(); });
   el.posterSave.addEventListener('click', savePosterPng);
 
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
       if(!el.addModal.hidden) closeAddModal();
-      if(!el.resetModal.hidden) closeModal(el.resetModal);
+      if(!el.resetModal.hidden) closeResetModal();
       if(!el.artistModal.hidden) closeArtistModal();
-      if(!el.shareOverlay.hidden) closeModal(el.shareOverlay);
+      if(!el.shareOverlay.hidden) closeShareModal();
     }
   });
 
@@ -5484,13 +5655,14 @@ function setLang(lang){
   LS.set('goatwar.lang', lang);
   try{
     const u = new URL(location.href);
-    if(u.searchParams.has('lang')){ u.searchParams.set('lang', lang); history.replaceState(null, '', u.toString()); }
+    if(u.searchParams.has('lang')){ u.searchParams.set('lang', lang); history.replaceState(history.state, '', u.toString()); }
   }catch(e){}
   Sound.tick();
   render();
 }
 
 /* ---------- init ---------- */
+navInitBase();              // normalize the landing URL into the base history entry (keeps ?artist= for the deep link)
 loadArtists();
 buildFilters();
 buildChips();
@@ -5504,6 +5676,7 @@ updateSeasonBadge();
 setInterval(updateSeasonBadge, 30000);
 applyDeepLink();          // ?artist=<slug> — open the shared artist's boost/share modal
 if(state.q && state.q.trim().length >= 2) scheduleLive(state.q);
+navSync();                // a filter restored from sessionStorage still needs its one layer entry
 
 // shared text-safety validator — also ready for the future 60-char cheer message at checkout
 window.validateUserText = validateUserText;
