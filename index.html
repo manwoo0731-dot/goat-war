@@ -150,7 +150,10 @@ button{font-family:inherit;touch-action:manipulation}
 .stat .krw{font:700 12.5px var(--font-body);font-style:normal;color:var(--ink-2);white-space:nowrap}
 
 @media (max-width:480px){
-  .brand h1{font-size:20px}
+  .hdr{gap:8px 8px}
+  .brand{gap:7px}
+  .brand-ico{width:26px;height:26px}
+  .brand h1{font-size:18.5px}
   .brand-sub{font-size:11px;letter-spacing:.06em}
   .brand-sub2{display:none}
   .live-badge{height:26px;padding:0 9px;font-size:12px}
@@ -159,10 +162,12 @@ button{font-family:inherit;touch-action:manipulation}
   .stat .v{font-size:20px}
   .stat.leader .v{font-size:19px}
   .stat.leader .v #leaderAmt{font-size:16px}
-  .langsel{padding:0 20px 0 8px}
-  .langsel select{max-width:96px;font-size:12.5px}
-  .langsel .globe{font-size:14px}
-  [dir="rtl"] .langsel{padding:0 8px 0 20px}
+  .langsel{padding:0 18px 0 6px}
+  .langsel select{max-width:86px;font-size:12px}
+  .langsel .globe{font-size:13px}
+  .langsel::after{right:7px}
+  [dir="rtl"] .langsel{padding:0 6px 0 18px}
+  [dir="rtl"] .langsel::after{left:7px}
 }
 
 /* ---------- sticky controls ---------- */
