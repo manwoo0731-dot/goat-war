@@ -36,9 +36,11 @@ adds territory to an artist and pushes the ranking in real time. The first $1 cl
   India·South Asia, Southeast Asia, Middle East, Africa, Global), shows the top 3 artists per region, and clicking a
   region filters the artist board (`REGION · KOREA ✕` chip clears it). Custom / live-API artists fall back to GLOBAL.
 - **$0 start — zero-champion arena** — every artist begins at $0. Until the first $1 the arena shows a
-  “NO CHAMPION YET — Tap any artist below to claim #1 with $1!” panel with 12 one-tap claim tiles
-  (Michael Jackson · BTS · Taylor Swift · Queen · BLACKPINK · Lim Young-woong · The Beatles · IU · Adele ·
-  Elvis Presley · Bruno Mars · Drake). The first $1 switches immediately to the squarified treemap and fills
+  “NO CHAMPION YET — Tap any artist below to claim #1 with $1!” panel with 20 one-tap claim tiles
+  (Global All-Star lineup: Michael Jackson · BTS · Bad Bunny · Arijit Singh · Amr Diab · Burna Boy ·
+  Anitta · YOASOBI · Jay Chou · Queen · Sơn Tùng M-TP · Taylor Swift · BLACKPINK · Shakira · Tarkan ·
+  Diljit Dosanjh · Stromae · Fairuz · Fujii Kaze · Wizkid) laid out 4×5 on desktop and stretched to fill
+  the arena frame. The first $1 switches immediately to the squarified treemap and fills
   100% of the arena; after that territory splits proportionally (e.g. $5 vs $1 → 83.3% / 16.7%).
   In the all-$0 state the board shows `$0`, share `—` and `CLAIM #1` instead of `+$0`.
 - **Readable typography** — Inter (700–900, `tabular-nums`) for Latin titles and numbers, Pretendard
