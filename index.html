@@ -2327,11 +2327,44 @@ function loadArtists(){
   state.rankOrder = [];
 }
 
-/* popular quick-claim suggestions shown in the zero-start arena */
-const POPULAR_IDS = ['michael-jackson','bts','taylor-swift','queen','blackpink','lim-young-woong','the-beatles','iu','adele','elvis-presley','bruno-mars','drake'];
-function popArtists(){
+/* zero-start GLOBAL ALL-STAR spotlight — one icon per major world region,
+   ordered so every row on the 2 / 3 / 4-column zero-state grid reads worldwide */
+const GLOBAL_SPOTLIGHT_NAMES = [
+  'Michael Jackson',   /* USA · Legend */
+  'BTS',               /* Korea */
+  'Bad Bunny',         /* Latin America */
+  'Arijit Singh',      /* India */
+  'Amr Diab',          /* Middle East / Arab */
+  'Burna Boy',         /* Africa */
+  'Anitta',            /* Brazil */
+  'YOASOBI',           /* Japan */
+  'Jay Chou',          /* Greater China */
+  'Queen',             /* UK / Europe */
+  'Sơn Tùng M-TP',     /* Southeast Asia / Vietnam */
+  'Taylor Swift',      /* Global Pop */
+  'BLACKPINK',         /* Korea */
+  'Shakira',           /* Colombia / Latin */
+  'Tarkan',            /* Turkey */
+  'Diljit Dosanjh',    /* India */
+  'Stromae',           /* France / Belgium */
+  'Fairuz',            /* Lebanon / Arab */
+  'Fujii Kaze',        /* Japan */
+  'Wizkid'             /* Nigeria / Africa */
+];
+const ZERO_TILE_LIMIT = 12;
+function spotlightArtists(){
+  const byName = new Map();
+  for(const a of state.artists){ if(!byName.has(a.name)) byName.set(a.name, a); }
   const out = [];
-  for(const id of POPULAR_IDS){ const a = state.byId.get(id); if(a) out.push(a); }
+  for(const nm of GLOBAL_SPOTLIGHT_NAMES){
+    const a = byName.get(nm);
+    if(a && out.indexOf(a) === -1) out.push(a);
+  }
+  /* safety pad if a curated name is ever removed from the roster */
+  for(const a of state.artists){
+    if(out.length >= ZERO_TILE_LIMIT) break;
+    if(out.indexOf(a) === -1) out.push(a);
+  }
   return out;
 }
 
@@ -2578,7 +2611,8 @@ function renderArena(view, ranked, rankOf, total){
     const whole = total === 0 && view.length === state.artists.length;
     el.zeroTitle.textContent = whole ? t.zeroTitle : t.zeroViewTitle;
     el.zeroSub.textContent = whole ? t.zeroSub : t.zeroViewSub;
-    const list = (view.length < state.artists.length ? view : popArtists()).slice(0, 12);
+    /* whole-pool $0 arena → curated Global All-Star lineup; a filtered/search view keeps its own matching artists */
+    const list = (whole ? spotlightArtists() : view).slice(0, ZERO_TILE_LIMIT);
     let zhtml = '';
     for(const a of list){
       const aliasNow = aliasFor(a);
