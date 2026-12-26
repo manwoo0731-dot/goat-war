@@ -1,32 +1,34 @@
 <!doctype html>
-<html lang="en" data-wide>
+<html lang="en" data-wide translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="google" content="notranslate">
+<meta name="robots" content="notranslate">
 <meta name="theme-color" content="#0B0D12">
-<meta name="description" content="GOAT WAR — Who Is The GOAT? $1 = 1 territory. 250+ artists in one live arena, plus live search for any artist in the world. Demo only: names as text + color blocks, no photos, no logos, no payments.">
+<meta name="description" content="ARTIST WARS — Who Is The GOAT? $1 = 1 territory. 250+ artists in one live arena, plus live search for any artist in the world. Demo only: names as text + color blocks, no photos, no logos, no payments.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="GOAT WAR">
-<meta property="og:url" content="https://manwoo0731-dot.github.io/goat-war/">
-<meta property="og:title" content="GOAT WAR — Who Is The GOAT?">
+<meta property="og:site_name" content="ARTIST WARS">
+<meta property="og:url" content="https://artistwars.com/">
+<meta property="og:title" content="ARTIST WARS — Who Is The GOAT?">
 <meta property="og:description" content="$1 = 1 territory. 250+ artists in one live arena — search any artist in the world and tap to join at $1. Demo only · No photos, no logos, no payments.">
-<meta property="og:image" content="https://manwoo0731-dot.github.io/goat-war/og-image.png">
+<meta property="og:image" content="https://artistwars.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="GOAT WAR — Who Is The GOAT?">
+<meta property="og:image:alt" content="ARTIST WARS — Who Is The GOAT?">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GOAT WAR — Who Is The GOAT?">
+<meta name="twitter:title" content="ARTIST WARS — Who Is The GOAT?">
 <meta name="twitter:description" content="$1 = 1 territory. 250+ artists in one live arena — search any artist in the world and tap to join at $1.">
-<meta name="twitter:image" content="https://manwoo0731-dot.github.io/goat-war/og-image.png">
+<meta name="twitter:image" content="https://artistwars.com/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D12'/%3E%3Cpath d='M12 46h40l4-26-12 9-8-17-8 17-12-9z' fill='%23FFE14D'/%3E%3Crect x='12' y='48' width='40' height='6' rx='2' fill='%23FFE14D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Black+Han+Sans&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<title>GOAT WAR — Who Is The GOAT?</title>
+<title>ARTIST WARS — Who Is The GOAT?</title>
 <style>
 /* ==========================================================================
    OWN LOOK — 이 화면의 물성 (skills/mini-app/references/own-look.md)
@@ -42,9 +44,10 @@
    고른 것: 1) 스타디움 LED 전광판. '영토 전쟁'은 화면 자체가 실시간으로 색이
    부딪히며 판도를 바꾸는 것이 전부라 바탕을 아레나 블랙 #0B0D12 로 두고, 8px LED
    점격자 + 상단 스포트라이트 위에 컬러 블록 아레나, 모노 숫자, 앰버(#FFE14D) 전광
-   강조를 올린다. 제목 Black Han Sans·Barlow Condensed, 숫자/티커 JetBrains Mono,
-   본문 Pretendard. 모든 텍스트는 4.5:1 이상 대비(블록 위 글자는 색의 명도를 계산해
-   검정/흰색을 고르고, 애매하면 어두운 판을 깐다).
+   강조를 올린다. 제목·숫자는 Inter(700~800, tabular-nums), 한글 본문은 Pretendard
+   Variable + Noto Sans KR, 일본어·중국어·아랍어·힌디어는 Noto Sans JP/SC/Arabic/
+   Devanagari. 모든 텍스트는 4.5:1 이상 대비(블록 위 글자는 색의 명도를 계산해
+   검정/흰색을 고르고, 애매하면 어두운 판을 깐다). 번지는 text-shadow 는 쓰지 않는다.
    배치: 폰 세로는 세로 스택(상태→검색·필터 고정→아레나→로그→리더보드→하단 투표 독),
    1000px~ 에서는 좌측 아레나(고정) + 우측 전투 로그·리더보드 2단(<html data-wide>).
    ========================================================================== */
@@ -55,27 +58,36 @@
   --panel:#11141D;
   --line:rgba(255,255,255,.10);
   --line-2:rgba(255,255,255,.19);
-  --ink:#F5F7FA;
-  --ink-2:#CBD3E0;
-  --muted:#98A4B8;
+  --ink:#F7F9FC;
+  --ink-2:#D6DDE9;
+  --muted:#B6BED2;
   --accent:#FFE14D;
   --accent-ink:#0B0D12;
   --hot:#FF7A4D;
   --live:#2FE86B;
   --danger:#FF6B6B;
-  --font-title:'Black Han Sans','Barlow Condensed',sans-serif;
-  --font-board:'Barlow Condensed','Black Han Sans','Pretendard',sans-serif;
-  --font-mono:'JetBrains Mono','Barlow Condensed',ui-monospace,monospace;
-  --font-body:'Pretendard Variable','Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+  --font-title:'Inter','Pretendard Variable','Pretendard','Noto Sans KR','Noto Sans SC','Noto Sans JP','Noto Sans Arabic','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-board:'Inter','Pretendard Variable','Pretendard','Noto Sans KR','Noto Sans SC','Noto Sans JP','Noto Sans Arabic','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'Inter','Pretendard Variable','Pretendard','Noto Sans KR','Noto Sans SC','Noto Sans JP','Noto Sans Arabic','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-body:'Pretendard Variable','Pretendard','Inter','Noto Sans KR','Noto Sans SC','Noto Sans JP','Noto Sans Arabic','Noto Sans Devanagari','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
   --pad:16px;
   --r:14px;
 }
+/* script-specific official font stacks — no synthetic weights, no blur */
+html[lang="ko"]{--font-title:'Inter','Pretendard Variable','Pretendard','Noto Sans KR',sans-serif;--font-board:'Inter','Pretendard Variable','Pretendard','Noto Sans KR',sans-serif;--font-mono:'Inter','Pretendard Variable','Pretendard','Noto Sans KR',sans-serif;--font-body:'Pretendard Variable','Pretendard','Inter','Noto Sans KR',sans-serif}
+html[lang="ja"]{--font-title:'Inter','Noto Sans JP',sans-serif;--font-board:'Inter','Noto Sans JP',sans-serif;--font-mono:'Inter','Noto Sans JP',sans-serif;--font-body:'Noto Sans JP','Inter',sans-serif}
+html[lang="zh"]{--font-title:'Inter','Noto Sans SC',sans-serif;--font-board:'Inter','Noto Sans SC',sans-serif;--font-mono:'Inter','Noto Sans SC',sans-serif;--font-body:'Noto Sans SC','Inter',sans-serif}
+html[lang="ar"]{--font-title:'Inter','Noto Sans Arabic',sans-serif;--font-board:'Inter','Noto Sans Arabic',sans-serif;--font-mono:'Inter','Noto Sans Arabic',sans-serif;--font-body:'Noto Sans Arabic','Inter',sans-serif}
+html[lang="hi"]{--font-title:'Inter','Noto Sans Devanagari',sans-serif;--font-board:'Inter','Noto Sans Devanagari',sans-serif;--font-mono:'Inter','Noto Sans Devanagari',sans-serif;--font-body:'Noto Sans Devanagari','Inter',sans-serif}
+html[lang="ar"] body,html[lang="hi"] body{line-height:1.5}
+html[lang="ar"] *,html[lang="hi"] *{letter-spacing:0 !important}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);overflow-x:hidden}
 body{
-  font-family:var(--font-body);font-size:14px;line-height:1.4;
+  font-family:var(--font-body);font-size:15px;line-height:1.45;
+  font-weight:500;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;
   min-height:100vh;min-height:100dvh;
   padding-bottom:calc(128px + env(safe-area-inset-bottom));
   background:
@@ -100,13 +112,18 @@ button{font-family:inherit;touch-action:manipulation}
 .brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-width:0}
 .brand-ico{width:30px;height:30px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 10px rgba(255,225,77,.4))}
 .brand-txt{min-width:0}
-.brand h1{margin:0;font:400 21px/1 var(--font-title);letter-spacing:.02em;white-space:nowrap}
+.brand h1{margin:0;font:800 23px/1 var(--font-title);letter-spacing:-.02em;white-space:nowrap}
 .brand h1 em{font-style:normal;color:var(--accent)}
-.brand-sub{margin:4px 0 0;font:600 10px/1 var(--font-board);letter-spacing:.14em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{margin:4px 0 0;font:700 11px/1 var(--font-board);letter-spacing:.1em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tools{display:flex;align-items:center;gap:8px;flex:none}
-.lang{display:flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;height:44px}
-.lang button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13px var(--font-board);letter-spacing:.08em;padding:0 11px;min-width:44px;height:42px;cursor:pointer}
-.lang button.on{background:var(--ink);color:#0B0D12}
+.langsel{position:relative;display:inline-flex;align-items:center;gap:1px;height:44px;border:1px solid var(--line-2);border-radius:999px;padding:0 22px 0 10px;background:transparent;color:var(--ink);flex:none;cursor:pointer}
+.langsel .globe{font-size:15px;line-height:1;flex:none}
+.langsel select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink);font:700 13px var(--font-title);letter-spacing:0;height:42px;padding:0;cursor:pointer;max-width:118px;text-overflow:ellipsis;outline:none}
+.langsel select option{background:#11141D;color:#F7F9FC}
+.langsel::after{content:"▾";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);pointer-events:none}
+.langsel:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,225,77,.14)}
+[dir="rtl"] .langsel{padding:0 10px 0 22px}
+[dir="rtl"] .langsel::after{right:auto;left:10px}
 .icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .icon-btn.muted{color:var(--muted)}
 .icon-btn:active{transform:scale(.95)}
@@ -116,28 +133,36 @@ button{font-family:inherit;touch-action:manipulation}
 .icon-btn.muted .sl{display:inline}
 
 .stats{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;width:100%;min-width:0}
-.live-badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.04);font:700 12px var(--font-board);letter-spacing:.1em;white-space:nowrap}
-.live-badge b{font:700 13px var(--font-mono);color:var(--ink)}
+.live-badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.04);font:700 12px var(--font-board);letter-spacing:.06em;white-space:nowrap}
+.live-badge b{font:800 13px var(--font-mono);color:var(--ink)}
 .live-dot{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 10px var(--live);animation:blink 1.6s infinite;display:inline-block;flex:none}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
 .stat{display:flex;flex-direction:column;min-width:0}
-.stat .k{font:700 10px/1.2 var(--font-board);letter-spacing:.16em;color:var(--muted)}
-.stat .v{font:700 20px/1.15 var(--font-mono);letter-spacing:-.01em;white-space:nowrap}
+.stat .k{font:700 11px/1.2 var(--font-board);letter-spacing:.1em;color:var(--muted)}
+.stat .v{font:800 21px/1.15 var(--font-mono);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .stat.pool .v{color:var(--accent)}
-.stat.leader .v{display:flex;align-items:center;gap:6px;font-family:var(--font-board);font-size:20px;min-width:0}
+.stat.leader .v{display:flex;align-items:center;gap:6px;font-family:var(--font-title);font-size:20px;font-weight:700;min-width:0}
 .stat.leader .v b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:56vw}
-.stat.leader .v #leaderAmt{font-family:var(--font-mono);font-size:16px;color:var(--accent)}
+.stat.leader .v #leaderAmt{font-family:var(--font-mono);font-size:17px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
 .sw{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.stat.leader.is-zero .sw{display:none}
+.stat .vrow{display:flex;align-items:baseline;gap:6px;min-width:0;flex-wrap:wrap}
+.stat .krw{font:700 12.5px var(--font-body);font-style:normal;color:var(--ink-2);white-space:nowrap}
 
 @media (max-width:480px){
-  .brand h1{font-size:19px}
-  .brand-sub{font-size:9px;letter-spacing:.08em}
+  .brand h1{font-size:20px}
+  .brand-sub{font-size:11px;letter-spacing:.06em}
   .brand-sub2{display:none}
-  .live-badge{height:26px;padding:0 9px;font-size:11px}
-  .live-badge b{font-size:12px}
-  .stat .v{font-size:19px}
-  .stat.leader .v{font-size:18px}
-  .stat.leader .v #leaderAmt{font-size:15px}
+  .live-badge{height:26px;padding:0 9px;font-size:12px}
+  .live-badge span{display:none}
+  .live-badge b{font-size:13px}
+  .stat .v{font-size:20px}
+  .stat.leader .v{font-size:19px}
+  .stat.leader .v #leaderAmt{font-size:16px}
+  .langsel{padding:0 20px 0 8px}
+  .langsel select{max-width:96px;font-size:12.5px}
+  .langsel .globe{font-size:14px}
+  [dir="rtl"] .langsel{padding:0 8px 0 20px}
 }
 
 /* ---------- sticky controls ---------- */
@@ -152,8 +177,8 @@ button{font-family:inherit;touch-action:manipulation}
 .qclear{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;flex:none;padding:0}
 .filters{display:flex;gap:6px;overflow-x:auto;min-width:0;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .filters::-webkit-scrollbar{display:none}
-.fchip{flex:none;height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font:700 13px var(--font-board);letter-spacing:.07em;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-.fchip .cnt{font:500 11px var(--font-mono);opacity:.7}
+.fchip{flex:none;height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font:700 13.5px var(--font-board);letter-spacing:.01em;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.fchip .cnt{font:700 12px var(--font-mono);opacity:.85}
 .fchip.on{background:var(--ink);color:#0B0D12;border-color:var(--ink)}
 .fchip.on .cnt{opacity:.75}
 
@@ -165,41 +190,41 @@ button{font-family:inherit;touch-action:manipulation}
 
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
 .panel-head{display:flex;align-items:center;gap:8px;padding:9px 12px 7px;min-height:46px}
-.panel-head h2{margin:0;font:400 17px/1 var(--font-board);letter-spacing:.1em;color:var(--ink);white-space:nowrap}
-.tag{margin-left:auto;font:600 11px var(--font-mono);color:var(--muted);letter-spacing:.02em;white-space:nowrap}
-.tag.live-tag{display:inline-flex;align-items:center;gap:6px;color:var(--live);font:700 11px var(--font-board);letter-spacing:.14em}
-.mini-btn{flex:none;height:40px;padding:0 11px;border-radius:9px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font:700 11px var(--font-board);letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+.panel-head h2{margin:0;font:700 17px/1.1 var(--font-title);letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.tag{margin-inline-start:auto;font:700 12px var(--font-mono);color:var(--muted);letter-spacing:0;white-space:nowrap}
+.tag.live-tag{display:inline-flex;align-items:center;gap:6px;color:var(--live);font:700 12px var(--font-board);letter-spacing:.06em}
+.mini-btn{flex:none;height:40px;padding:0 11px;border-radius:9px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font:700 12px var(--font-board);letter-spacing:.02em;cursor:pointer;white-space:nowrap}
 .mini-btn:active{background:rgba(255,255,255,.08)}
 
 /* ---------- arena ---------- */
 .arena-wrap{position:relative;margin:0 10px 8px}
-.arena{position:relative;width:100%;height:clamp(350px,56vh,560px);background:#07090D;border-radius:10px;overflow:hidden;
+.arena{position:relative;width:100%;height:clamp(340px,52vh,560px);background:#07090D;border-radius:10px;overflow:hidden;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.09), inset 0 0 70px rgba(0,0,0,.7)}
 .arena::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:10px;z-index:4;
   background:repeating-linear-gradient(0deg, rgba(0,0,0,.13) 0 1px, transparent 1px 3px),
              radial-gradient(120% 95% at 50% 0%, transparent 55%, rgba(0,0,0,.34) 100%)}
-.blk{position:absolute;appearance:none;border:0;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:left;overflow:hidden;border-radius:5px;cursor:pointer;font-family:var(--font-board);z-index:1;will-change:left,top,width,height;
+.blk{position:absolute;appearance:none;border:0;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:start;overflow:hidden;border-radius:5px;cursor:pointer;font-family:var(--font-board);z-index:1;will-change:left,top,width,height;
   transition:left .55s cubic-bezier(.2,.9,.25,1),top .55s cubic-bezier(.2,.9,.25,1),width .55s cubic-bezier(.2,.9,.25,1),height .55s cubic-bezier(.2,.9,.25,1);
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent}
 .arena.notrans .blk{transition:none}
 .blk:active{filter:brightness(1.18)}
-.blk .top{display:flex;gap:4px;align-items:baseline;font-family:var(--font-mono);font-size:10px;font-weight:600;opacity:.82;white-space:nowrap;pointer-events:none;min-width:0;overflow:hidden}
-.blk .pct{margin-left:auto}
+.blk .top{display:flex;gap:4px;align-items:baseline;font-family:var(--font-mono);font-size:11px;font-weight:700;opacity:.95;white-space:nowrap;pointer-events:none;min-width:0;overflow:hidden;font-variant-numeric:tabular-nums}
+.blk .pct{margin-inline-start:auto}
 .blk .in{display:flex;flex-direction:column;gap:1px;min-width:0;pointer-events:none}
-.blk .name{display:block;font-size:var(--ns,12px);font-weight:700;letter-spacing:.01em;line-height:1.06;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.blk .amt{display:block;font-family:var(--font-mono);font-size:var(--as,11px);font-weight:700;line-height:1.05;opacity:.94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk .name{display:block;font-size:var(--ns,13px);font-weight:700;letter-spacing:-.005em;line-height:1.1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.blk .amt{display:block;font-family:var(--font-mono);font-size:var(--as,12px);font-weight:800;line-height:1.08;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .blk.no-top .top{display:none}
 .blk.no-amt{justify-content:center}
 .blk.no-amt .amt{display:none}
 .blk.no-name .name{display:none}
-.blk.plate .name,.blk.plate .amt,.blk.plate .top{background:rgba(0,0,0,.62);padding:0 .25em;border-radius:3px}
+.blk.plate .name,.blk.plate .amt,.blk.plate .top{background:rgba(0,0,0,.78);padding:0 .25em;border-radius:3px}
 .blk.hit{animation:hit .58s ease-out}
 @keyframes hit{
   0%{filter:brightness(1.95) saturate(1.35);box-shadow:inset 0 0 0 3px rgba(255,255,255,.95),0 0 32px rgba(255,255,255,.55)}
   100%{filter:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
 }
-.float{position:absolute;z-index:6;pointer-events:none;font:700 17px var(--font-mono);color:#fff;white-space:nowrap;
-  text-shadow:0 2px 6px rgba(0,0,0,.95),0 0 2px #000;transform:translate(-50%,-50%);
+.float{position:absolute;z-index:6;pointer-events:none;font:800 17px var(--font-mono);color:#fff;white-space:nowrap;
+  background:rgba(11,13,18,.88);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px 10px;transform:translate(-50%,-50%);
   animation:floatUp .85s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes floatUp{
   0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}
@@ -208,67 +233,90 @@ button{font-family:inherit;touch-action:manipulation}
 }
 .empty{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;border-radius:10px;
   background:radial-gradient(circle at 50% 40%, rgba(255,225,77,.1), transparent 62%), rgba(7,9,13,.92)}
-.empty-q{margin:0;font:600 16px var(--font-body);color:var(--ink-2);max-width:100%;overflow-wrap:anywhere}
+.empty-q{margin:0;font:700 17px var(--font-body);color:var(--ink-2);max-width:100%;overflow-wrap:anywhere}
 .empty-q b{color:var(--ink)}
-.empty-add{min-height:52px;padding:0 20px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);font:700 15px var(--font-board);letter-spacing:.04em;cursor:pointer;max-width:100%;box-shadow:0 10px 30px rgba(255,225,77,.25)}
+.empty-add{min-height:52px;padding:0 20px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);font:700 15px var(--font-title);letter-spacing:-.005em;cursor:pointer;max-width:100%;box-shadow:0 10px 30px rgba(255,225,77,.25)}
 .empty-add:active{transform:scale(.97)}
-.empty-sub{margin:0;font-size:12px;color:var(--muted);max-width:30ch}
-.arena-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:0 12px 11px;font:500 12px var(--font-body);color:var(--muted)}
-.linkbtn{appearance:none;border:0;background:none;padding:2px 0;color:var(--accent);font:700 12px var(--font-board);letter-spacing:.08em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.empty-sub{margin:0;font:600 13px var(--font-body);color:var(--muted);max-width:34ch}
+.arena-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:0 12px 11px;font:600 13px var(--font-body);color:var(--muted)}
+.linkbtn{appearance:none;border:0;background:none;padding:2px 0;color:var(--accent);font:700 13px var(--font-title);letter-spacing:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- zero start (no champion yet / no territory in view) ---------- */
+.zero{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:10px;padding:12px;overflow-y:auto;border-radius:10px;text-align:start;
+  background:radial-gradient(circle at 50% 0%, rgba(255,225,77,.13), transparent 62%), rgba(7,9,13,.97)}
+.zero-head{display:flex;align-items:center;gap:10px}
+.zero-crown{width:38px;height:38px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;background:rgba(255,225,77,.14);border:1px solid rgba(255,225,77,.45);font-size:21px;line-height:1}
+.zero-title{margin:0;font:700 clamp(18px,3vw,25px)/1.2 var(--font-title);letter-spacing:-.01em;color:var(--accent)}
+.zero-sub{margin:3px 0 0;font:600 13.5px/1.4 var(--font-body);color:var(--ink-2)}
+.zero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ztile{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:46px;padding:6px 8px;border-radius:11px;border:1px solid var(--line-2);border-inline-start:5px solid var(--bc,var(--accent));background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;text-align:start;min-width:0;font-family:var(--font-body)}
+.ztile:active{transform:scale(.98);background:rgba(255,255,255,.12)}
+.ztile .ztop{display:flex;align-items:center;gap:6px;min-width:0}
+.ztile .sw{width:11px;height:11px;border-radius:3px}
+.ztile .zn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 14px/1.2 var(--font-title);color:var(--ink);overflow-wrap:anywhere}
+.ztile .zmeta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0}
+.ztile .za{font:600 12px/1.35 var(--font-body);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ztile .zp{flex:none;margin-inline-start:auto;font:700 12.5px var(--font-mono);color:var(--accent);white-space:nowrap}
+@media (min-width:620px){ .zero-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (min-width:1000px){ .zero-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
 
 /* ---------- log ---------- */
 .log{list-style:none;margin:0;padding:0 12px 8px;display:flex;flex-direction:column;gap:0;max-height:262px;overflow-y:auto;overscroll-behavior:contain}
-.log li{display:flex;align-items:center;gap:8px;min-height:28px;padding:3px 0;font:500 12.5px var(--font-body);color:var(--ink-2);border-bottom:1px dashed rgba(255,255,255,.07)}
+.log li{display:flex;align-items:center;gap:8px;min-height:28px;padding:3px 0;font:600 13.5px/1.35 var(--font-body);color:var(--ink-2);border-bottom:1px dashed rgba(255,255,255,.07)}
 .log li:last-child{border-bottom:0}
 .log .dot{width:8px;height:8px;border-radius:2px;flex:none}
 .log .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.log .tm{font:500 10px var(--font-mono);color:var(--muted);flex:none}
+.log .tm{font:600 11px var(--font-mono);color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
 .log li.takeover .tx{color:var(--accent);font-weight:700}
 .log li.top100 .tx{color:var(--hot);font-weight:700}
 .log li.add .tx{color:var(--live)}
-.log-empty{color:var(--muted);font-size:12.5px;display:block;padding:6px 0}
+.log-empty{color:var(--muted);font:600 13px var(--font-body);display:block;padding:6px 0}
 
 /* ---------- leaderboard ---------- */
 .board-scroll{overflow-x:hidden;overscroll-behavior:contain}
 .board{width:100%;border-collapse:collapse;table-layout:fixed}
-.board col.c-rk{width:36px}
+.board col.c-rk{width:32px}
 .board col.c-am{width:58px}
-.board col.c-sh{width:48px}
-.board col.c-nd{width:68px}
-.board thead th{position:sticky;top:0;z-index:2;background:var(--panel);font:700 10px var(--font-board);letter-spacing:.12em;color:var(--muted);text-align:left;padding:5px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
-.board th.r,.board td.r{text-align:right}
-.board td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.055);font-size:12.5px;vertical-align:middle}
+.board col.c-sh{width:46px}
+.board col.c-nd{width:72px}
+.board thead th{position:sticky;top:0;z-index:2;background:var(--panel);font:700 11px var(--font-board);letter-spacing:.04em;color:var(--muted);text-align:start;padding:5px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+.board th.r,.board td.r{text-align:end}
+.board td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.055);font-size:13.5px;vertical-align:middle}
 .board tbody tr.row{cursor:pointer}
 .board tbody tr.row:active{background:rgba(255,255,255,.09)}
 .board tbody tr.row.hit{animation:rowhit .62s ease-out}
 @keyframes rowhit{0%{background:rgba(255,225,77,.34)}100%{background:transparent}}
-.board .rk{font:600 12px var(--font-mono);color:var(--muted)}
+.board .rk{font:700 13px var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums}
 .board tr.row[data-rank="1"] .rk{color:var(--accent);font-weight:700}
+#boardBody.is-zero tr.row[data-rank="1"] .rk{color:var(--muted)}
 .board .nm{display:flex;align-items:center;gap:6px;min-width:0}
 .board .nm .sw{width:9px;height:9px;border-radius:2px}
-.board .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14.5px var(--font-board);letter-spacing:.01em;color:var(--ink)}
-.board .am{font:700 13px var(--font-mono);color:var(--ink)}
-.board .sh{font:500 11.5px var(--font-mono);color:var(--muted)}
-.board .nd{font:600 11.5px var(--font-mono);color:var(--ink-2);white-space:nowrap}
+.board .nz{display:flex;flex-direction:column;min-width:0;flex:1}
+.board .nm .nn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15px var(--font-title);letter-spacing:-.005em;color:var(--ink)}
+.board .nm .al{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12px/1.25 var(--font-body);color:var(--muted);margin-top:1px}
+.board .am{font:800 14px var(--font-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.board .sh{font:600 12.5px var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.board .nd{font:700 12.5px var(--font-mono);color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .board .nd.lead{color:var(--accent)}
-.board .board-empty{padding:18px 8px;text-align:center;color:var(--muted);font-size:13px}
-.more-btn{display:block;width:100%;height:48px;border:0;border-top:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--accent);font:700 13px var(--font-board);letter-spacing:.12em;cursor:pointer}
+.board .board-empty{padding:18px 8px;text-align:center;color:var(--muted);font-size:14px}
+.more-btn{display:block;width:100%;height:48px;border:0;border-top:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--accent);font:700 13.5px var(--font-title);letter-spacing:.01em;cursor:pointer}
 .more-btn:active{background:rgba(255,225,77,.12)}
 
 /* ---------- footer / dock ---------- */
 .foot{padding:12px var(--pad) 2px;text-align:center}
-.demo-line{margin:0 auto;display:inline-block;font:700 12px var(--font-mono);letter-spacing:.06em;color:var(--ink-2);padding:8px 11px;border:1px dashed rgba(255,255,255,.22);border-radius:8px}
-.foot-sub{margin:8px 0 0;font-size:11px;color:var(--muted);line-height:1.55}
+.demo-line{margin:0 auto;display:inline-block;font:700 12.5px var(--font-body);letter-spacing:.01em;color:var(--ink-2);padding:8px 11px;border:1px dashed rgba(255,255,255,.22);border-radius:8px}
+.foot-sub{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
 
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg, rgba(11,13,18,.8), rgba(11,13,18,.98) 42%);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
 .dock-in{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:7px}
 .chips{display:flex;gap:6px;min-width:0}
-.chip{flex:1;height:46px;border-radius:11px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink);font:700 15px var(--font-mono);cursor:pointer;padding:0}
+.chip{flex:1;height:46px;border-radius:11px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink);font:800 16px var(--font-mono);cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
+.chip,.ztile .zp,.api-plus,.blk .amt,.blk .top{direction:ltr;unicode-bidi:isolate}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 0 20px rgba(255,225,77,.35)}
 .dock-actions{display:flex;gap:6px}
-.dbtn{flex:1;height:44px;border-radius:11px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font:700 13px var(--font-board);letter-spacing:.07em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.dbtn{flex:1;height:44px;border-radius:11px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font:700 13.5px var(--font-title);letter-spacing:0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
 .dbtn:active{transform:scale(.98)}
 .dbtn.primary{background:var(--ink);color:#0B0D12;border-color:var(--ink)}
 .dbtn.danger{color:var(--danger);border-color:rgba(255,107,107,.45)}
@@ -277,10 +325,10 @@ button{font-family:inherit;touch-action:manipulation}
 .modal-back{position:fixed;inset:0;z-index:60;background:rgba(4,6,10,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .modal{width:min(100%,430px);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--panel);border:1px solid var(--line-2);border-radius:18px;padding:18px 16px 14px;box-shadow:0 30px 80px rgba(0,0,0,.65);animation:pop .22s ease-out}
 @keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
-.modal h3{margin:0 0 14px;font:400 21px var(--font-board);letter-spacing:.08em}
+.modal h3{margin:0 0 14px;font:700 21px var(--font-title);letter-spacing:-.01em}
 .modal-body{margin:0 0 16px;color:var(--ink-2);font-size:14.5px;line-height:1.55}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.field > span{font:700 11px var(--font-board);letter-spacing:.14em;color:var(--muted)}
+.field > span{font:700 12px var(--font-board);letter-spacing:.06em;color:var(--muted)}
 .field input[type=text]{height:48px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink);padding:0 12px;font:500 16px var(--font-body);outline:none;width:100%}
 .field input[type=text]:focus{border-color:var(--accent)}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -290,11 +338,11 @@ button{font-family:inherit;touch-action:manipulation}
 .swcustom{position:relative;width:40px;height:40px;border-radius:10px;overflow:hidden;border:1px dashed var(--line-2);flex:none}
 .swcustom input{position:absolute;inset:-8px;width:56px;height:56px;border:0;padding:0;background:none;cursor:pointer}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font:700 12px var(--font-board);letter-spacing:.06em;cursor:pointer}
+.seg button{height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font:700 13px var(--font-board);letter-spacing:0;cursor:pointer}
 .seg button.on{background:var(--ink);color:#0B0D12;border-color:var(--ink)}
-.err{margin:0 0 10px;color:var(--danger);font-size:13px;min-height:18px}
+.err{margin:0 0 10px;color:var(--danger);font-size:13.5px;min-height:18px}
 .modal-actions{display:flex;gap:8px;margin-top:6px}
-.modal-actions button{flex:1;height:48px;border-radius:11px;font:700 14px var(--font-board);letter-spacing:.07em;cursor:pointer;border:1px solid var(--line-2);background:transparent;color:var(--ink);padding:0 8px}
+.modal-actions button{flex:1;height:48px;border-radius:11px;font:700 14.5px var(--font-title);letter-spacing:0;cursor:pointer;border:1px solid var(--line-2);background:transparent;color:var(--ink);padding:0 8px}
 .modal-actions .ok{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .modal-actions .ok.danger{background:var(--danger);border-color:var(--danger);color:#1D0606}
 
@@ -311,11 +359,11 @@ button{font-family:inherit;touch-action:manipulation}
   background:radial-gradient(70% 100% at 50% 0%, rgba(255,225,77,.16), transparent 70%)}
 .poster > *{position:relative;z-index:1;flex:none}
 .p-hero > *{flex:none}
-.p-kicker{display:flex;justify-content:space-between;gap:8px;font:700 calc(var(--pw,360px)*.036) var(--font-board);letter-spacing:.16em;color:var(--accent);white-space:nowrap}
+.p-kicker{display:flex;justify-content:space-between;gap:8px;font:700 calc(var(--pw,360px)*.036) var(--font-board);letter-spacing:.06em;color:var(--accent);white-space:nowrap}
 .p-kicker span:last-child{color:var(--muted);font-family:var(--font-mono);letter-spacing:.02em}
 .p-title{display:flex;flex-direction:column;line-height:.84;margin-top:calc(var(--pw,360px)*.022)}
-.p-title .l1{font:800 calc(var(--pw,360px)*.145) var(--font-board);letter-spacing:.01em;color:var(--ink);line-height:.9;white-space:nowrap}
-.p-title .l2{font:400 calc(var(--pw,360px)*.3) var(--font-title);color:var(--accent);line-height:.92;text-shadow:0 0 calc(var(--pw,360px)*.05) rgba(255,225,77,.35)}
+.p-title .l1{font:800 calc(var(--pw,360px)*.115) var(--font-title);letter-spacing:-.02em;color:var(--ink);line-height:.95;white-space:nowrap}
+.p-title .l2{font:800 calc(var(--pw,360px)*.235) var(--font-title);color:var(--accent);line-height:.95}
 .p-hero{margin-top:calc(var(--pw,360px)*.035);border-radius:calc(var(--pw,360px)*.035);padding:calc(var(--pw,360px)*.04);display:flex;flex-direction:column;position:relative;overflow:hidden}
 .p-hero .crown{position:absolute;right:calc(var(--pw,360px)*.035);top:calc(var(--pw,360px)*.025);font-size:calc(var(--pw,360px)*.105);line-height:1}
 .p-hero .hname{font:700 calc(var(--pw,360px)*.082) var(--font-board);line-height:1.03;padding-right:calc(var(--pw,360px)*.14);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -324,7 +372,7 @@ button{font-family:inherit;touch-action:manipulation}
 .p-bar{display:flex;gap:2px;height:calc(var(--pw,360px)*.045);margin-top:calc(var(--pw,360px)*.035);border-radius:999px;overflow:hidden;background:#1B202A}
 .p-bar i{display:block;height:100%;flex:none}
 .p-list{list-style:none;margin:calc(var(--pw,360px)*.03) 0 0;padding:0;display:flex;flex-direction:column;gap:calc(var(--pw,360px)*.011)}
-.p-list li{display:flex;align-items:center;gap:calc(var(--pw,360px)*.016);font:600 calc(var(--pw,360px)*.048) var(--font-board);min-width:0}
+.p-list li{display:flex;align-items:center;gap:calc(var(--pw,360px)*.016);font:700 calc(var(--pw,360px)*.046) var(--font-title);min-width:0}
 .p-list .r{width:calc(var(--pw,360px)*.07);font:700 calc(var(--pw,360px)*.034) var(--font-mono);color:var(--muted);flex:none}
 .p-list .d{width:calc(var(--pw,360px)*.03);height:calc(var(--pw,360px)*.03);border-radius:3px;flex:none}
 .p-list .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
@@ -333,7 +381,7 @@ button{font-family:inherit;touch-action:manipulation}
 .p-more{margin-top:calc(var(--pw,360px)*.018);font:600 calc(var(--pw,360px)*.03) var(--font-mono);color:var(--muted);letter-spacing:.01em}
 .p-foot{margin-top:auto;padding-top:calc(var(--pw,360px)*.02);display:flex;justify-content:space-between;gap:8px;font:600 calc(var(--pw,360px)*.023) var(--font-mono);letter-spacing:.01em;color:var(--muted);white-space:nowrap;overflow:hidden}
 .share-actions{display:flex;gap:8px}
-.share-actions button{flex:1;height:46px;border-radius:11px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font:700 13px var(--font-board);letter-spacing:.1em;cursor:pointer}
+.share-actions button{flex:1;height:46px;border-radius:11px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font:700 13.5px var(--font-title);letter-spacing:0;cursor:pointer}
 .share-actions .primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 
 /* ---------- toasts ---------- */
@@ -343,8 +391,8 @@ button{font-family:inherit;touch-action:manipulation}
 @keyframes toastIn{from{transform:translateY(-16px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 @keyframes toastOut{to{transform:translateY(-12px);opacity:0}}
 .toast .ticon{font-size:24px;line-height:1;flex:none}
-.toast .tt{font:400 17px/1.05 var(--font-board);letter-spacing:.06em;color:var(--ink)}
-.toast .ts{font:600 12px var(--font-mono);color:var(--ink-2);margin-top:3px}
+.toast .tt{font:700 17px/1.25 var(--font-title);letter-spacing:-.01em;color:var(--ink)}
+.toast .ts{font:600 12.5px var(--font-mono);color:var(--ink-2);margin-top:3px}
 .toast.takeover{border-color:var(--accent);box-shadow:0 0 0 1px rgba(255,225,77,.4),0 18px 50px rgba(255,225,77,.22)}
 .toast.takeover .tt{color:var(--accent)}
 .toast.top100{border-color:var(--hot);box-shadow:0 0 0 1px rgba(255,122,77,.4),0 18px 50px rgba(255,122,77,.2)}
@@ -354,23 +402,23 @@ button{font-family:inherit;touch-action:manipulation}
 .api-panel{border-color:rgba(47,232,107,.42);background:linear-gradient(180deg, rgba(47,232,107,.07), transparent 72%), var(--panel)}
 .api-panel.is-loading{border-color:var(--line-2);background:var(--panel)}
 .api-panel.is-error{border-color:rgba(255,107,107,.45);background:var(--panel)}
-.api-panel .api-tag{color:var(--live);font:700 10.5px var(--font-mono);letter-spacing:.04em}
+.api-panel .api-tag{color:var(--live);font:700 11px var(--font-mono);letter-spacing:.02em}
 .api-panel.is-loading .api-tag{color:var(--muted)}
 .api-panel.is-error .api-tag{color:var(--danger)}
-.api-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:0 12px 9px;font:500 12.5px var(--font-body);color:var(--ink-2);min-height:20px}
+.api-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:0 12px 9px;font:600 13px var(--font-body);color:var(--ink-2);min-height:20px}
 .api-note:empty{display:none}
 .api-list{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px}
 .api-list:empty{display:none}
-.api-item{display:inline-flex;align-items:center;gap:7px;height:46px;max-width:100%;padding:0 10px;border-radius:12px;border:1px solid var(--line-2);border-left:4px solid var(--live);background:rgba(255,255,255,.045);color:var(--ink);cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.api-item{display:inline-flex;align-items:center;gap:7px;height:46px;max-width:100%;padding:0 10px;border-radius:12px;border:1px solid var(--line-2);border-inline-start:4px solid var(--live);background:rgba(255,255,255,.045);color:var(--ink);cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent}
 .api-item:active{transform:scale(.98);background:rgba(255,255,255,.09)}
 .api-item .sw{width:11px;height:11px;border-radius:3px;flex:none}
-.api-item .an{font:700 16px/1 var(--font-board);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50vw}
-.api-item .ag{font:600 10.5px var(--font-mono);color:var(--muted);white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
-.api-badge{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:999px;background:rgba(47,232,107,.14);border:1px solid rgba(47,232,107,.55);color:var(--live);font:700 9.5px var(--font-board);letter-spacing:.12em;white-space:nowrap;flex:none}
-.api-plus{font:700 12px var(--font-mono);color:var(--accent);white-space:nowrap;flex:none}
+.api-item .an{font:700 16px/1.15 var(--font-title);letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50vw}
+.api-item .ag{font:600 12px var(--font-mono);color:var(--muted);white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis}
+.api-badge{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:999px;background:rgba(47,232,107,.14);border:1px solid rgba(47,232,107,.55);color:var(--live);font:700 11px var(--font-board);letter-spacing:.03em;white-space:nowrap;flex:none}
+.api-plus{font:800 13px var(--font-mono);color:var(--accent);white-space:nowrap;flex:none}
 .api-spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.18);border-top-color:var(--live);display:inline-block;flex:none;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.board .lv{font:700 8.5px var(--font-board);letter-spacing:.1em;color:var(--live);border:1px solid rgba(47,232,107,.5);border-radius:4px;padding:1px 3px;flex:none;font-style:normal}
+.board .lv{font:700 11px var(--font-board);letter-spacing:.02em;color:var(--live);border:1px solid rgba(47,232,107,.5);border-radius:4px;padding:1px 4px;flex:none;font-style:normal}
 @media (max-width:480px){
   .api-item{width:100%;height:48px}
   .api-item .ag{display:none}
@@ -385,7 +433,7 @@ button{font-family:inherit;touch-action:manipulation}
   .hdr{flex-wrap:nowrap;gap:16px;padding:14px var(--pad) 10px}
   .hdr .brand{order:0}.hdr .stats{order:0}.hdr .tools{order:0}
   .brand{margin-right:0}
-  .brand h1{font-size:24px}
+  .brand h1{font-size:26px}
   .stats{width:auto;flex:1;justify-content:flex-end;flex-wrap:nowrap;gap:22px}
   .stat.leader .v b{max-width:220px}
   .controls-in{flex-direction:row;align-items:center;gap:10px}
@@ -395,10 +443,13 @@ button{font-family:inherit;touch-action:manipulation}
   .arena-panel{position:sticky;top:112px}
   .arena{height:min(64vh,640px)}
   .board-scroll{max-height:calc(100vh - 400px);min-height:280px;overflow-y:auto}
-  .board col.c-rk{width:42px}.board col.c-am{width:74px}.board col.c-sh{width:58px}.board col.c-nd{width:80px}
-  .board td{padding:8px 6px;font-size:13.5px}
-  .board .nm span{font-size:16px}
-  .board .am{font-size:14px}
+  .board col.c-rk{width:40px}.board col.c-am{width:76px}.board col.c-sh{width:58px}.board col.c-nd{width:94px}
+  .board td{padding:8px 6px;font-size:14px}
+  .board .nm .nn{font-size:16.5px}
+  .board .nm .al{font-size:12.5px}
+  .board .am{font-size:15px}
+  .board .sh,.board .nd{font-size:13px}
+  .board .rk{font-size:13.5px}
   .dock{padding:8px 20px}
   .dock-in{flex-direction:row;align-items:center;justify-content:space-between}
   .chips{flex:0 0 auto}
@@ -409,11 +460,15 @@ button{font-family:inherit;touch-action:manipulation}
 }
 @media (max-width:480px){
   .panel-head{gap:6px;padding:9px 10px 7px}
-  .panel-head h2{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .tag{font-size:10px}
-  .dbtn{font-size:12px;letter-spacing:.03em;padding:0 5px}
+  .panel-head h2{font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .tag{font-size:11.5px}
+  .dbtn{font-size:12.5px;letter-spacing:0;padding:0 5px}
   .board td{padding:6px 3px}
-  .board .nm span{font-size:13.5px}
+  .board .nm .nn{font-size:14.5px}
+  .board .nm .al{font-size:11.5px}
+  .board .am{font-size:13.5px}
+  .board .sh,.board .nd{font-size:12px}
+  .board .rk{font-size:12px}
 }
 </style>
 </head>
@@ -423,20 +478,20 @@ button{font-family:inherit;touch-action:manipulation}
     <div class="brand">
       <svg class="brand-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4.2 21.6 2 8.4l7.4 5.2L16 4.6l6.6 9 7.4-5.2-2.2 13.2H4.2Z" fill="#FFE14D"/><rect x="4.2" y="23.6" width="23.6" height="3.6" rx="1.2" fill="#FFE14D"/><circle cx="16" cy="4.6" r="1.8" fill="#FFE14D"/></svg>
       <div class="brand-txt">
-        <h1>GOAT <em>WAR</em></h1>
+        <h1>ARTIST <em>WARS</em></h1>
         <p class="brand-sub"><span id="brandSub">WHO IS THE GOAT?</span><span class="brand-sub2" id="brandSub2"> · $1 = 1 TERRITORY</span></p>
       </div>
     </div>
     <div class="stats">
       <div class="live-badge"><i class="live-dot"></i><b id="countBadge">250+</b><span id="badgeTxt">ARTISTS LIVE</span></div>
-      <div class="stat pool"><span class="k" id="poolK">TOTAL POOL</span><b class="v" id="poolVal">$0</b></div>
-      <div class="stat leader"><span class="k" id="leaderK">LEADER</span><span class="v"><i class="sw" id="leaderSw"></i><b id="leaderName">—</b><span id="leaderAmt"></span></span></div>
+      <div class="stat pool"><span class="k" id="poolK">TOTAL POOL</span><span class="vrow"><b class="v" id="poolVal">$0</b><i class="krw" id="poolKrw" hidden></i></span></div>
+      <div class="stat leader is-zero" id="leaderStat"><span class="k" id="leaderK">LEADER</span><span class="v"><i class="sw" id="leaderSw"></i><b id="leaderName" class="notranslate" translate="no">—</b><span id="leaderAmt"></span></span></div>
     </div>
     <div class="tools">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" id="langEn" data-lang="en">EN</button>
-        <button type="button" id="langKo" data-lang="ko">KR</button>
-      </div>
+      <label class="langsel" id="langWrap" title="Language">
+        <span class="globe" aria-hidden="true">🌐</span>
+        <select id="langSel" aria-label="Language"></select>
+      </label>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="Sound">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <path d="M4 9.5v5h3.6L12 18V6L7.6 9.5H4z" fill="currentColor"/>
@@ -480,6 +535,16 @@ button{font-family:inherit;touch-action:manipulation}
             <p class="empty-q"><span id="noResTxt">No artist matches</span> “<b id="emptyQ"></b>”</p>
             <button type="button" class="empty-add" id="emptyAddBtn"></button>
             <p class="empty-sub" id="emptySub"></p>
+          </div>
+          <div class="zero" id="zeroState" hidden>
+            <div class="zero-head">
+              <span class="zero-crown" aria-hidden="true">👑</span>
+              <div>
+                <h3 class="zero-title" id="zeroTitle"></h3>
+                <p class="zero-sub" id="zeroSub"></p>
+              </div>
+            </div>
+            <div class="zero-grid" id="zeroGrid" role="group"></div>
           </div>
         </div>
         <p class="arena-note"><span id="arenaNote"></span><button type="button" class="linkbtn" id="jumpBoard"></button></p>
@@ -576,26 +641,55 @@ button{font-family:inherit;touch-action:manipulation}
 'use strict';
 
 /* ============================================================
-   ROSTER — JSON array [name, category, color, amount, alias]
+   ROSTER — JSON array [name, category, color, initAmount, alias]
    250 real artists · text + colors only (no photos, no logos)
+   Every artist starts at $0 — the first $1 claims #1.
+   The 5th field (alias) is a hand-checked Korean name used only in KO mode.
    ============================================================ */
-const ROSTER = [["Michael Jackson","LEGENDS","#D4AF37",428,""],["BTS","K-POP","#7C3AED",412,"방탄소년단"],["Taylor Swift","POP","#8B5CF6",397,""],["Queen","LEGENDS","#C8102E",310,""],["BLACKPINK","K-POP","#EC4899",289,"블랙핑크"],["The Beatles","LEGENDS","#1D4ED8",270,"비틀즈"],["Elvis Presley","LEGENDS","#0EA5E9",235,"엘비스 프레슬리"],["The Weeknd","POP","#DC2626",208,"위켄드"],["Bruno Mars","POP","#9F1239",187,"브루노 마스"],["Drake","HIP-HOP","#2FC5C6",170,"드레이크"],["Eminem","HIP-HOP","#64748B",156,"에미넴"],["Billie Eilish","POP","#65A30D",145,"빌리 아일리시"],["Adele","POP","#2B3BB6",135,"아델"],["Ariana Grande","POP","#D14223",126,"아리아나 그란데"],["Beyoncé","POP","#23E77E",118,"비욘세"],["Rihanna","POP","#B54DD5",112,"리아나"],["Ed Sheeran","POP","#B8C021",106,"에드 시런"],["Justin Bieber","POP","#1899DC",100,"저스틴 비버"],["Lady Gaga","POP","#D03970",96,"레이디 가가"],["Bad Bunny","ASIA","#4BDE3F",91,"배드 버니"],["Stray Kids","K-POP","#B91C1C",87,"스트레이 키즈"],["IU","K-POP","#10B981",84,"아이유"],["NewJeans","K-POP","#2EDCB9",81,"뉴진스"],["Coldplay","POP","#E935D8",78,"콜드플레이"],["Sabrina Carpenter","POP","#38BDF8",75,"사브리나 카펜터"],["Kendrick Lamar","HIP-HOP","#235BD1",72,"켄드릭 라마"],["Kanye West","HIP-HOP","#E9353A",70,"칸예 웨스트"],["Travis Scott","HIP-HOP","#49D46E",67,"트래비스 스콧"],["SZA","POP","#7921C0",65,"에스자"],["Dua Lipa","POP","#DCBE18",63,"두아 리파"],["Olivia Rodrigo","POP","#39BCD0",62,"올리비아 로드리고"],["Harry Styles","POP","#DE3F9A",60,"해리 스타일스"],["SEVENTEEN","K-POP","#49CA16",58,"세븐틴"],["TWICE","K-POP","#302FC6",57,"트와이스"],["aespa","K-POP","#DC632E",55,"에스파"],["BIGBANG","K-POP","#35E9A0",54,"빅뱅"],["G-DRAGON","K-POP","#A62BB6",53,"지드래곤"],["Fujii Kaze","ASIA","#B2D123",51,"후지이 카제"],["YOASOBI","ASIA","#238AE7",50,"요아소비"],["Kenshi Yonezu","ASIA","#D54D6E",49,"요네즈 켄시"],["Ado","ASIA","#21C029",48,"아도"],["Jay Chou","ASIA","#5C18DC",47,"주걸륜"],["Shakira","ASIA","#D09A39",46,"샤키라"],["Karol G","ASIA","#3FDED3",45,"카롤 G"],["Peso Pluma","ASIA","#CA16A2",44,"페소 플루마"],["J Balvin","ASIA","#78C62F",43,"J 발빈"],["Rauw Alejandro","ASIA","#2E4FDC",42,"라우 알레한드로"],["Maluma","ASIA","#E94735",42,"말루마"],["Daddy Yankee","ASIA","#2BB661",41,"대디 양키"],["Rosalía","ASIA","#9A23D1",40,"로살리아"],["Daft Punk","EDM","#E7E123",39,"다프트 펑크"],["Calvin Harris","EDM","#49AFD4",39,"캘빈 해리스"],["Avicii","EDM","#C02167",38,"아비치"],["David Guetta","EDM","#36DC18",37,"데이비드 게타"],["Marshmello","EDM","#4E39D0",37,"마시멜로"],["Hans Zimmer","EDM","#DE843F",36,"한스 짐머"],["Joe Hisaishi","EDM","#16CA98",36,"히사이시 조"],["John Williams","EDM","#D035CD",35,"존 윌리엄스"],["2Pac","LEGENDS","#F59E0B",35,"투팍"],["The Notorious B.I.G.","LEGENDS","#357DE9",34,"노토리어스 비기"],["Nirvana","LEGENDS","#EAB308",33,"너바나"],["Oasis","ROCK","#23D143",33,"오아시스"],["Radiohead","ROCK","#8023E7",33,"라디오헤드"],["Metallica","ROCK","#D4B449",32,"메탈리카"],["Linkin Park","ROCK","#21B7C0",32,"린킨 파크"],["Green Day","ROCK","#E6199E",31,"그린 데이"],["Red Hot Chili Peppers","ROCK","#6FD039",31,"레드 핫 칠리 페퍼스"],["Pink Floyd","LEGENDS","#3F4ADE",30,"핑크 플로이드"],["Led Zeppelin","LEGENDS","#CA3F16",30,"레드 제플린"],["The Rolling Stones","LEGENDS","#2FC67D",30,"롤링 스톤스"],["AC/DC","LEGENDS","#BA2EDC",29,""],["Madonna","LEGENDS","#D6E935",29,"마돈나"],["Whitney Houston","LEGENDS","#2C82BA",28,"휘트니 휴스턴"],["Celine Dion","LEGENDS","#D1235A",28,"셀린 디온"],["Prince","LEGENDS","#27E723",28,"프린스"],["David Bowie","LEGENDS","#6F49D4",27,"데이비드 보위"],["Frank Sinatra","LEGENDS","#C07A21",27,"프랭크 시나트라"],["Bob Marley","LEGENDS","#18DCBF",27,"밥 말리"],["Stevie Wonder","LEGENDS","#D039BB",27,"스티비 원더"],["Elton John","LEGENDS","#99DE3F",26,"엘튼 존"],["Mariah Carey","POP","#1647CA",26,"머라이어 캐리"],["Frank Ocean","POP","#C6312F",26,"프랭크 오션"],["Charli XCX","POP","#2EDC64",25,"찰리 XCX"],["Chappell Roan","POP","#A135E9",25,"채펠 로안"],["Lana Del Rey","POP","#B6A72B",25,"라나 델 레이"],["Miley Cyrus","POP","#23B1D1",25,"마일리 사이러스"],["Katy Perry","POP","#E72389",24,"케이티 페리"],["Imagine Dragons","POP","#69D449",24,"이매진 드래곤스"],["Maroon 5","POP","#2A21C0",24,"마룬 5"],["Post Malone","HIP-HOP","#DC5E18",24,"포스트 말론"],["Snoop Dogg","HIP-HOP","#39D09B",23,"스눕 독"],["Jay-Z","HIP-HOP","#D43FDE",23,"제이지"],["Nicki Minaj","HIP-HOP","#A1CA16",23,"니키 미나즈"],["Tyler The Creator","HIP-HOP","#357FD0",23,"타일러 더 크리에이터"],["Doja Cat","HIP-HOP","#DC2E4E",22,"도자 캣"],["J. Cole","HIP-HOP","#35E948",22,"J 콜"],["Future","HIP-HOP","#622BB6",22,"퓨처"],["50 Cent","HIP-HOP","#D19B23",22,"50센트"],["Lil Wayne","HIP-HOP","#23E7E3",22,"릴 웨인"],["Nas","HIP-HOP","#D449AF",21,"나스"],["Cardi B","HIP-HOP","#66C021",21,"카디 비"],["A$AP Rocky","HIP-HOP","#1835DC",21,"에이셉 라키"],["Kid Cudi","HIP-HOP","#D1533D",21,"키드 커디"],["Juice WRLD","HIP-HOP","#3FDE85",21,"주스 월드"],["Lil Uzi Vert","HIP-HOP","#9A16CA",21,"릴 우지 버트"],["Playboi Carti","HIP-HOP","#C3C62F",20,"플레이보이 카르티"],["21 Savage","HIP-HOP","#2EA5DC",20,"21 새비지"],["Metro Boomin","HIP-HOP","#E9357C",20,"메트로 부민"],["Dr. Dre","HIP-HOP","#39B62B",20,"닥터 드레"],["Missy Elliott","HIP-HOP","#4423D1",20,"미시 엘리엇"],["OutKast","HIP-HOP","#E78123",20,"아웃캐스트"],["Wu-Tang Clan","HIP-HOP","#49D4B5",19,"우탱 클랜"],["DMX","HIP-HOP","#C021B6",19,"디엠엑스"],["EXO","K-POP","#96DC18",19,"엑소"],["NCT","K-POP","#396ED0",19,"엔시티"],["LE SSERAFIM","K-POP","#DF434D",19,"르세라핌"],["IVE","K-POP","#16CA40",19,"아이브"],["(G)I-DLE","K-POP","#7E2FC6",18,"여자아이들"],["PSY","K-POP","#DCBB2E",18,"싸이"],["ATEEZ","K-POP","#35D5E9",18,"에이티즈"],["ENHYPEN","K-POP","#B62B7E",18,"엔하이픈"],["ROSÉ","K-POP","#59D123",18,"로제"],["Jung Kook","K-POP","#2326E7",18,"정국"],["Lim Young-woong","K-POP","#D46F49",18,"임영웅"],["Cho Yong-pil","K-POP","#21C07B",18,"조용필"],["Jimin","K-POP","#C118DC",17,"지민"],["V","K-POP","#BAD039",17,"뷔"],["Jin","K-POP","#3F98DE",17,"진"],["j-hope","K-POP","#CA1646",17,"제이홉"],["Suga","K-POP","#2FC632",17,"슈가"],["RM","K-POP","#652EDC",17,"알엠"],["Red Velvet","K-POP","#E9A235",17,"레드벨벳"],["ITZY","K-POP","#2BB6A8",17,"있지"],["TOMORROW X TOGETHER","K-POP","#DB29B9",16,"투모로우바이투게더"],["Girls' Generation","K-POP","#88E723",16,"소녀시대"],["SHINee","K-POP","#4968D4",16,"샤이니"],["2NE1","K-POP","#C02B21",16,"투애니원"],["BoA","K-POP","#18DC5F",16,"보아"],["Rain","K-POP","#9C39D0",16,"비"],["Seo Taiji and Boys","K-POP","#DED53F",16,"서태지와 아이들"],["Park Hyo-shin","K-POP","#16A0CA",16,"박효신"],["Sung Si-kyung","K-POP","#C62F76",16,"성시경"],["Younha","K-POP","#4DDC2E",16,"윤하"],["Taeyeon","K-POP","#4935E9",15,"태연"],["Usher","POP","#BA652C",15,"어셔"],["Chris Brown","POP","#23D19C",15,"크리스 브라운"],["Alicia Keys","POP","#E423E7",15,"알리샤 키스"],["John Legend","POP","#AED449",15,"존 레전드"],["Sam Smith","POP","#2165C0",15,"샘 스미스"],["Shawn Mendes","POP","#DC1834",15,"숀 멘데스"],["Camila Cabello","POP","#39D050",15,"카밀라 카베요"],["Selena Gomez","POP","#863FDE",15,"셀레나 고메즈"],["Demi Lovato","POP","#CA9B16",15,"데미 로바토"],["Justin Timberlake","POP","#2FC2C6",15,"저스틴 팀버레이크"],["Britney Spears","POP","#DC32A6",14,"브리트니 스피어스"],["Christina Aguilera","POP","#7BE935",14,"크리스티나 아길레라"],["P!nk","POP","#2B38B6",14,"핑크"],["Avril Lavigne","POP","#DB4C29",14,"에이브릴 라빈"],["One Direction","POP","#23E782",14,"원 디렉션"],["Michael Bublé","POP","#B74DD5",14,"마이클 부블레"],["Kylie Minogue","POP","#B4C021",14,"카일리 미노그"],["Burna Boy","POP","#1895DC",14,"버나 보이"],["Guns N' Roses","ROCK","#D0396D",14,"건즈 앤 로지스"],["Bon Jovi","ROCK","#48DE3F",14,"본 조비"],["U2","ROCK","#4116CA",14,"U2"],["Aerosmith","ROCK","#C67F2F",14,"에어로스미스"],["Muse","ROCK","#2EDCBD",14,"뮤즈"],["Foo Fighters","ROCK","#E935D4",13,"푸 파이터스"],["Arctic Monkeys","ROCK","#7DB62B",13,"악틱 몽키즈"],["Blink-182","ROCK","#2358D1",13,"블링크-182"],["My Chemical Romance","ROCK","#E93537",13,"마이 케미컬 로맨스"],["Evanescence","ROCK","#49D470",13,"에반에센스"],["Journey","ROCK","#7C21C0",13,"저니"],["Eagles","ROCK","#DCC218",13,"이글스"],["The Doors","ROCK","#39B9D0",13,"도어즈"],["Jimi Hendrix","ROCK","#DE3F97",13,"지미 헨드릭스"],["The Who","ROCK","#45CA16",13,"더 후"],["Black Sabbath","ROCK","#332FC6",13,"블랙 사바스"],["Iron Maiden","ROCK","#DC662E",13,"아이언 메이든"],["Slipknot","ROCK","#35E9A4",13,"슬립낫"],["System of a Down","ROCK","#A92BB6",13,"시스템 오브 어 다운"],["The Smiths","ROCK","#AFD123",13,"스미스"],["The Clash","ROCK","#2386E7",12,"더 클래시"],["Ramones","ROCK","#D54D6B",12,"라몬즈"],["Official HIGE DANdism","ASIA","#21C02C",12,"히게단"],["Hikaru Utada","ASIA","#6018DC",12,"우타다 히카루"],["King Gnu","ASIA","#D09D39",12,"킹 누"],["Vaundy","ASIA","#3FDED6",12,"바운디"],["Aimyon","ASIA","#CA169F",12,"아이묭"],["LiSA","ASIA","#75C62F",12,"리사"],["Mrs. GREEN APPLE","ASIA","#2E4CDC",12,"미세스 그린 애플"],["RADWIMPS","ASIA","#E94A35",12,"RADWIMPS"],["ONE OK ROCK","ASIA","#2BB664",12,"원 오크 록"],["X JAPAN","ASIA","#9D23D1",12,"엑스 재팬"],["B'z","ASIA","#E7E523",12,"비즈"],["Namie Amuro","ASIA","#49ADD4",12,"아무로 나미에"],["Teresa Teng","ASIA","#C02164",12,"등려군"],["G.E.M.","ASIA","#32DC18",12,"덩쯔치"],["JJ Lin","ASIA","#5139D0",12,"린쥔제"],["Eason Chan","ASIA","#DE873F",12,"진이쉰"],["Faye Wong","ASIA","#16CA9C",11,"왕페이"],["Jolin Tsai","ASIA","#D035CA",11,"채의림"],["A-Mei","ASIA","#A3DC2E",11,"장혜매"],["Mayday","ASIA","#3579E9",11,"오월천"],["A.R. Rahman","ASIA","#B62B37",11,"A.R. 라흐만"],["Arijit Singh","ASIA","#23D147",11,"아리지트 싱"],["SB19","ASIA","#8323E7",11,"SB19"],["Rich Brian","ASIA","#D4B749",11,"리치 브라이언"],["NIKI","ASIA","#21B3C0",11,"니키"],["Luis Fonsi","ASIA","#E61E9C",11,"루이스 폰시"],["Ozuna","ASIA","#6CD039",11,"오수나"],["Skrillex","EDM","#3F47DE",11,"스크릴렉스"],["Fred again..","EDM","#CA4216",11,"프레드 어게인"],["Martin Garrix","EDM","#2FC680",11,"마틴 게릭스"],["Tiësto","EDM","#C23BDE",11,"티에스토"],["Armin van Buuren","EDM","#D3E935",11,"아민 반 뷰렌"],["Zedd","EDM","#2D82BE",11,"제드"],["Alan Walker","EDM","#D12357",11,"앨런 워커"],["The Chainsmokers","EDM","#24E723",11,"체인스모커스"],["Kygo","EDM","#7149D4",11,"카이고"],["Steve Aoki","EDM","#C07D21",11,"스티브 아오키"],["Diplo","EDM","#18DCC3",10,"디플로"],["DJ Snake","EDM","#D13DB9",10,"DJ 스네이크"],["Swedish House Mafia","EDM","#96DE3F",10,"스웨디시 하우스 마피아"],["Peggy Gou","EDM","#1644CA",10,"페기 구"],["Ennio Morricone","EDM","#C6342F",10,"엔니오 모리코네"],["Danny Elfman","EDM","#2EDC67",10,"대니 엘프먼"],["Howard Shore","EDM","#A535E9",10,"하워드 쇼어"],["Ludwig Göransson","EDM","#B6AA2B",10,"루드비그 괴란손"],["Ramin Djawadi","EDM","#23AED1",10,"라민 자와디"],["Yoko Kanno","EDM","#E72385",10,"칸노 요코"],["Nobuo Uematsu","EDM","#67D449",10,"우에마츠 노부오"],["Ray Charles","LEGENDS","#2D21C0",10,"레이 찰스"],["Aretha Franklin","LEGENDS","#DC6118",10,"아레사 프랭클린"],["Marvin Gaye","LEGENDS","#39D09E",10,"마빈 게이"],["Tina Turner","LEGENDS","#D83FDE",10,"티나 터너"],["Cher","LEGENDS","#9DCA16",10,"셰어"],["Johnny Cash","LEGENDS","#2F74C6",10,"조니 캐시"],["Chuck Berry","LEGENDS","#DC2E4B",10,"척 베리"],["James Brown","LEGENDS","#35E94B",10,"제임스 브라운"],["Billie Holiday","LEGENDS","#642BB6",10,"빌리 홀리데이"],["Louis Armstrong","LEGENDS","#D19E23",10,"루이 암스트롱"],["Ella Fitzgerald","LEGENDS","#23E7E6",10,"엘라 피츠제럴드"],["Miles Davis","LEGENDS","#D449AC",10,"마일스 데이비스"],["Luciano Pavarotti","LEGENDS","#63C021",10,"루치아노 파바로티"],["Andrea Bocelli","LEGENDS","#1831DC",10,"안드레아 보첼리"],["Wolfgang Amadeus Mozart","LEGENDS","#D1563D",10,"모차르트"],["Ludwig van Beethoven","LEGENDS","#3FDE88",10,"베토벤"],["Johann Sebastian Bach","LEGENDS","#9D16CA",10,"바흐"],["Frédéric Chopin","LEGENDS","#C0C62F",10,"쇼팽"]];
+const ROSTER = [["Michael Jackson","LEGENDS","#D4AF37",0,""],["BTS","K-POP","#7C3AED",0,"방탄소년단"],["Taylor Swift","POP","#8B5CF6",0,""],["Queen","LEGENDS","#C8102E",0,""],["BLACKPINK","K-POP","#EC4899",0,"블랙핑크"],["The Beatles","LEGENDS","#1D4ED8",0,"비틀즈"],["Elvis Presley","LEGENDS","#0EA5E9",0,"엘비스 프레슬리"],["The Weeknd","POP","#DC2626",0,"위켄드"],["Bruno Mars","POP","#9F1239",0,"브루노 마스"],["Drake","HIP-HOP","#2FC5C6",0,"드레이크"],["Eminem","HIP-HOP","#64748B",0,"에미넴"],["Billie Eilish","POP","#65A30D",0,"빌리 아일리시"],["Adele","POP","#2B3BB6",0,"아델"],["Ariana Grande","POP","#D14223",0,"아리아나 그란데"],["Beyoncé","POP","#23E77E",0,"비욘세"],["Rihanna","POP","#B54DD5",0,"리아나"],["Ed Sheeran","POP","#B8C021",0,"에드 시런"],["Justin Bieber","POP","#1899DC",0,"저스틴 비버"],["Lady Gaga","POP","#D03970",0,"레이디 가가"],["Bad Bunny","ASIA","#4BDE3F",0,"배드 버니"],["Stray Kids","K-POP","#B91C1C",0,"스트레이 키즈"],["IU","K-POP","#10B981",0,"아이유"],["NewJeans","K-POP","#2EDCB9",0,"뉴진스"],["Coldplay","POP","#E935D8",0,"콜드플레이"],["Sabrina Carpenter","POP","#38BDF8",0,"사브리나 카펜터"],["Kendrick Lamar","HIP-HOP","#235BD1",0,"켄드릭 라마"],["Kanye West","HIP-HOP","#E9353A",0,"칸예 웨스트"],["Travis Scott","HIP-HOP","#49D46E",0,"트래비스 스콧"],["SZA","POP","#7921C0",0,"에스자"],["Dua Lipa","POP","#DCBE18",0,"두아 리파"],["Olivia Rodrigo","POP","#39BCD0",0,"올리비아 로드리고"],["Harry Styles","POP","#DE3F9A",0,"해리 스타일스"],["SEVENTEEN","K-POP","#49CA16",0,"세븐틴"],["TWICE","K-POP","#302FC6",0,"트와이스"],["aespa","K-POP","#DC632E",0,"에스파"],["BIGBANG","K-POP","#35E9A0",0,"빅뱅"],["G-DRAGON","K-POP","#A62BB6",0,"지드래곤"],["Fujii Kaze","ASIA","#B2D123",0,"후지이 카제"],["YOASOBI","ASIA","#238AE7",0,"요아소비"],["Kenshi Yonezu","ASIA","#D54D6E",0,"요네즈 켄시"],["Ado","ASIA","#21C029",0,"아도"],["Jay Chou","ASIA","#5C18DC",0,"주걸륜"],["Shakira","ASIA","#D09A39",0,"샤키라"],["Karol G","ASIA","#3FDED3",0,"카롤 G"],["Peso Pluma","ASIA","#CA16A2",0,"페소 플루마"],["J Balvin","ASIA","#78C62F",0,"J 발빈"],["Rauw Alejandro","ASIA","#2E4FDC",0,"라우 알레한드로"],["Maluma","ASIA","#E94735",0,"말루마"],["Daddy Yankee","ASIA","#2BB661",0,"대디 양키"],["Rosalía","ASIA","#9A23D1",0,"로살리아"],["Daft Punk","EDM","#E7E123",0,"다프트 펑크"],["Calvin Harris","EDM","#49AFD4",0,"캘빈 해리스"],["Avicii","EDM","#C02167",0,"아비치"],["David Guetta","EDM","#36DC18",0,"데이비드 게타"],["Marshmello","EDM","#4E39D0",0,"마시멜로"],["Hans Zimmer","EDM","#DE843F",0,"한스 짐머"],["Joe Hisaishi","EDM","#16CA98",0,"히사이시 조"],["John Williams","EDM","#D035CD",0,"존 윌리엄스"],["2Pac","LEGENDS","#F59E0B",0,"투팍"],["The Notorious B.I.G.","LEGENDS","#357DE9",0,"노토리어스 비기"],["Nirvana","LEGENDS","#EAB308",0,"너바나"],["Oasis","ROCK","#23D143",0,"오아시스"],["Radiohead","ROCK","#8023E7",0,"라디오헤드"],["Metallica","ROCK","#D4B449",0,"메탈리카"],["Linkin Park","ROCK","#21B7C0",0,"린킨 파크"],["Green Day","ROCK","#E6199E",0,"그린 데이"],["Red Hot Chili Peppers","ROCK","#6FD039",0,"레드 핫 칠리 페퍼스"],["Pink Floyd","LEGENDS","#3F4ADE",0,"핑크 플로이드"],["Led Zeppelin","LEGENDS","#CA3F16",0,"레드 제플린"],["The Rolling Stones","LEGENDS","#2FC67D",0,"롤링 스톤스"],["AC/DC","LEGENDS","#BA2EDC",0,""],["Madonna","LEGENDS","#D6E935",0,"마돈나"],["Whitney Houston","LEGENDS","#2C82BA",0,"휘트니 휴스턴"],["Celine Dion","LEGENDS","#D1235A",0,"셀린 디온"],["Prince","LEGENDS","#27E723",0,"프린스"],["David Bowie","LEGENDS","#6F49D4",0,"데이비드 보위"],["Frank Sinatra","LEGENDS","#C07A21",0,"프랭크 시나트라"],["Bob Marley","LEGENDS","#18DCBF",0,"밥 말리"],["Stevie Wonder","LEGENDS","#D039BB",0,"스티비 원더"],["Elton John","LEGENDS","#99DE3F",0,"엘튼 존"],["Mariah Carey","POP","#1647CA",0,"머라이어 캐리"],["Frank Ocean","POP","#C6312F",0,"프랭크 오션"],["Charli XCX","POP","#2EDC64",0,"찰리 XCX"],["Chappell Roan","POP","#A135E9",0,"채펠 로안"],["Lana Del Rey","POP","#B6A72B",0,"라나 델 레이"],["Miley Cyrus","POP","#23B1D1",0,"마일리 사이러스"],["Katy Perry","POP","#E72389",0,"케이티 페리"],["Imagine Dragons","POP","#69D449",0,"이매진 드래곤스"],["Maroon 5","POP","#2A21C0",0,"마룬 5"],["Post Malone","HIP-HOP","#DC5E18",0,"포스트 말론"],["Snoop Dogg","HIP-HOP","#39D09B",0,"스눕 독"],["Jay-Z","HIP-HOP","#D43FDE",0,"제이지"],["Nicki Minaj","HIP-HOP","#A1CA16",0,"니키 미나즈"],["Tyler The Creator","HIP-HOP","#357FD0",0,"타일러 더 크리에이터"],["Doja Cat","HIP-HOP","#DC2E4E",0,"도자 캣"],["J. Cole","HIP-HOP","#35E948",0,"J 콜"],["Future","HIP-HOP","#622BB6",0,"퓨처"],["50 Cent","HIP-HOP","#D19B23",0,"50센트"],["Lil Wayne","HIP-HOP","#23E7E3",0,"릴 웨인"],["Nas","HIP-HOP","#D449AF",0,"나스"],["Cardi B","HIP-HOP","#66C021",0,"카디 비"],["A$AP Rocky","HIP-HOP","#1835DC",0,"에이셉 라키"],["Kid Cudi","HIP-HOP","#D1533D",0,"키드 커디"],["Juice WRLD","HIP-HOP","#3FDE85",0,"주스 월드"],["Lil Uzi Vert","HIP-HOP","#9A16CA",0,"릴 우지 버트"],["Playboi Carti","HIP-HOP","#C3C62F",0,"플레이보이 카르티"],["21 Savage","HIP-HOP","#2EA5DC",0,"21 새비지"],["Metro Boomin","HIP-HOP","#E9357C",0,"메트로 부민"],["Dr. Dre","HIP-HOP","#39B62B",0,"닥터 드레"],["Missy Elliott","HIP-HOP","#4423D1",0,"미시 엘리엇"],["OutKast","HIP-HOP","#E78123",0,"아웃캐스트"],["Wu-Tang Clan","HIP-HOP","#49D4B5",0,"우탱 클랜"],["DMX","HIP-HOP","#C021B6",0,"디엠엑스"],["EXO","K-POP","#96DC18",0,"엑소"],["NCT","K-POP","#396ED0",0,"엔시티"],["LE SSERAFIM","K-POP","#DF434D",0,"르세라핌"],["IVE","K-POP","#16CA40",0,"아이브"],["(G)I-DLE","K-POP","#7E2FC6",0,"여자아이들"],["PSY","K-POP","#DCBB2E",0,"싸이"],["ATEEZ","K-POP","#35D5E9",0,"에이티즈"],["ENHYPEN","K-POP","#B62B7E",0,"엔하이픈"],["ROSÉ","K-POP","#59D123",0,"로제"],["Jung Kook","K-POP","#2326E7",0,"정국"],["Lim Young-woong","K-POP","#D46F49",0,"임영웅"],["Cho Yong-pil","K-POP","#21C07B",0,"조용필"],["Jimin","K-POP","#C118DC",0,"지민"],["V","K-POP","#BAD039",0,"뷔"],["Jin","K-POP","#3F98DE",0,"진"],["j-hope","K-POP","#CA1646",0,"제이홉"],["Suga","K-POP","#2FC632",0,"슈가"],["RM","K-POP","#652EDC",0,"알엠"],["Red Velvet","K-POP","#E9A235",0,"레드벨벳"],["ITZY","K-POP","#2BB6A8",0,"있지"],["TOMORROW X TOGETHER","K-POP","#DB29B9",0,"투모로우바이투게더"],["Girls' Generation","K-POP","#88E723",0,"소녀시대"],["SHINee","K-POP","#4968D4",0,"샤이니"],["2NE1","K-POP","#C02B21",0,"투애니원"],["BoA","K-POP","#18DC5F",0,"보아"],["Rain","K-POP","#9C39D0",0,"비"],["Seo Taiji and Boys","K-POP","#DED53F",0,"서태지와 아이들"],["Park Hyo-shin","K-POP","#16A0CA",0,"박효신"],["Sung Si-kyung","K-POP","#C62F76",0,"성시경"],["Younha","K-POP","#4DDC2E",0,"윤하"],["Taeyeon","K-POP","#4935E9",0,"태연"],["Usher","POP","#BA652C",0,"어셔"],["Chris Brown","POP","#23D19C",0,"크리스 브라운"],["Alicia Keys","POP","#E423E7",0,"알리샤 키스"],["John Legend","POP","#AED449",0,"존 레전드"],["Sam Smith","POP","#2165C0",0,"샘 스미스"],["Shawn Mendes","POP","#DC1834",0,"숀 멘데스"],["Camila Cabello","POP","#39D050",0,"카밀라 카베요"],["Selena Gomez","POP","#863FDE",0,"셀레나 고메즈"],["Demi Lovato","POP","#CA9B16",0,"데미 로바토"],["Justin Timberlake","POP","#2FC2C6",0,"저스틴 팀버레이크"],["Britney Spears","POP","#DC32A6",0,"브리트니 스피어스"],["Christina Aguilera","POP","#7BE935",0,"크리스티나 아길레라"],["P!nk","POP","#2B38B6",0,"핑크"],["Avril Lavigne","POP","#DB4C29",0,"에이브릴 라빈"],["One Direction","POP","#23E782",0,"원 디렉션"],["Michael Bublé","POP","#B74DD5",0,"마이클 부블레"],["Kylie Minogue","POP","#B4C021",0,"카일리 미노그"],["Burna Boy","POP","#1895DC",0,"버나 보이"],["Guns N' Roses","ROCK","#D0396D",0,"건즈 앤 로지스"],["Bon Jovi","ROCK","#48DE3F",0,"본 조비"],["U2","ROCK","#4116CA",0,"U2"],["Aerosmith","ROCK","#C67F2F",0,"에어로스미스"],["Muse","ROCK","#2EDCBD",0,"뮤즈"],["Foo Fighters","ROCK","#E935D4",0,"푸 파이터스"],["Arctic Monkeys","ROCK","#7DB62B",0,"악틱 몽키즈"],["Blink-182","ROCK","#2358D1",0,"블링크-182"],["My Chemical Romance","ROCK","#E93537",0,"마이 케미컬 로맨스"],["Evanescence","ROCK","#49D470",0,"에반에센스"],["Journey","ROCK","#7C21C0",0,"저니"],["Eagles","ROCK","#DCC218",0,"이글스"],["The Doors","ROCK","#39B9D0",0,"도어즈"],["Jimi Hendrix","ROCK","#DE3F97",0,"지미 헨드릭스"],["The Who","ROCK","#45CA16",0,"더 후"],["Black Sabbath","ROCK","#332FC6",0,"블랙 사바스"],["Iron Maiden","ROCK","#DC662E",0,"아이언 메이든"],["Slipknot","ROCK","#35E9A4",0,"슬립낫"],["System of a Down","ROCK","#A92BB6",0,"시스템 오브 어 다운"],["The Smiths","ROCK","#AFD123",0,"스미스"],["The Clash","ROCK","#2386E7",0,"더 클래시"],["Ramones","ROCK","#D54D6B",0,"라몬즈"],["Official HIGE DANdism","ASIA","#21C02C",0,"히게단"],["Hikaru Utada","ASIA","#6018DC",0,"우타다 히카루"],["King Gnu","ASIA","#D09D39",0,"킹 누"],["Vaundy","ASIA","#3FDED6",0,"바운디"],["Aimyon","ASIA","#CA169F",0,"아이묭"],["LiSA","ASIA","#75C62F",0,"리사"],["Mrs. GREEN APPLE","ASIA","#2E4CDC",0,"미세스 그린 애플"],["RADWIMPS","ASIA","#E94A35",0,"RADWIMPS"],["ONE OK ROCK","ASIA","#2BB664",0,"원 오크 록"],["X JAPAN","ASIA","#9D23D1",0,"엑스 재팬"],["B'z","ASIA","#E7E523",0,"비즈"],["Namie Amuro","ASIA","#49ADD4",0,"아무로 나미에"],["Teresa Teng","ASIA","#C02164",0,"등려군"],["G.E.M.","ASIA","#32DC18",0,"덩쯔치"],["JJ Lin","ASIA","#5139D0",0,"린쥔제"],["Eason Chan","ASIA","#DE873F",0,"진이쉰"],["Faye Wong","ASIA","#16CA9C",0,"왕페이"],["Jolin Tsai","ASIA","#D035CA",0,"채의림"],["A-Mei","ASIA","#A3DC2E",0,"장혜매"],["Mayday","ASIA","#3579E9",0,"오월천"],["A.R. Rahman","ASIA","#B62B37",0,"A.R. 라흐만"],["Arijit Singh","ASIA","#23D147",0,"아리지트 싱"],["SB19","ASIA","#8323E7",0,"SB19"],["Rich Brian","ASIA","#D4B749",0,"리치 브라이언"],["NIKI","ASIA","#21B3C0",0,"니키"],["Luis Fonsi","ASIA","#E61E9C",0,"루이스 폰시"],["Ozuna","ASIA","#6CD039",0,"오수나"],["Skrillex","EDM","#3F47DE",0,"스크릴렉스"],["Fred again..","EDM","#CA4216",0,"프레드 어게인"],["Martin Garrix","EDM","#2FC680",0,"마틴 게릭스"],["Tiësto","EDM","#C23BDE",0,"티에스토"],["Armin van Buuren","EDM","#D3E935",0,"아민 반 뷰렌"],["Zedd","EDM","#2D82BE",0,"제드"],["Alan Walker","EDM","#D12357",0,"앨런 워커"],["The Chainsmokers","EDM","#24E723",0,"체인스모커스"],["Kygo","EDM","#7149D4",0,"카이고"],["Steve Aoki","EDM","#C07D21",0,"스티브 아오키"],["Diplo","EDM","#18DCC3",0,"디플로"],["DJ Snake","EDM","#D13DB9",0,"DJ 스네이크"],["Swedish House Mafia","EDM","#96DE3F",0,"스웨디시 하우스 마피아"],["Peggy Gou","EDM","#1644CA",0,"페기 구"],["Ennio Morricone","EDM","#C6342F",0,"엔니오 모리코네"],["Danny Elfman","EDM","#2EDC67",0,"대니 엘프먼"],["Howard Shore","EDM","#A535E9",0,"하워드 쇼어"],["Ludwig Göransson","EDM","#B6AA2B",0,"루드비그 괴란손"],["Ramin Djawadi","EDM","#23AED1",0,"라민 자와디"],["Yoko Kanno","EDM","#E72385",0,"칸노 요코"],["Nobuo Uematsu","EDM","#67D449",0,"우에마츠 노부오"],["Ray Charles","LEGENDS","#2D21C0",0,"레이 찰스"],["Aretha Franklin","LEGENDS","#DC6118",0,"아레사 프랭클린"],["Marvin Gaye","LEGENDS","#39D09E",0,"마빈 게이"],["Tina Turner","LEGENDS","#D83FDE",0,"티나 터너"],["Cher","LEGENDS","#9DCA16",0,"셰어"],["Johnny Cash","LEGENDS","#2F74C6",0,"조니 캐시"],["Chuck Berry","LEGENDS","#DC2E4B",0,"척 베리"],["James Brown","LEGENDS","#35E94B",0,"제임스 브라운"],["Billie Holiday","LEGENDS","#642BB6",0,"빌리 홀리데이"],["Louis Armstrong","LEGENDS","#D19E23",0,"루이 암스트롱"],["Ella Fitzgerald","LEGENDS","#23E7E6",0,"엘라 피츠제럴드"],["Miles Davis","LEGENDS","#D449AC",0,"마일스 데이비스"],["Luciano Pavarotti","LEGENDS","#63C021",0,"루치아노 파바로티"],["Andrea Bocelli","LEGENDS","#1831DC",0,"안드레아 보첼리"],["Wolfgang Amadeus Mozart","LEGENDS","#D1563D",0,"모차르트"],["Ludwig van Beethoven","LEGENDS","#3FDE88",0,"베토벤"],["Johann Sebastian Bach","LEGENDS","#9D16CA",0,"바흐"],["Frédéric Chopin","LEGENDS","#C0C62F",0,"쇼팽"]];
 
 const CATS = ['LEGENDS','POP','ROCK','HIP-HOP','K-POP','ASIA','EDM'];
 const CAT_LABEL = {
-  ALL: {en:'ALL', ko:'전체'},
-  LEGENDS: {en:'LEGENDS', ko:'레전드'},
-  POP: {en:'POP·R&B', ko:'팝·R&B'},
-  ROCK: {en:'ROCK', ko:'록'},
-  'HIP-HOP': {en:'HIP-HOP', ko:'힙합'},
-  'K-POP': {en:'K-POP', ko:'K-POP'},
-  ASIA: {en:'ASIA·LATIN', ko:'아시아·라틴'},
-  EDM: {en:'EDM·OST', ko:'EDM·OST'}
+  ALL: {en:'ALL', ko:'전체', zh:'全部', ja:'すべて', es:'TODOS', pt:'TODOS', ar:'الكل', hi:'सभी'},
+  LEGENDS: {en:'LEGENDS', ko:'레전드', zh:'传奇', ja:'レジェンド', es:'LEYENDAS', pt:'LENDAS', ar:'الأساطير', hi:'दिग्गज'},
+  POP: {en:'POP·R&B', ko:'팝·R&B', zh:'流行·R&B', ja:'ポップ・R&B', es:'POP·R&B', pt:'POP·R&B', ar:'بوب·R&B', hi:'पॉप·R&B'},
+  ROCK: {en:'ROCK', ko:'록', zh:'摇滚', ja:'ロック', es:'ROCK', pt:'ROCK', ar:'روك', hi:'रॉक'},
+  'HIP-HOP': {en:'HIP-HOP', ko:'힙합', zh:'嘻哈', ja:'ヒップホップ', es:'HIP-HOP', pt:'HIP-HOP', ar:'هيب هوب', hi:'हिप-हॉप'},
+  'K-POP': {en:'K-POP', ko:'K-POP', zh:'K-POP', ja:'K-POP', es:'K-POP', pt:'K-POP', ar:'K-POP', hi:'K-POP'},
+  ASIA: {en:'ASIA·LATIN', ko:'아시아·라틴', zh:'亚洲·拉丁', ja:'アジア・ラテン', es:'ASIA·LATINO', pt:'ÁSIA·LATINO', ar:'آسيا·لاتين', hi:'एशिया·लैटिन'},
+  EDM: {en:'EDM·OST', ko:'EDM·OST', zh:'电音·OST', ja:'EDM・OST', es:'EDM·BANDA SONORA', pt:'EDM·TRILHA', ar:'إلكتروني·تصويري', hi:'EDM·ओएसटी'}
 };
+
+/* ---------- languages (8) ---------- */
+const LANGS = ['en','ko','zh','ja','es','pt','ar','hi'];
+const LANG_NAME = {en:'English', ko:'한국어', zh:'中文', ja:'日本語', es:'Español', pt:'Português', ar:'العربية', hi:'हिन्दी'};
+const LANG_SHORT = {en:'EN', ko:'KO', zh:'ZH', ja:'JA', es:'ES', pt:'PT', ar:'AR', hi:'HI'};
+
+function detectLang(){
+  // 1) ?lang=xx URL override (for sharing / verification)
+  try{
+    const qp = new URLSearchParams(location.search).get('lang');
+    if(qp){
+      const l = qp.toLowerCase().slice(0, 2);
+      if(LANGS.indexOf(l) !== -1) return l;
+    }
+  }catch(e){}
+  // 2) saved choice
+  const saved = LS.get('goatwar.lang');
+  if(saved && LANGS.indexOf(saved) !== -1) return saved;
+  // 3) browser locale (first two letters), fallback en
+  let nav = '';
+  try{
+    nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+  }catch(e){ nav = 'en'; }
+  const l = String(nav).toLowerCase().slice(0, 2);
+  if(LANGS.indexOf(l) !== -1) return l;
+  return 'en';
+}
 
 const I18N = {
   en: {
-    docTitle: 'GOAT WAR — Who Is The GOAT?',
+    docTitle: 'ARTIST WARS — Who Is The GOAT?',
     demoLine: 'DEMO MODE · Real payments coming soon · No photos/logos used',
     brandSub: 'WHO IS THE GOAT?', brandSub2: ' · $1 = 1 TERRITORY',
     live: 'ARTISTS LIVE',
@@ -607,16 +701,24 @@ const I18N = {
     soundOn: 'Sound on — tap to mute',
     soundOff: 'Sound off — tap to unmute',
     soundNA: 'Sound is not available on this device',
+    langAria: 'Language',
     arenaTitle: 'LIVE TERRITORY ARENA',
     arenaTag: function(shown, total){ return 'TOP ' + shown + ' OF ' + total; },
     arenaZero: '0 RESULTS',
     arenaNote: function(chip){ return 'Tap a block to add $' + chip + ' · everyone else is in the leaderboard'; },
+    arenaNoteZero: 'Tap an artist to claim #1 with $1 — the territory arena wakes up the moment someone claims.',
     jump: 'See all ranks ↓',
     noRes: 'No artist matches',
     emptyAdd: function(q){ return '+ Add “' + q + '” for $1'; },
     emptySub: 'One tap puts them on the map at $1. Or pick your own color in “+ ADD ARTIST”.',
+    zeroTitle: 'NO CHAMPION YET',
+    zeroSub: 'Tap any artist below to claim #1 with $1!',
+    zeroViewTitle: 'NO TERRITORY HERE YET',
+    zeroViewSub: 'Tap an artist below to claim this spot with $1!',
+    zeroTag: 'NO #1 YET',
+    zeroAria: function(n){ return 'Claim #1 for ' + n + ' with $1'; },
     logTitle: 'BATTLE LOG',
-    logEmpty: 'No battles yet — tap a block to start the war.',
+    logEmpty: 'No battles yet — claim #1 with $1 to start the war.',
     logVote: function(n,a,need){ return n + ' +$' + a + ' → $' + need + ' to #1!'; },
     logLead: function(n,a,t){ return n + ' +$' + a + ' → extending the lead ($' + t + ')'; },
     logTakeover: function(n,a,t){ return n + ' +$' + a + ' → 👑 TAKES #1! ($' + t + ')'; },
@@ -626,6 +728,7 @@ const I18N = {
     boardTag: function(all, shown){ return shown >= all ? ('ALL ' + all) : ('TOP ' + shown + ' OF ' + all); },
     thRank: '#', thArtist: 'ARTIST', thAmt: '$', thShare: '%', thNeed: 'TO #1',
     leading: 'LEADING',
+    claimOne: 'CLAIM #1',
     toggleAll: 'SHOW ALL', toggleTop: 'TOP 100',
     moreAll: function(n){ return 'SHOW ALL ' + n + ' ↓'; },
     moreTop: 'SHOW TOP 100 ONLY ↑',
@@ -634,17 +737,18 @@ const I18N = {
     colorL: 'COLOR', catL: 'CATEGORY', cancel: 'CANCEL', confirmAdd: 'ENTER THE ARENA · $1',
     errName: 'Type a name first.', errDup: 'That artist is already in the arena.',
     resetTitle: 'RESET THE WAR?',
-    resetBody: 'Every dollar you added and every custom artist will be removed. The arena goes back to the starting line-up. This cannot be undone.',
+    resetBody: 'Every dollar you added and every custom artist will be removed. Every artist goes back to $0 — no champion. This cannot be undone.',
     resetOk: 'YES, RESET',
-    toastReset: 'Arena reset to the starting line-up.',
+    toastReset: 'Arena reset — everyone is back at $0.',
     toastAdded: function(n){ return '“' + n + '” joined the arena · $1'; },
     toTitle: 'TAKEOVER', toSub: function(n,a){ return n + ' takes #1 · ' + a; },
     t100Title: 'ENTERED TOP 100!', t100Sub: function(n,r,a){ return n + ' · #' + r + ' · ' + a; },
-    posterFootL: 'GOAT WAR · DEMO', posterFootR: 'no photos · no logos · no payments',
+    posterFootL: 'ARTIST WARS · DEMO', posterFootR: 'no photos · no logos · no payments',
     posterMore: function(n){ return '+ ' + n + ' more artists in the arena'; },
     posterSub: function(pct){ return '#1 · ' + pct + '% OF THE POOL'; },
     pSave: 'SAVE PNG', pClose: 'CLOSE',
     pSaved: 'Poster saved as PNG.', pFail: 'Could not save the image on this device.',
+    posterZero: 'No champion yet — claim #1 with $1 first.',
     footSub: 'Fan-made demo. Artist names are plain text on color blocks — no photos, no official logos, no real payments. Live search uses the iTunes Search API (MusicBrainz fallback): artist names and genres as text only.',
     boardEmpty: 'No artists match this search.',
     apiTitle: 'LIVE ARTIST SEARCH',
@@ -662,11 +766,11 @@ const I18N = {
     liveTag: 'LIVE'
   },
   ko: {
-    docTitle: 'GOAT WAR — 역대 최고 아티스트 영토 전쟁',
-    demoLine: 'DEMO MODE · 실제 결제 준비 중 · 사진/로고 0건',
+    docTitle: 'ARTIST WARS — 역대 최고 아티스트 영토 전쟁',
+    demoLine: '데모 모드 · 실제 결제 준비 중 · 사진·로고 0건',
     brandSub: 'WHO IS THE GOAT?', brandSub2: ' · $1 = 영토 1',
     live: '아티스트 참전',
-    poolK: '총 상금 풀',
+    poolK: '지금까지 모인 총액',
     leaderK: '현재 1위',
     searchPh: function(n){ return '아티스트 ' + n + '명 또는 전 세계 아티스트 검색…'; },
     searchAria: '아티스트 검색',
@@ -674,16 +778,24 @@ const I18N = {
     soundOn: '소리 켜짐 — 누르면 끄기',
     soundOff: '소리 꺼짐 — 누르면 켜기',
     soundNA: '이 기기에서는 소리를 낼 수 없습니다',
+    langAria: '언어 선택',
     arenaTitle: '실시간 영토 아레나',
     arenaTag: function(shown, total){ return '상위 ' + shown + ' / ' + total + '명'; },
     arenaZero: '0건',
     arenaNote: function(chip){ return '블록을 탭하면 +$' + chip + ' · 나머지 순위는 리더보드에'; },
+    arenaNoteZero: '아티스트를 탭해 첫 $1(약 1,400원)로 1위를 차지하세요 — 첫 입금 즉시 영토 아레나가 켜집니다.',
     jump: '전체 순위 보기 ↓',
     noRes: '검색 결과가 없습니다:',
     emptyAdd: function(q){ return '+ “' + q + '” $1로 바로 투입!'; },
     emptySub: '한 번 누르면 $1로 아레나에 입장. 색·카테고리는 “+ 아티스트 추가”에서 고를 수 있습니다.',
-    logTitle: '전투 로그',
-    logEmpty: '아직 전투가 없습니다 — 블록을 탭해 시작하세요.',
+    zeroTitle: '아직 1위가 없습니다',
+    zeroSub: '아래 아티스트를 탭해 첫 $1(약 1,400원)로 왕좌를 차지하세요!',
+    zeroViewTitle: '이 화면에는 아직 영토가 없습니다',
+    zeroViewSub: '아래 아티스트를 탭해 첫 $1로 이 자리를 차지하세요!',
+    zeroTag: '아직 1위 없음',
+    zeroAria: function(n){ return n + '에게 $1로 1위를 차지시키기'; },
+    logTitle: '실시간 역전',
+    logEmpty: '아직 전투가 없습니다 — 첫 $1로 왕좌를 차지해 전쟁을 시작하세요.',
     logVote: function(n,a,need){ return n + ' +$' + a + ' → 1위 탈환까지 $' + need + '!'; },
     logLead: function(n,a,t){ return n + ' +$' + a + ' → 1위 수성 ($' + t + ')'; },
     logTakeover: function(n,a,t){ return n + ' +$' + a + ' → 👑 1위 탈환! ($' + t + ')'; },
@@ -691,8 +803,9 @@ const I18N = {
     logAdd: function(n){ return n + ' 아레나 입장 · $1'; },
     boardTitle: '리더보드',
     boardTag: function(all, shown){ return shown >= all ? ('전체 ' + all + '명') : ('TOP ' + shown + ' / ' + all + '명'); },
-    thRank: '#', thArtist: '아티스트', thAmt: '금액', thShare: '점유율', thNeed: '1위까지',
+    thRank: '#', thArtist: '아티스트', thAmt: '금액', thShare: '점유율', thNeed: '1위 차지하기',
     leading: '1위 수성',
+    claimOne: '첫 $1 도전',
     toggleAll: '전체 보기', toggleTop: 'TOP 100만',
     moreAll: function(n){ return '전체 ' + n + '명 보기 ↓'; },
     moreTop: 'TOP 100만 보기 ↑',
@@ -701,17 +814,18 @@ const I18N = {
     colorL: '대표 색상', catL: '카테고리', cancel: '취소', confirmAdd: '아레나 투입 · $1',
     errName: '이름을 먼저 입력하세요.', errDup: '이미 아레나에 있는 아티스트입니다.',
     resetTitle: '전체 초기화할까요?',
-    resetBody: '내가 넣은 모든 금액과 추가한 아티스트가 지워지고 처음 라인업으로 돌아갑니다. 되돌릴 수 없습니다.',
+    resetBody: '내가 넣은 모든 금액과 추가한 아티스트가 지워지고 모든 아티스트가 $0으로 돌아갑니다. 되돌릴 수 없습니다.',
     resetOk: '초기화',
-    toastReset: '처음 라인업으로 되돌렸습니다.',
+    toastReset: '모두 $0으로 되돌렸습니다. 아직 1위가 없습니다.',
     toastAdded: function(n){ return '“' + n + '” 아레나 입장 · $1'; },
     toTitle: '1위 탈환!', toSub: function(n,a){ return n + ', ' + a + '로 1위 등극'; },
     t100Title: 'TOP 100 진입!', t100Sub: function(n,r,a){ return n + ' · #' + r + ' · ' + a; },
-    posterFootL: 'GOAT WAR · DEMO', posterFootR: '실제 결제 없음 · 사진·로고 0건',
+    posterFootL: 'ARTIST WARS · DEMO', posterFootR: '실제 결제 없음 · 사진·로고 0건',
     posterMore: function(n){ return '+ 아레나에 ' + n + '명 더'; },
     posterSub: function(pct){ return '#1 · 풀의 ' + pct + '%'; },
     pSave: 'PNG 저장', pClose: '닫기',
-    pSaved: '포스터 PNG로 저장했습니다.', pFail: '이 기기에서는 이미지 저장이 안 됩니다.',
+    pSaved: '포스터를 PNG로 저장했습니다.', pFail: '이 기기에서는 이미지가 저장되지 않습니다.',
+    posterZero: '아직 1위가 없습니다 — 먼저 첫 $1을 넣어 주세요.',
     footSub: '팬메이드 데모. 아티스트 이름은 텍스트와 컬러 블록만 사용 — 사진·공식 로고·실제 결제 0건. 실시간 검색은 iTunes Search API(폴백 MusicBrainz)의 이름·장르 텍스트만 사용합니다.',
     boardEmpty: '이 검색과 맞는 아티스트가 없습니다.',
     apiTitle: '실시간 아티스트 검색',
@@ -727,10 +841,472 @@ const I18N = {
     apiBadge: 'LIVE API',
     apiAdd: '+$1',
     liveTag: 'LIVE'
+  },
+  zh: {
+    docTitle: 'ARTIST WARS — 谁才是历史最强？',
+    demoLine: '演示模式 · 真实支付即将上线 · 不使用照片/标志',
+    brandSub: 'WHO IS THE GOAT?', brandSub2: ' · $1 = 1 块领地',
+    live: '位艺人已参战',
+    poolK: '累计总奖池',
+    leaderK: '当前第一',
+    searchPh: function(n){ return '搜索 ' + n + ' 位艺人 — 或全球任意艺人…'; },
+    searchAria: '搜索艺人',
+    clearAria: '清除搜索',
+    soundOn: '声音已开 — 点击静音',
+    soundOff: '声音已关 — 点击开启',
+    soundNA: '此设备无法播放声音',
+    langAria: '选择语言',
+    arenaTitle: '实时领地竞技场',
+    arenaTag: function(shown, total){ return '前 ' + shown + ' / ' + total + ' 位'; },
+    arenaZero: '0 个结果',
+    arenaNote: function(chip){ return '点击方块加 $' + chip + ' · 其他艺人在排行榜中'; },
+    arenaNoteZero: '点击下方任意艺人，用 $1 抢先登顶 — 第一笔 $1 到账即刻开启领地竞技场。',
+    jump: '查看全部排名 ↓',
+    noRes: '没有匹配的艺人：',
+    emptyAdd: function(q){ return '+ 把“' + q + '”以 $1 加入'; },
+    emptySub: '点一下即以 $1 上榜。也可以在“+ 添加艺人”里自选颜色。',
+    zeroTitle: '还没有冠军',
+    zeroSub: '点击下方任意艺人，用第一笔 $1 抢占第 1 名！',
+    zeroViewTitle: '这里还没有领地',
+    zeroViewSub: '点击下方艺人，用第一笔 $1 抢占这个位置！',
+    zeroTag: '暂无第一',
+    zeroAria: function(n){ return '用 $1 让 ' + n + ' 登顶第 1 名'; },
+    logTitle: '实时战况',
+    logEmpty: '还没有战况 — 用第一笔 $1 登顶，开启这场战争。',
+    logVote: function(n,a,need){ return n + ' +$' + a + ' → 距第 1 名还差 $' + need + '!'; },
+    logLead: function(n,a,t){ return n + ' +$' + a + ' → 稳居第 1 ($' + t + ')'; },
+    logTakeover: function(n,a,t){ return n + ' +$' + a + ' → 👑 登顶第 1! ($' + t + ')'; },
+    logTop100: function(n,a,r){ return n + ' +$' + a + ' → 🔥 进入 TOP 100! (#' + r + ')'; },
+    logAdd: function(n){ return n + ' 加入竞技场 · $1'; },
+    boardTitle: '排行榜',
+    boardTag: function(all, shown){ return shown >= all ? ('全部 ' + all + ' 位') : ('TOP ' + shown + ' / ' + all + ' 位'); },
+    thRank: '#', thArtist: '艺人', thAmt: '金额', thShare: '份额', thNeed: '登顶需',
+    leading: '保持第一',
+    claimOne: '抢先 $1',
+    toggleAll: '查看全部', toggleTop: '仅 TOP 100',
+    moreAll: function(n){ return '查看全部 ' + n + ' 位 ↓'; },
+    moreTop: '仅看 TOP 100 ↑',
+    addBtn: '+ 添加艺人', shareBtn: '分享卡片', resetBtn: '重置',
+    addTitle: '添加艺人', nameL: '名称', namePh: '输入艺人名称…',
+    colorL: '代表色', catL: '分类', cancel: '取消', confirmAdd: '加入竞技场 · $1',
+    errName: '请先输入名称。', errDup: '这位艺人已经在竞技场里了。',
+    resetTitle: '重置整场战争？',
+    resetBody: '你投入的所有金额和添加的艺人都会被清除，所有艺人回到 $0。此操作不可撤销。',
+    resetOk: '确认重置',
+    toastReset: '已重置 — 所有艺人回到 $0，暂无第一。',
+    toastAdded: function(n){ return '“' + n + '”加入竞技场 · $1'; },
+    toTitle: '夺冠！', toSub: function(n,a){ return n + ' 以 ' + a + ' 登上第 1'; },
+    t100Title: '进入 TOP 100！', t100Sub: function(n,r,a){ return n + ' · #' + r + ' · ' + a; },
+    posterFootL: 'ARTIST WARS · DEMO', posterFootR: '无真实支付 · 照片/标志 0 张',
+    posterMore: function(n){ return '+ 竞技场还有 ' + n + ' 位艺人'; },
+    posterSub: function(pct){ return '#1 · 占总池 ' + pct + '%'; },
+    pSave: '保存 PNG', pClose: '关闭',
+    pSaved: '海报已保存为 PNG。', pFail: '此设备无法保存图片。',
+    posterZero: '还没有冠军 — 请先用 $1 登顶。',
+    footSub: '粉丝自制演示。艺人名称仅以文字和色块呈现 — 无照片、无官方标志、无真实支付。实时搜索仅使用 iTunes Search API（MusicBrainz 兜底）的名称与流派文字。',
+    boardEmpty: '没有符合此搜索的艺人。',
+    apiTitle: '实时艺人搜索',
+    apiSrcItunes: 'iTunes Search API',
+    apiSrcMb: 'MusicBrainz 兜底',
+    apiSrcWait: 'iTunes → MusicBrainz',
+    apiLoading: function(q){ return '正在全球搜索“' + q + '”…'; },
+    apiHint: function(n, src){ return '实时结果 ' + n + ' 位 · ' + src + ' — 点击即以 $1 加入竞技场'; },
+    apiErr: '实时搜索暂时不可用（iTunes + MusicBrainz）。请使用下方的直接添加按钮。',
+    apiNone: function(q){ return '“' + q + '”没有实时 API 结果。请使用下方的直接添加按钮。'; },
+    apiAllPresent: '实时结果都已经在竞技场里了。',
+    apiRetry: '重试',
+    apiBadge: 'LIVE API',
+    apiAdd: '+$1',
+    liveTag: 'LIVE'
+  },
+  ja: {
+    docTitle: 'ARTIST WARS — 史上最高のアーティストは誰だ？',
+    demoLine: 'デモモード · 実際の決済は準備中 · 写真・ロゴ不使用',
+    brandSub: 'WHO IS THE GOAT?', brandSub2: ' · $1 = 領土 1',
+    live: 'アーティスト参戦',
+    poolK: '現在の合計プール',
+    leaderK: '現在の1位',
+    searchPh: function(n){ return 'アーティスト' + n + '組 または世界中のアーティストを検索…'; },
+    searchAria: 'アーティストを検索',
+    clearAria: '検索をクリア',
+    soundOn: 'サウンド ON — タップでミュート',
+    soundOff: 'サウンド OFF — タップで ON',
+    soundNA: 'この端末ではサウンドを再生できません',
+    langAria: '言語を選択',
+    arenaTitle: 'リアルタイム領土アリーナ',
+    arenaTag: function(shown, total){ return '上位 ' + shown + ' / ' + total + '組'; },
+    arenaZero: '0件',
+    arenaNote: function(chip){ return 'ブロックをタップすると +$' + chip + ' · ほかの順位はリーダーボードへ'; },
+    arenaNoteZero: '下のアーティストをタップして、最初の $1 で1位を獲得しよう — 最初の1票で領土アリーナが動き出します。',
+    jump: '全順位を見る ↓',
+    noRes: '一致するアーティストがいません：',
+    emptyAdd: function(q){ return '+「' + q + '」を $1 で参加'; },
+    emptySub: '1タップで $1 でランクイン。「+ アーティスト追加」から色も選べます。',
+    zeroTitle: 'まだ王者なし',
+    zeroSub: '下のアーティストをタップして、最初の $1 で1位の座を獲得しよう！',
+    zeroViewTitle: 'ここにはまだ領土がありません',
+    zeroViewSub: '下のアーティストをタップして、最初の $1 でこの席を獲得しよう！',
+    zeroTag: '1位なし',
+    zeroAria: function(n){ return n + ' を $1 で1位にする'; },
+    logTitle: 'リアルタイム逆転ログ',
+    logEmpty: 'まだバトルはありません — 最初の $1 で1位を奪って戦いを始めよう。',
+    logVote: function(n,a,need){ return n + ' +$' + a + ' → 1位まであと $' + need + '!'; },
+    logLead: function(n,a,t){ return n + ' +$' + a + ' → 1位を死守 ($' + t + ')'; },
+    logTakeover: function(n,a,t){ return n + ' +$' + a + ' → 👑 1位を奪取! ($' + t + ')'; },
+    logTop100: function(n,a,r){ return n + ' +$' + a + ' → 🔥 TOP 100 入り! (#' + r + ')'; },
+    logAdd: function(n){ return n + ' がアリーナに参戦 · $1'; },
+    boardTitle: 'リーダーボード',
+    boardTag: function(all, shown){ return shown >= all ? ('全 ' + all + '組') : ('TOP ' + shown + ' / ' + all + '組'); },
+    thRank: '#', thArtist: 'アーティスト', thAmt: '金額', thShare: '占有率', thNeed: '1位まで',
+    leading: '1位を死守',
+    claimOne: '$1で1位に',
+    toggleAll: 'すべて表示', toggleTop: 'TOP 100のみ',
+    moreAll: function(n){ return '全 ' + n + '組を見る ↓'; },
+    moreTop: 'TOP 100のみ表示 ↑',
+    addBtn: '+ アーティスト追加', shareBtn: 'カード共有', resetBtn: 'リセット',
+    addTitle: 'アーティストを追加', nameL: '名前', namePh: 'アーティスト名を入力…',
+    colorL: 'カラー', catL: 'カテゴリー', cancel: 'キャンセル', confirmAdd: 'アリーナに参戦 · $1',
+    errName: '先に名前を入力してください。', errDup: 'このアーティストはすでにアリーナにいます。',
+    resetTitle: '戦いをリセットしますか？',
+    resetBody: '追加した金額とカスタムアーティストがすべて消え、全アーティストが $0 に戻ります。元に戻せません。',
+    resetOk: 'リセットする',
+    toastReset: 'リセットしました — 全員 $0、王者なし。',
+    toastAdded: function(n){ return '「' + n + '」がアリーナに参戦 · $1'; },
+    toTitle: '1位を奪取！', toSub: function(n,a){ return n + ' が ' + a + ' で1位に'; },
+    t100Title: 'TOP 100 入り！', t100Sub: function(n,r,a){ return n + ' · #' + r + ' · ' + a; },
+    posterFootL: 'ARTIST WARS · DEMO', posterFootR: '実際の決済なし · 写真・ロゴ0件',
+    posterMore: function(n){ return '+ アリーナにあと ' + n + '組'; },
+    posterSub: function(pct){ return '#1 · プールの ' + pct + '%'; },
+    pSave: 'PNGを保存', pClose: '閉じる',
+    pSaved: 'ポスターをPNGで保存しました。', pFail: 'この端末では画像を保存できません。',
+    posterZero: 'まだ王者なし — まず最初の $1 を入れてください。',
+    footSub: 'ファンメイドのデモ。アーティスト名はテキストとカラーブロックのみ — 写真・公式ロゴ・実際の決済は0件。リアルタイム検索は iTunes Search API（予備：MusicBrainz）の名前とジャンルのテキストのみ使用します。',
+    boardEmpty: 'この検索に一致するアーティストがいません。',
+    apiTitle: 'リアルタイムアーティスト検索',
+    apiSrcItunes: 'iTunes Search API',
+    apiSrcMb: 'MusicBrainz 予備',
+    apiSrcWait: 'iTunes → MusicBrainz',
+    apiLoading: function(q){ return '「' + q + '」を世界中から検索中…'; },
+    apiHint: function(n, src){ return 'リアルタイム結果 ' + n + '件 · ' + src + ' — タップで $1 でアリーナに参加'; },
+    apiErr: 'リアルタイム検索は現在利用できません（iTunes + MusicBrainz）。下の直接追加ボタンをお使いください。',
+    apiNone: function(q){ return '「' + q + '」のリアルタイムAPI結果はありません。下の直接追加ボタンをお使いください。'; },
+    apiAllPresent: 'リアルタイム結果はすべてすでにアリーナにいます。',
+    apiRetry: '再試行',
+    apiBadge: 'LIVE API',
+    apiAdd: '+$1',
+    liveTag: 'LIVE'
+  },
+  es: {
+    docTitle: 'ARTIST WARS — ¿Quién es el GOAT?',
+    demoLine: 'MODO DEMO · Pagos reales próximamente · Sin fotos ni logos',
+    brandSub: 'WHO IS THE GOAT?', brandSub2: ' · $1 = 1 TERRITORIO',
+    live: 'ARTISTAS EN VIVO',
+    poolK: 'POZO TOTAL',
+    leaderK: 'LÍDER',
+    searchPh: function(n){ return 'Busca entre ' + n + ' artistas — o cualquier artista del mundo…'; },
+    searchAria: 'Buscar artistas',
+    clearAria: 'Borrar búsqueda',
+    soundOn: 'Sonido activado — toca para silenciar',
+    soundOff: 'Sonido desactivado — toca para activar',
+    soundNA: 'El sonido no está disponible en este dispositivo',
+    langAria: 'Idioma',
+    arenaTitle: 'ARENA DE TERRITORIO EN VIVO',
+    arenaTag: function(shown, total){ return 'TOP ' + shown + ' DE ' + total; },
+    arenaZero: '0 RESULTADOS',
+    arenaNote: function(chip){ return 'Toca un bloque para sumar $' + chip + ' · el resto está en la tabla'; },
+    arenaNoteZero: 'Toca un artista para reclamar el #1 con $1 — la arena de territorio despierta en cuanto alguien reclama.',
+    jump: 'Ver todos los puestos ↓',
+    noRes: 'Ningún artista coincide',
+    emptyAdd: function(q){ return '+ Añadir “' + q + '” por $1'; },
+    emptySub: 'Un toque lo pone en el mapa por $1. O elige tu color en “+ AÑADIR ARTISTA”.',
+    zeroTitle: 'AÚN NO HAY CAMPEÓN',
+    zeroSub: '¡Toca cualquier artista de abajo para reclamar el #1 con $1!',
+    zeroViewTitle: 'AÚN NO HAY TERRITORIO AQUÍ',
+    zeroViewSub: '¡Toca un artista de abajo para reclamar este lugar con $1!',
+    zeroTag: 'SIN #1 AÚN',
+    zeroAria: function(n){ return 'Reclamar el #1 para ' + n + ' con $1'; },
+    logTitle: 'REGISTRO DE BATALLA',
+    logEmpty: 'Aún no hay batallas — reclama el #1 con $1 para empezar la guerra.',
+    logVote: function(n,a,need){ return n + ' +$' + a + ' → ¡a $' + need + ' del #1!'; },
+    logLead: function(n,a,t){ return n + ' +$' + a + ' → amplía el liderato ($' + t + ')'; },
+    logTakeover: function(n,a,t){ return n + ' +$' + a + ' → 👑 ¡TOMA EL #1! ($' + t + ')'; },
+    logTop100: function(n,a,r){ return n + ' +$' + a + ' → 🔥 ¡ENTRA AL TOP 100! (#' + r + ')'; },
+    logAdd: function(n){ return n + ' entra en la arena · $1'; },
+    boardTitle: 'CLASIFICACIÓN',
+    boardTag: function(all, shown){ return shown >= all ? ('TODOS ' + all) : ('TOP ' + shown + ' DE ' + all); },
+    thRank: '#', thArtist: 'ARTISTA', thAmt: '$', thShare: '%', thNeed: 'AL #1',
+    leading: 'LIDERA',
+    claimOne: 'RECLAMAR #1',
+    toggleAll: 'VER TODOS', toggleTop: 'TOP 100',
+    moreAll: function(n){ return 'VER TODOS ' + n + ' ↓'; },
+    moreTop: 'SOLO TOP 100 ↑',
+    addBtn: '+ AÑADIR ARTISTA', shareBtn: 'COMPARTIR', resetBtn: 'REINICIAR',
+    addTitle: 'AÑADIR UN ARTISTA', nameL: 'NOMBRE', namePh: 'Nombre del artista…',
+    colorL: 'COLOR', catL: 'CATEGORÍA', cancel: 'CANCELAR', confirmAdd: 'ENTRAR A LA ARENA · $1',
+    errName: 'Escribe un nombre primero.', errDup: 'Ese artista ya está en la arena.',
+    resetTitle: '¿REINICIAR LA GUERRA?',
+    resetBody: 'Se borrarán todos los dólares que añadiste y todos los artistas personalizados, y todos volverán a $0. No se puede deshacer.',
+    resetOk: 'SÍ, REINICIAR',
+    toastReset: 'Arena reiniciada — todos vuelven a $0.',
+    toastAdded: function(n){ return '“' + n + '” entra en la arena · $1'; },
+    toTitle: 'TOMA EL #1', toSub: function(n,a){ return n + ' toma el #1 · ' + a; },
+    t100Title: '¡ENTRA AL TOP 100!', t100Sub: function(n,r,a){ return n + ' · #' + r + ' · ' + a; },
+    posterFootL: 'ARTIST WARS · DEMO', posterFootR: 'sin fotos · sin logos · sin pagos',
+    posterMore: function(n){ return '+ ' + n + ' artistas más en la arena'; },
+    posterSub: function(pct){ return '#1 · ' + pct + '% DEL POZO'; },
+    pSave: 'GUARDAR PNG', pClose: 'CERRAR',
+    pSaved: 'Póster guardado como PNG.', pFail: 'No se pudo guardar la imagen en este dispositivo.',
+    posterZero: 'Aún no hay campeón — reclama el #1 con $1 primero.',
+    footSub: 'Demo hecha por fans. Los nombres de artistas son texto plano sobre bloques de color — sin fotos, sin logos oficiales, sin pagos reales. La búsqueda en vivo usa la iTunes Search API (respaldo MusicBrainz): solo nombres y géneros como texto.',
+    boardEmpty: 'Ningún artista coincide con esta búsqueda.',
+    apiTitle: 'BÚSQUEDA DE ARTISTAS EN VIVO',
+    apiSrcItunes: 'iTunes Search API',
+    apiSrcMb: 'Respaldo MusicBrainz',
+    apiSrcWait: 'iTunes → MusicBrainz',
+    apiLoading: function(q){ return 'Buscando artistas de todo el mundo para “' + q + '”…'; },
+    apiHint: function(n, src){ return n + ' resultado' + (n === 1 ? '' : 's') + ' en vivo · ' + src + ' — toca para entrar a la arena por $1'; },
+    apiErr: 'La búsqueda en vivo no está disponible ahora (iTunes + MusicBrainz). Usa el botón de añadir directo.',
+    apiNone: function(q){ return 'Sin resultados en vivo para “' + q + '”. Usa el botón de añadir directo.'; },
+    apiAllPresent: 'Todos los resultados en vivo ya están en la arena.',
+    apiRetry: 'REINTENTAR',
+    apiBadge: 'LIVE API',
+    apiAdd: '+$1',
+    liveTag: 'LIVE'
+  },
+  pt: {
+    docTitle: 'ARTIST WARS — Quem é o GOAT?',
+    demoLine: 'MODO DEMO · Pagamentos reais em breve · Sem fotos nem logos',
+    brandSub: 'WHO IS THE GOAT?', brandSub2: ' · $1 = 1 TERRITÓRIO',
+    live: 'ARTISTAS AO VIVO',
+    poolK: 'PRÊMIO ACUMULADO',
+    leaderK: 'LÍDER',
+    searchPh: function(n){ return 'Busque entre ' + n + ' artistas — ou qualquer artista do mundo…'; },
+    searchAria: 'Buscar artistas',
+    clearAria: 'Limpar busca',
+    soundOn: 'Som ligado — toque para silenciar',
+    soundOff: 'Som desligado — toque para ativar',
+    soundNA: 'O som não está disponível neste dispositivo',
+    langAria: 'Idioma',
+    arenaTitle: 'ARENA DE TERRITÓRIO AO VIVO',
+    arenaTag: function(shown, total){ return 'TOP ' + shown + ' DE ' + total; },
+    arenaZero: '0 RESULTADOS',
+    arenaNote: function(chip){ return 'Toque em um bloco para somar $' + chip + ' · os demais estão na tabela'; },
+    arenaNoteZero: 'Toque em um artista para reivindicar o #1 com $1 — a arena de território acorda assim que alguém reivindica.',
+    jump: 'Ver todas as posições ↓',
+    noRes: 'Nenhum artista corresponde',
+    emptyAdd: function(q){ return '+ Adicionar “' + q + '” por $1'; },
+    emptySub: 'Um toque coloca no mapa por $1. Ou escolha sua cor em “+ ADICIONAR ARTISTA”.',
+    zeroTitle: 'AINDA SEM CAMPEÃO',
+    zeroSub: 'Toque em qualquer artista abaixo para reivindicar o #1 com $1!',
+    zeroViewTitle: 'AINDA SEM TERRITÓRIO AQUI',
+    zeroViewSub: 'Toque em um artista abaixo para reivindicar este lugar com $1!',
+    zeroTag: 'SEM #1 AINDA',
+    zeroAria: function(n){ return 'Reivindicar o #1 para ' + n + ' com $1'; },
+    logTitle: 'REGISTRO DE BATALHA',
+    logEmpty: 'Ainda sem batalhas — reivindique o #1 com $1 para começar a guerra.',
+    logVote: function(n,a,need){ return n + ' +$' + a + ' → faltam $' + need + ' para o #1!'; },
+    logLead: function(n,a,t){ return n + ' +$' + a + ' → ampliando a liderança ($' + t + ')'; },
+    logTakeover: function(n,a,t){ return n + ' +$' + a + ' → 👑 ASSUME O #1! ($' + t + ')'; },
+    logTop100: function(n,a,r){ return n + ' +$' + a + ' → 🔥 ENTROU NO TOP 100! (#' + r + ')'; },
+    logAdd: function(n){ return n + ' entra na arena · $1'; },
+    boardTitle: 'CLASSIFICAÇÃO',
+    boardTag: function(all, shown){ return shown >= all ? ('TODOS ' + all) : ('TOP ' + shown + ' DE ' + all); },
+    thRank: '#', thArtist: 'ARTISTA', thAmt: '$', thShare: '%', thNeed: 'PARA O #1',
+    leading: 'LIDERANDO',
+    claimOne: 'REIVINDICAR #1',
+    toggleAll: 'VER TODOS', toggleTop: 'TOP 100',
+    moreAll: function(n){ return 'VER TODOS ' + n + ' ↓'; },
+    moreTop: 'SÓ TOP 100 ↑',
+    addBtn: '+ ADICIONAR ARTISTA', shareBtn: 'COMPARTILHAR', resetBtn: 'REINICIAR',
+    addTitle: 'ADICIONAR UM ARTISTA', nameL: 'NOME', namePh: 'Nome do artista…',
+    colorL: 'COR', catL: 'CATEGORIA', cancel: 'CANCELAR', confirmAdd: 'ENTRAR NA ARENA · $1',
+    errName: 'Digite um nome primeiro.', errDup: 'Esse artista já está na arena.',
+    resetTitle: 'REINICIAR A GUERRA?',
+    resetBody: 'Todos os dólares que você adicionou e todos os artistas personalizados serão removidos, e todos voltam a $0. Não dá para desfazer.',
+    resetOk: 'SIM, REINICIAR',
+    toastReset: 'Arena reiniciada — todos de volta a $0.',
+    toastAdded: function(n){ return '“' + n + '” entrou na arena · $1'; },
+    toTitle: 'ASSUMIU O #1', toSub: function(n,a){ return n + ' assume o #1 · ' + a; },
+    t100Title: 'ENTROU NO TOP 100!', t100Sub: function(n,r,a){ return n + ' · #' + r + ' · ' + a; },
+    posterFootL: 'ARTIST WARS · DEMO', posterFootR: 'sem fotos · sem logos · sem pagamentos',
+    posterMore: function(n){ return '+ ' + n + ' artistas na arena'; },
+    posterSub: function(pct){ return '#1 · ' + pct + '% DO PRÊMIO'; },
+    pSave: 'SALVAR PNG', pClose: 'FECHAR',
+    pSaved: 'Pôster salvo como PNG.', pFail: 'Não foi possível salvar a imagem neste dispositivo.',
+    posterZero: 'Ainda sem campeão — reivindique o #1 com $1 primeiro.',
+    footSub: 'Demo feita por fãs. Os nomes dos artistas são texto simples sobre blocos de cor — sem fotos, sem logos oficiais, sem pagamentos reais. A busca ao vivo usa a iTunes Search API (alternativa MusicBrainz): apenas nomes e gêneros como texto.',
+    boardEmpty: 'Nenhum artista corresponde a esta busca.',
+    apiTitle: 'BUSCA DE ARTISTAS AO VIVO',
+    apiSrcItunes: 'iTunes Search API',
+    apiSrcMb: 'Alternativa MusicBrainz',
+    apiSrcWait: 'iTunes → MusicBrainz',
+    apiLoading: function(q){ return 'Buscando artistas do mundo todo para “' + q + '”…'; },
+    apiHint: function(n, src){ return n + ' resultado' + (n === 1 ? '' : 's') + ' ao vivo · ' + src + ' — toque para entrar na arena por $1'; },
+    apiErr: 'A busca ao vivo está indisponível agora (iTunes + MusicBrainz). Use o botão de adicionar direto.',
+    apiNone: function(q){ return 'Sem resultado ao vivo para “' + q + '”. Use o botão de adicionar direto.'; },
+    apiAllPresent: 'Todos os resultados ao vivo já estão na arena.',
+    apiRetry: 'TENTAR DE NOVO',
+    apiBadge: 'LIVE API',
+    apiAdd: '+$1',
+    liveTag: 'LIVE'
+  },
+  ar: {
+    docTitle: 'ARTIST WARS — من هو الأعظم؟',
+    demoLine: 'وضع تجريبي · الدفع الحقيقي قريبًا · بدون صور أو شعارات',
+    brandSub: 'WHO IS THE GOAT?', brandSub2: ' · $1 = إقليم واحد',
+    live: 'فنان على الهواء',
+    poolK: 'إجمالي الجائزة',
+    leaderK: 'المتصدر حاليًا',
+    searchPh: function(n){ return 'ابحث بين ' + n + ' فنان — أو أي فنان في العالم…'; },
+    searchAria: 'ابحث عن الفنانين',
+    clearAria: 'مسح البحث',
+    soundOn: 'الصوت مفعّل — اضغط للكتم',
+    soundOff: 'الصوت مكتوم — اضغط للتشغيل',
+    soundNA: 'الصوت غير متاح على هذا الجهاز',
+    langAria: 'اختر اللغة',
+    arenaTitle: 'ساحة الأقاليم المباشرة',
+    arenaTag: function(shown, total){ return 'أفضل ' + shown + ' من ' + total; },
+    arenaZero: '0 نتائج',
+    arenaNote: function(chip){ return 'اضغط على مربع لتضيف $' + chip + ' · والباقي في لوحة الصدارة'; },
+    arenaNoteZero: 'اضغط على أي فنان بالأسفل لاحتلال المركز #1 مقابل $1 — تبدأ الساحة فور وصول أول $1.',
+    jump: 'عرض كل المراكز ↓',
+    noRes: 'لا يوجد فنان مطابق',
+    emptyAdd: function(q){ return '+ أضف “' + q + '” مقابل $1'; },
+    emptySub: 'ضغطة واحدة تضعه على الخريطة مقابل $1. أو اختر لونك من “+ إضافة فنان”.',
+    zeroTitle: 'لا يوجد بطل بعد',
+    zeroSub: 'اضغط على أي فنان بالأسفل لتحتل المركز #1 بأول $1!',
+    zeroViewTitle: 'لا يوجد إقليم هنا بعد',
+    zeroViewSub: 'اضغط على فنان بالأسفل لاحتلال هذا المكان بأول $1!',
+    zeroTag: 'لا #1 بعد',
+    zeroAria: function(n){ return 'احتلال #1 لـ ' + n + ' مقابل $1'; },
+    logTitle: 'سجل المعركة المباشر',
+    logEmpty: 'لا معارك بعد — احتل #1 بأول $1 لتبدأ الحرب.',
+    logVote: function(n,a,need){ return n + ' +$' + a + ' → بقي $' + need + ' للمركز #1!'; },
+    logLead: function(n,a,t){ return n + ' +$' + a + ' → يعزّز الصدارة ($' + t + ')'; },
+    logTakeover: function(n,a,t){ return n + ' +$' + a + ' → 👑 احتل المركز #1! ($' + t + ')'; },
+    logTop100: function(n,a,r){ return n + ' +$' + a + ' → 🔥 دخل TOP 100! (#' + r + ')'; },
+    logAdd: function(n){ return n + ' دخل الساحة · $1'; },
+    boardTitle: 'لوحة الصدارة',
+    boardTag: function(all, shown){ return shown >= all ? ('الكل ' + all) : ('أفضل ' + shown + ' من ' + all); },
+    thRank: '#', thArtist: 'الفنان', thAmt: 'المبلغ', thShare: 'النسبة', thNeed: 'للوصول إلى #1',
+    leading: 'في الصدارة',
+    claimOne: 'احتلال #1',
+    toggleAll: 'عرض الكل', toggleTop: 'أفضل 100 فقط',
+    moreAll: function(n){ return 'عرض كل الـ ' + n + ' ↓'; },
+    moreTop: 'أفضل 100 فقط ↑',
+    addBtn: '+ إضافة فنان', shareBtn: 'مشاركة البطاقة', resetBtn: 'إعادة تعيين',
+    addTitle: 'إضافة فنان', nameL: 'الاسم', namePh: 'اسم الفنان…',
+    colorL: 'اللون', catL: 'الفئة', cancel: 'إلغاء', confirmAdd: 'دخول الساحة · $1',
+    errName: 'اكتب اسمًا أولًا.', errDup: 'هذا الفنان موجود بالفعل في الساحة.',
+    resetTitle: 'إعادة تعيين الحرب؟',
+    resetBody: 'سيتم حذف كل الدولارات التي أضفتها وكل الفنانين المخصصين، ويعود جميع الفنانين إلى $0. لا يمكن التراجع.',
+    resetOk: 'نعم، إعادة تعيين',
+    toastReset: 'تمت إعادة التعيين — الجميع عادوا إلى $0.',
+    toastAdded: function(n){ return '“' + n + '” انضم إلى الساحة · $1'; },
+    toTitle: 'احتلال المركز #1', toSub: function(n,a){ return n + ' يحتل #1 · ' + a; },
+    t100Title: 'دخل TOP 100!', t100Sub: function(n,r,a){ return n + ' · #' + r + ' · ' + a; },
+    posterFootL: 'ARTIST WARS · DEMO', posterFootR: 'بدون صور · بدون شعارات · بدون دفع',
+    posterMore: function(n){ return '+ ' + n + ' فنانًا آخر في الساحة'; },
+    posterSub: function(pct){ return '#1 · ' + pct + '% من الجائزة'; },
+    pSave: 'حفظ PNG', pClose: 'إغلاق',
+    pSaved: 'تم حفظ الملصق بصيغة PNG.', pFail: 'تعذّر حفظ الصورة على هذا الجهاز.',
+    posterZero: 'لا يوجد بطل بعد — احتل #1 بأول $1 أولًا.',
+    footSub: 'عرض تجريبي من المعجبين. أسماء الفنانين نص عادي على مربعات ملوّنة — بدون صور أو شعارات رسمية أو مدفوعات حقيقية. البحث المباشر يستخدم iTunes Search API (وبديل MusicBrainz): الأسماء والأنواع النصية فقط.',
+    boardEmpty: 'لا يوجد فنان يطابق هذا البحث.',
+    apiTitle: 'بحث مباشر عن الفنانين',
+    apiSrcItunes: 'iTunes Search API',
+    apiSrcMb: 'بديل MusicBrainz',
+    apiSrcWait: 'iTunes → MusicBrainz',
+    apiLoading: function(q){ return 'جارٍ البحث عن “' + q + '” حول العالم…'; },
+    apiHint: function(n, src){ return n + ' نتيجة مباشرة · ' + src + ' — اضغط للانضمام إلى الساحة مقابل $1'; },
+    apiErr: 'البحث المباشر غير متاح الآن (iTunes + MusicBrainz). استخدم زر الإضافة المباشرة بالأسفل.',
+    apiNone: function(q){ return 'لا نتيجة مباشرة لـ “' + q + '”. استخدم زر الإضافة المباشرة بالأسفل.'; },
+    apiAllPresent: 'كل النتائج المباشرة موجودة بالفعل في الساحة.',
+    apiRetry: 'إعادة المحاولة',
+    apiBadge: 'LIVE API',
+    apiAdd: '+$1',
+    liveTag: 'LIVE'
+  },
+  hi: {
+    docTitle: 'ARTIST WARS — सबसे महान कौन है?',
+    demoLine: 'डेमो मोड · असली भुगतान जल्द · कोई फोटो/लोगो नहीं',
+    brandSub: 'WHO IS THE GOAT?', brandSub2: ' · $1 = 1 इलाका',
+    live: 'कलाकार लाइव',
+    poolK: 'कुल इनाम राशि',
+    leaderK: 'अभी नंबर 1',
+    searchPh: function(n){ return n + ' कलाकारों में खोजें — या दुनिया का कोई भी कलाकार…'; },
+    searchAria: 'कलाकार खोजें',
+    clearAria: 'खोज साफ़ करें',
+    soundOn: 'आवाज़ चालू — म्यूट करने के लिए टैप करें',
+    soundOff: 'आवाज़ बंद — चालू करने के लिए टैप करें',
+    soundNA: 'इस डिवाइस पर आवाज़ उपलब्ध नहीं है',
+    langAria: 'भाषा चुनें',
+    arenaTitle: 'लाइव इलाका अखाड़ा',
+    arenaTag: function(shown, total){ return 'टॉप ' + shown + ' / ' + total; },
+    arenaZero: '0 नतीजे',
+    arenaNote: function(chip){ return 'ब्लॉक पर टैप करके +$' + chip + ' जोड़ें · बाकी लीडरबोर्ड में हैं'; },
+    arenaNoteZero: 'नीचे किसी कलाकार पर टैप करके पहले $1 से #1 हासिल करें — पहली एंट्री के साथ ही इलाका अखाड़ा शुरू हो जाता है।',
+    jump: 'सभी रैंक देखें ↓',
+    noRes: 'कोई कलाकार मेल नहीं खाता',
+    emptyAdd: function(q){ return '+ “' + q + '” को $1 में जोड़ें'; },
+    emptySub: 'एक टैप में $1 पर मैप पर आ जाएगा। या “+ कलाकार जोड़ें” में अपना रंग चुनें।',
+    zeroTitle: 'अभी कोई चैंपियन नहीं',
+    zeroSub: 'नीचे किसी भी कलाकार पर टैप करें और पहले $1 से #1 पर कब्ज़ा करें!',
+    zeroViewTitle: 'यहाँ अभी कोई इलाका नहीं',
+    zeroViewSub: 'नीचे किसी कलाकार पर टैप करें और पहले $1 से यह जगह हासिल करें!',
+    zeroTag: '#1 बाकी',
+    zeroAria: function(n){ return n + ' के लिए $1 में #1 हासिल करें'; },
+    logTitle: 'लाइव मुकाबला लॉग',
+    logEmpty: 'अभी कोई मुकाबला नहीं — पहले $1 से #1 हासिल करके जंग शुरू करें।',
+    logVote: function(n,a,need){ return n + ' +$' + a + ' → #1 तक $' + need + ' बाकी!'; },
+    logLead: function(n,a,t){ return n + ' +$' + a + ' → बढ़त बढ़ाई ($' + t + ')'; },
+    logTakeover: function(n,a,t){ return n + ' +$' + a + ' → 👑 #1 पर कब्ज़ा! ($' + t + ')'; },
+    logTop100: function(n,a,r){ return n + ' +$' + a + ' → 🔥 टॉप 100 में एंट्री! (#' + r + ')'; },
+    logAdd: function(n){ return n + ' अखाड़े में शामिल · $1'; },
+    boardTitle: 'लीडरबोर्ड',
+    boardTag: function(all, shown){ return shown >= all ? ('सभी ' + all) : ('टॉप ' + shown + ' / ' + all); },
+    thRank: '#', thArtist: 'कलाकार', thAmt: 'रकम', thShare: 'हिस्सा', thNeed: '#1 तक',
+    leading: 'नंबर 1 पर',
+    claimOne: '#1 हासिल करें',
+    toggleAll: 'सभी देखें', toggleTop: 'सिर्फ़ टॉप 100',
+    moreAll: function(n){ return 'सभी ' + n + ' देखें ↓'; },
+    moreTop: 'सिर्फ़ टॉप 100 ↑',
+    addBtn: '+ कलाकार जोड़ें', shareBtn: 'कार्ड शेयर', resetBtn: 'रीसेट',
+    addTitle: 'कलाकार जोड़ें', nameL: 'नाम', namePh: 'कलाकार का नाम लिखें…',
+    colorL: 'रंग', catL: 'श्रेणी', cancel: 'रद्द करें', confirmAdd: 'अखाड़े में शामिल हों · $1',
+    errName: 'पहले नाम लिखें।', errDup: 'यह कलाकार पहले से अखाड़े में है।',
+    resetTitle: 'जंग रीसेट करें?',
+    resetBody: 'आपकी जोड़ी हर रकम और कस्टम कलाकार हट जाएँगे और सभी कलाकार $0 पर लौट आएँगे। इसे वापस नहीं किया जा सकता।',
+    resetOk: 'हाँ, रीसेट करें',
+    toastReset: 'रीसेट हो गया — सभी $0 पर, कोई #1 नहीं।',
+    toastAdded: function(n){ return '“' + n + '” अखाड़े में शामिल · $1'; },
+    toTitle: '#1 पर कब्ज़ा', toSub: function(n,a){ return n + ' ने #1 लिया · ' + a; },
+    t100Title: 'टॉप 100 में एंट्री!', t100Sub: function(n,r,a){ return n + ' · #' + r + ' · ' + a; },
+    posterFootL: 'ARTIST WARS · DEMO', posterFootR: 'कोई फोटो नहीं · कोई लोगो नहीं · कोई भुगतान नहीं',
+    posterMore: function(n){ return '+ अखाड़े में ' + n + ' और कलाकार'; },
+    posterSub: function(pct){ return '#1 · पूल का ' + pct + '%'; },
+    pSave: 'PNG सेव करें', pClose: 'बंद करें',
+    pSaved: 'पोस्टर PNG में सेव हो गया।', pFail: 'इस डिवाइस पर इमेज सेव नहीं हो सकी।',
+    posterZero: 'अभी कोई चैंपियन नहीं — पहले $1 से #1 हासिल करें।',
+    footSub: 'फैन-मेड डेमो। कलाकारों के नाम रंगीन ब्लॉकों पर सादा टेक्स्ट हैं — कोई फोटो, आधिकारिक लोगो या असली भुगतान नहीं। लाइव सर्च iTunes Search API (बैकअप MusicBrainz) के नाम और शैली टेक्स्ट ही इस्तेमाल करती है।',
+    boardEmpty: 'इस खोज से मेल खाता कोई कलाकार नहीं।',
+    apiTitle: 'लाइव कलाकार खोज',
+    apiSrcItunes: 'iTunes Search API',
+    apiSrcMb: 'MusicBrainz बैकअप',
+    apiSrcWait: 'iTunes → MusicBrainz',
+    apiLoading: function(q){ return '“' + q + '” के लिए दुनिया भर के कलाकार खोजे जा रहे हैं…'; },
+    apiHint: function(n, src){ return n + ' लाइव नतीजे · ' + src + ' — टैप करके $1 में अखाड़े में शामिल हों'; },
+    apiErr: 'लाइव सर्च अभी उपलब्ध नहीं है (iTunes + MusicBrainz)। नीचे सीधे जोड़ने वाला बटन इस्तेमाल करें।',
+    apiNone: function(q){ return '“' + q + '” के लिए कोई लाइव API नतीजा नहीं। नीचे सीधे जोड़ने वाला बटन इस्तेमाल करें।'; },
+    apiAllPresent: 'सभी लाइव नतीजे पहले से अखाड़े में हैं।',
+    apiRetry: 'फिर कोशिश करें',
+    apiBadge: 'LIVE API',
+    apiAdd: '+$1',
+    liveTag: 'LIVE'
   }
 };
 
-function T(){ return I18N[state.lang]; }
+function T(){ return I18N[state.lang] || I18N.en; }
 
 /* ---------- storage ---------- */
 const LS = {
@@ -745,7 +1321,7 @@ const LS = {
 
 /* ---------- state ---------- */
 const state = {
-  lang: LS.get('goatwar.lang') === 'ko' ? 'ko' : 'en',
+  lang: detectLang(),
   sound: LS.get('goatwar.sound') !== '0',
   chip: 10,
   filter: 'ALL',
@@ -779,10 +1355,11 @@ const el = {
   logEl: $('log'), logTitle: $('logTitle'),
   boardBody: $('boardBody'), boardTag: $('boardTag'), boardTitle: $('boardTitle'), toggleAll: $('toggleAll'), moreBtn: $('moreBtn'),
   thRank: $('thRank'), thArtist: $('thArtist'), thAmt: $('thAmt'), thShare: $('thShare'), thNeed: $('thNeed'),
-  poolVal: $('poolVal'), poolK: $('poolK'), leaderK: $('leaderK'), leaderSw: $('leaderSw'), leaderName: $('leaderName'), leaderAmt: $('leaderAmt'),
+  poolVal: $('poolVal'), poolK: $('poolK'), poolKrw: $('poolKrw'), leaderK: $('leaderK'), leaderStat: $('leaderStat'), leaderSw: $('leaderSw'), leaderName: $('leaderName'), leaderAmt: $('leaderAmt'),
   countBadge: $('countBadge'), badgeTxt: $('badgeTxt'), brandSub: $('brandSub'), brandSub2: $('brandSub2'),
   q: $('q'), qClear: $('qClear'), filters: $('filters'), chips: $('chips'),
-  langEn: $('langEn'), langKo: $('langKo'), soundBtn: $('soundBtn'),
+  langSel: $('langSel'), soundBtn: $('soundBtn'),
+  zeroState: $('zeroState'), zeroTitle: $('zeroTitle'), zeroSub: $('zeroSub'), zeroGrid: $('zeroGrid'),
   addBtn: $('addBtn'), shareBtn: $('shareBtn'), resetBtn: $('resetBtn'),
   addModal: $('addModal'), nameInput: $('artistName'), swatches: $('swatches'), catSeg: $('catSeg'), addErr: $('addErr'),
   addCancel: $('addCancel'), addConfirm: $('addConfirm'), addTitle: $('addTitle'),
@@ -841,7 +1418,7 @@ function loadArtists(){
   state.byId.clear();
   let seq = 0;
   ROSTER.forEach(function(row){
-    const name = row[0], cat = row[1], color = row[2], v = row[3], alias = row[4] || '';
+    const name = row[0], cat = row[1], color = row[2], v = 0, alias = row[4] || '';
     state.artists.push({ id: slug(name), name: name, alias: alias, cat: cat, color: color, v: v, added: 0, custom: false, seq: seq++ });
   });
   // custom artists: one localStorage key per artist
@@ -874,6 +1451,14 @@ function loadArtists(){
     if(a && isFinite(n) && n > 0) a.added = Math.floor(n);
   });
   state.rankOrder = [];
+}
+
+/* popular quick-claim suggestions shown in the zero-start arena */
+const POPULAR_IDS = ['michael-jackson','bts','taylor-swift','queen','blackpink','lim-young-woong','the-beatles','iu','adele','elvis-presley','bruno-mars','drake'];
+function popArtists(){
+  const out = [];
+  for(const id of POPULAR_IDS){ const a = state.byId.get(id); if(a) out.push(a); }
+  return out;
 }
 
 function totalPool(){
@@ -956,7 +1541,8 @@ const Sound = (function(){
 let toastTimer = null;
 function toast(kind, icon, title, sub, ms){
   const node = document.createElement('div');
-  node.className = 'toast ' + (kind || '');
+  node.className = 'toast notranslate ' + (kind || '');
+  node.setAttribute('translate', 'no');
   node.innerHTML = (icon ? '<span class="ticon">' + icon + '</span>' : '') +
     '<div><div class="tt">' + esc(title) + '</div>' + (sub ? '<div class="ts">' + esc(sub) + '</div>' : '') + '</div>';
   el.toasts.appendChild(node);
@@ -989,7 +1575,7 @@ function renderLog(){
     else if(e.rank === 1) text = t.logLead(e.name, e.amt, e.total);
     else text = t.logVote(e.name, e.amt, e.need);
     html += '<li class="' + esc(e.type || 'vote') + '"><i class="dot" style="background:' + esc(e.color) + '"></i>' +
-            '<span class="tx">' + esc(text) + '</span><span class="tm">' + fmtTime(e.t) + '</span></li>';
+            '<span class="tx notranslate" translate="no">' + esc(text) + '</span><span class="tm">' + fmtTime(e.t) + '</span></li>';
   }
   el.logEl.innerHTML = html;
 }
@@ -1068,10 +1654,11 @@ function renderArena(view, ranked, rankOf, total){
   const W = el.arena.clientWidth, H = el.arena.clientHeight;
   if(!W || !H) return;
   const maxBlocks = W >= 640 ? 32 : 24;
-  const top = view.slice(0, maxBlocks);
+  const claimed = view.filter(function(a){ return amt(a) > 0; });
 
-  if(!top.length){
+  if(!view.length){
     blockEls.forEach(function(node){ node.style.display = 'none'; });
+    el.zeroState.hidden = true;
     el.emptyState.hidden = false;
     el.noResTxt.textContent = t.noRes;
     el.emptyQ.textContent = q;
@@ -1080,8 +1667,32 @@ function renderArena(view, ranked, rankOf, total){
     el.arenaTag.textContent = t.arenaZero;
     return;
   }
+
+  // nobody has claimed anything here yet → zero-start banner + $1 claim tiles
+  if(!claimed.length){
+    blockEls.forEach(function(node){ node.style.display = 'none'; });
+    el.emptyState.hidden = true;
+    el.zeroState.hidden = false;
+    const whole = total === 0 && view.length === state.artists.length;
+    el.zeroTitle.textContent = whole ? t.zeroTitle : t.zeroViewTitle;
+    el.zeroSub.textContent = whole ? t.zeroSub : t.zeroViewSub;
+    const list = (view.length < state.artists.length ? view : popArtists()).slice(0, 12);
+    let zhtml = '';
+    for(const a of list){
+      const aliasOk = state.lang === 'ko' && a.alias && a.alias !== a.name;
+      zhtml += '<button type="button" class="ztile notranslate" translate="no" data-id="' + esc(a.id) + '" style="--bc:' + esc(a.color) + '" aria-label="' + esc(t.zeroAria(a.name)) + '">' +
+        '<span class="ztop"><i class="sw" style="background:' + esc(a.color) + '"></i><span class="zn">' + esc(a.name) + '</span></span>' +
+        '<span class="zmeta">' + (aliasOk ? '<span class="za" translate="no">' + esc(a.alias) + '</span>' : '') + '<span class="zp" dir="ltr">+$1</span></span></button>';
+    }
+    el.zeroGrid.innerHTML = zhtml;
+    el.arenaTag.textContent = t.zeroTag;
+    return;
+  }
+
+  el.zeroState.hidden = true;
   el.emptyState.hidden = true;
-  el.arenaTag.textContent = t.arenaTag(top.length, view.length);
+  const top = claimed.slice(0, maxBlocks);
+  el.arenaTag.textContent = t.arenaTag(top.length, claimed.length);
 
   const items = top.map(function(a){ return { id: a.id, value: amt(a) }; });
   const rects = computeTreemap(items, W, H);
@@ -1095,7 +1706,8 @@ function renderArena(view, ranked, rankOf, total){
     if(!node){
       node = document.createElement('button');
       node.type = 'button';
-      node.className = 'blk';
+      node.className = 'blk notranslate';
+      node.setAttribute('translate', 'no');
       node.dataset.id = a.id;
       node.innerHTML = '<span class="top"><span class="rk"></span><span class="pct"></span></span>' +
                        '<span class="in"><span class="name"></span><span class="amt"></span></span>';
@@ -1119,14 +1731,14 @@ function renderArena(view, ranked, rankOf, total){
     const base = Math.sqrt(bw * bh);
     const pad = Math.max(4, Math.min(12, base * 0.055));
     node.style.padding = pad + 'px';
-    const nameSize = Math.max(10, Math.min(30, base * 0.165));
-    const amtSize = Math.max(10, Math.min(26, nameSize * 0.86));
+    const nameSize = Math.max(12, Math.min(32, base * 0.17));
+    const amtSize = Math.max(12, Math.min(27, nameSize * 0.86));
     node.style.setProperty('--ns', nameSize.toFixed(1) + 'px');
     node.style.setProperty('--as', amtSize.toFixed(1) + 'px');
 
-    const showName = bw >= 30 && bh >= 22;
-    const showAmt = bw >= 60 && bh >= 38;
-    const showTop = bw >= 110 && bh >= 70;
+    const showName = bw >= 34 && bh >= 24;
+    const showAmt = bw >= 64 && bh >= 40;
+    const showTop = bw >= 120 && bh >= 76;
     node.classList.toggle('no-name', !showName);
     node.classList.toggle('no-amt', !showAmt);
     node.classList.toggle('no-top', !showTop);
@@ -1150,7 +1762,7 @@ function fitBlockText(node, size){
     const c = node.clientWidth;
     const w = node.scrollWidth;
     if(!c || w <= c) break;
-    s = Math.max(9, s * (c / w) * 0.94);
+    s = Math.max(11, s * (c / w) * 0.94);
     node.style.fontSize = s.toFixed(1) + 'px';
   }
 }
@@ -1171,7 +1783,8 @@ function floatChip(node, text){
 function renderBoard(view, ranked, rankOf, total){
   const t = T();
   const LIMIT = 100;
-  const leaderAmt = ranked.length ? amt(ranked[0]) : 0;
+  const zero = total === 0;
+  const leaderAmt = zero ? 0 : amt(ranked[0]);
   const shown = state.showAll ? view : view.slice(0, LIMIT);
 
   let html = '';
@@ -1180,18 +1793,24 @@ function renderBoard(view, ranked, rankOf, total){
   } else {
     for(const a of shown){
       const rank = rankOf.get(a.id);
-      const share = total ? (amt(a) / total * 100) : 0;
-      const need = rank === 1 ? 0 : Math.max(1, leaderAmt - amt(a) + 1);
+      const v = amt(a);
+      const share = total && v > 0 ? (v / total * 100).toFixed(1) + '%' : '—';
+      const need = rank === 1 ? 0 : Math.max(1, leaderAmt - v + 1);
+      const needTxt = zero ? esc(t.claimOne) : (rank === 1 ? esc(t.leading) : '+$' + need);
+      const aliasOk = state.lang === 'ko' && a.alias && a.alias !== a.name;
       html += '<tr class="row" data-id="' + esc(a.id) + '" data-rank="' + rank + '">' +
         '<td class="rk">' + rank + '</td>' +
-        '<td><div class="nm"><i class="sw" style="background:' + esc(a.color) + '"></i><span>' + esc(a.name) + '</span>' + (a.live ? '<em class="lv">' + esc(t.liveTag) + '</em>' : '') + '</div></td>' +
-        '<td class="r am">' + money(amt(a)) + '</td>' +
-        '<td class="r sh">' + share.toFixed(1) + '%</td>' +
-        '<td class="r nd' + (rank === 1 ? ' lead' : '') + '">' + (rank === 1 ? esc(t.leading) : '+$' + need) + '</td>' +
+        '<td><div class="nm"><i class="sw" style="background:' + esc(a.color) + '"></i><div class="nz"><span class="nn notranslate" translate="no">' + esc(a.name) + '</span>' +
+        (aliasOk ? '<span class="al notranslate" translate="no">' + esc(a.alias) + '</span>' : '') +
+        '</div>' + (a.live ? '<em class="lv">' + esc(t.liveTag) + '</em>' : '') + '</div></td>' +
+        '<td class="r am">' + money(v) + '</td>' +
+        '<td class="r sh">' + share + '</td>' +
+        '<td class="r nd' + (!zero && rank === 1 ? ' lead' : '') + '">' + needTxt + '</td>' +
         '</tr>';
     }
   }
   el.boardBody.innerHTML = html;
+  el.boardBody.classList.toggle('is-zero', zero);
 
   const hasMore = view.length > LIMIT;
   el.boardTag.textContent = t.boardTag(view.length, shown.length);
@@ -1211,14 +1830,22 @@ function renderBoard(view, ranked, rankOf, total){
 function renderStats(ranked, total){
   const t = T();
   el.poolVal.textContent = money(total);
+  const ko = state.lang === 'ko';
+  el.poolKrw.hidden = !ko;
+  if(ko) el.poolKrw.textContent = '≈ ' + Math.round(total * 1400).toLocaleString('ko-KR') + '원';
   el.countBadge.textContent = state.artists.length + '+';
-  if(ranked.length){
+  const hasChampion = total > 0 && ranked.length > 0;
+  el.leaderStat.classList.toggle('is-zero', !hasChampion);
+  if(hasChampion){
     const ld = ranked[0];
     el.leaderSw.style.background = ld.color;
     el.leaderName.textContent = ld.name;
     el.leaderAmt.textContent = money(amt(ld));
+  } else {
+    el.leaderName.textContent = '—';
+    el.leaderAmt.textContent = '';
   }
-  el.arenaNote.textContent = t.arenaNote(state.chip);
+  el.arenaNote.textContent = hasChampion ? t.arenaNote(state.chip) : t.arenaNoteZero;
 }
 
 /* ---------- controls ---------- */
@@ -1241,7 +1868,7 @@ function updateFilters(){
 }
 function buildChips(){
   el.chips.innerHTML = [1,5,10,50].map(function(v){
-    return '<button type="button" class="chip" data-amt="' + v + '" aria-pressed="false">+$' + v + '</button>';
+    return '<button type="button" class="chip" data-amt="' + v + '" aria-pressed="false" dir="ltr">+$' + v + '</button>';
   }).join('');
 }
 function updateChips(){
@@ -1253,6 +1880,13 @@ function updateChips(){
 }
 
 /* ---------- language ---------- */
+function buildLangSel(){
+  el.langSel.innerHTML = LANGS.map(function(l){
+    return '<option value="' + l + '" lang="' + l + '">' + LANG_SHORT[l] + ' · ' + LANG_NAME[l] + '</option>';
+  }).join('');
+  el.langSel.value = state.lang;
+}
+
 function updateSoundBtn(){
   const t = T();
   const on = state.sound && Sound.supported;
@@ -1266,6 +1900,7 @@ function updateSoundBtn(){
 function applyLang(){
   const t = T();
   document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
   document.title = t.docTitle;
   el.brandSub.textContent = t.brandSub;
   el.brandSub2.textContent = t.brandSub2;
@@ -1288,10 +1923,8 @@ function applyLang(){
   el.q.placeholder = t.searchPh(state.artists.length);
   el.q.setAttribute('aria-label', t.searchAria);
   el.qClear.setAttribute('aria-label', t.clearAria);
-  el.langEn.classList.toggle('on', state.lang === 'en');
-  el.langKo.classList.toggle('on', state.lang === 'ko');
-  el.langEn.setAttribute('aria-pressed', state.lang === 'en' ? 'true' : 'false');
-  el.langKo.setAttribute('aria-pressed', state.lang === 'ko' ? 'true' : 'false');
+  el.langSel.value = state.lang;
+  el.langSel.setAttribute('aria-label', t.langAria);
   el.addTitle.textContent = t.addTitle;
   el.addNameL.textContent = t.nameL;
   el.addColorL.textContent = t.colorL;
@@ -1695,7 +2328,7 @@ function renderApiPanel(){
   shown.forEach(function(r, i){
     html += '<button type="button" class="api-item" data-i="' + i + '" style="border-left-color:' + esc(r.color) + '">' +
       '<i class="sw" style="background:' + esc(r.color) + '"></i>' +
-      '<span class="an">' + esc(r.name) + '</span>' +
+      '<span class="an notranslate" translate="no">' + esc(r.name) + '</span>' +
       (r.genre ? '<span class="ag">' + esc(r.genre) + '</span>' : '') +
       '<span class="api-badge">' + esc(t.apiBadge) + '</span>' +
       '<span class="api-plus">' + esc(t.apiAdd) + '</span>' +
@@ -1839,17 +2472,17 @@ function buildPoster(ranked, total){
   const rows = ranked.slice(0, 8);
   rows.forEach(function(a, i){
     list += '<li><span class="r">' + (i + 1) + '</span><i class="d" style="background:' + esc(a.color) + '"></i>' +
-            '<span class="n">' + esc(a.name) + '</span>' +
+            '<span class="n notranslate" translate="no">' + esc(a.name) + '</span>' +
             '<span class="a">' + money(amt(a)) + '</span>' +
             '<span class="p">' + (total ? (amt(a) / total * 100).toFixed(1) : '0.0') + '%</span></li>';
   });
 
   el.poster.innerHTML =
-    '<div class="p-kicker"><span>GOAT WAR</span><span>' + dateStr() + '</span></div>' +
+    '<div class="p-kicker"><span>ARTIST WARS</span><span>' + dateStr() + '</span></div>' +
     '<div class="p-title"><span class="l1">WHO IS THE</span><span class="l2">GOAT?</span></div>' +
-    '<div class="p-hero" style="background:' + esc(ld.color) + ';color:' + ink.color + (ink.plate ? ';text-shadow:0 1px 3px rgba(0,0,0,.85)' : '') + '">' +
+    '<div class="p-hero" style="background:' + esc(ld.color) + ';color:' + ink.color + (ink.plate ? ';box-shadow:inset 0 0 0 3px rgba(0,0,0,.4)' : '') + '">' +
       '<span class="crown">👑</span>' +
-      '<span class="hname">' + esc(ld.name) + '</span>' +
+      '<span class="hname notranslate" translate="no">' + esc(ld.name) + '</span>' +
       '<span class="hamt">' + money(amt(ld)) + '</span>' +
       '<span class="hsub">' + esc(t.posterSub((amt(ld) / total * 100).toFixed(1))) + '</span>' +
     '</div>' +
@@ -1862,6 +2495,7 @@ function buildPoster(ranked, total){
 function openShare(){
   const ranked = computeRanking();
   const total = totalPool();
+  if(total <= 0){ toast('', '👑', T().posterZero, '', 2600); return; }
   el.shareOverlay.hidden = false;
   buildPoster(ranked, total);
 }
@@ -1906,19 +2540,19 @@ function drawPosterCanvas(){
   g.textBaseline = 'alphabetic';
   g.textAlign = 'left';
   g.fillStyle = '#FFE14D';
-  g.font = '700 40px "Barlow Condensed", "Black Han Sans", sans-serif';
-  g.fillText('GOAT WAR', pad, 112);
+  g.font = '800 40px "Inter", "Noto Sans KR", sans-serif';
+  g.fillText('ARTIST WARS', pad, 112);
   g.textAlign = 'right';
-  g.fillStyle = '#98A4B8';
-  g.font = '500 32px "JetBrains Mono", monospace';
+  g.fillStyle = '#B6BED2';
+  g.font = '500 32px "Inter", "Noto Sans KR", monospace';
   g.fillText(dateStr(), W - pad, 112);
 
   g.textAlign = 'left';
   g.fillStyle = '#F5F7FA';
-  g.font = '800 168px "Barlow Condensed", "Black Han Sans", sans-serif';
-  g.fillText(fitText(g, 'WHO IS THE', W - pad * 2), pad, 262);
+  g.font = '700 132px "Inter", "Noto Sans KR", sans-serif';
+  g.fillText(fitText(g, 'WHO IS THE', W - pad * 2), pad, 250);
   g.fillStyle = '#FFE14D';
-  g.font = '400 320px "Black Han Sans", "Barlow Condensed", sans-serif';
+  g.font = '800 205px "Inter", "Noto Sans KR", sans-serif';
   g.fillText('GOAT?', pad - 6, 560);
 
   // hero card
@@ -1931,12 +2565,12 @@ function drawPosterCanvas(){
   g.font = '104px "Pretendard", "Noto Color Emoji", sans-serif';
   g.fillText('👑', hx + hw - 30, hy + 128);
   g.textAlign = 'left';
-  g.font = '700 92px "Barlow Condensed", "Black Han Sans", sans-serif';
+  g.font = '700 74px "Inter", "Noto Sans KR", sans-serif';
   g.fillText(fitText(g, ld.name, hw - 260), hx + 44, hy + 126);
-  g.font = '700 236px "JetBrains Mono", monospace';
+  g.font = '800 196px "Inter", "Noto Sans KR", monospace';
   g.fillText(money(amt(ld)), hx + 44, hy + 352);
   g.textAlign = 'right';
-  g.font = '600 32px "JetBrains Mono", monospace';
+  g.font = '600 32px "Inter", "Noto Sans KR", monospace';
   g.globalAlpha = 0.86;
   g.fillText(I18N[state.lang].posterSub((amt(ld) / total * 100).toFixed(1)), hx + hw - 44, hy + 348);
   g.globalAlpha = 1;
@@ -1958,32 +2592,32 @@ function drawPosterCanvas(){
   ranked.slice(0, 8).forEach(function(a, i){
     const y = listTop + i * rowH;
     g.textAlign = 'left';
-    g.fillStyle = '#98A4B8';
-    g.font = '600 30px "JetBrains Mono", monospace';
+    g.fillStyle = '#B6BED2';
+    g.font = '600 30px "Inter", "Noto Sans KR", monospace';
     g.fillText(String(i + 1), pad, y + 34);
     g.fillStyle = a.color;
     rrect(g, pad + 52, y + 6, 32, 32, 6); g.fill();
     g.fillStyle = '#F5F7FA';
-    g.font = '700 44px "Barlow Condensed", "Black Han Sans", sans-serif';
+    g.font = '700 36px "Inter", "Noto Sans KR", sans-serif';
     g.fillText(fitText(g, a.name, 520), pad + 104, y + 38);
     g.textAlign = 'right';
     g.fillStyle = '#F5F7FA';
-    g.font = '700 40px "JetBrains Mono", monospace';
+    g.font = '800 34px "Inter", "Noto Sans KR", monospace';
     g.fillText(money(amt(a)), W - pad - 136, y + 38);
-    g.fillStyle = '#98A4B8';
-    g.font = '500 32px "JetBrains Mono", monospace';
+    g.fillStyle = '#B6BED2';
+    g.font = '500 32px "Inter", "Noto Sans KR", monospace';
     g.fillText((amt(a) / total * 100).toFixed(1) + '%', W - pad, y + 38);
     g.textAlign = 'left';
   });
 
   // more line
-  g.fillStyle = '#98A4B8';
-  g.font = '600 30px "JetBrains Mono", monospace';
+  g.fillStyle = '#B6BED2';
+  g.font = '600 30px "Inter", "Noto Sans KR", monospace';
   g.fillText(I18N[state.lang].posterMore(Math.max(0, ranked.length - 8)), pad, listTop + 8 * rowH + 22);
 
   // footer
-  g.fillStyle = '#98A4B8';
-  g.font = '600 26px "JetBrains Mono", monospace';
+  g.fillStyle = '#B6BED2';
+  g.font = '600 26px "Inter", "Noto Sans KR", monospace';
   g.textAlign = 'left';
   g.fillText(I18N[state.lang].posterFootL, pad, H - 48);
   g.textAlign = 'right';
@@ -2055,8 +2689,11 @@ function bindEvents(){
     Sound.tick();
     render();
   });
-  el.langEn.addEventListener('click', function(){ setLang('en'); });
-  el.langKo.addEventListener('click', function(){ setLang('ko'); });
+  el.langSel.addEventListener('change', function(){ setLang(el.langSel.value); });
+  el.zeroGrid.addEventListener('click', function(e){
+    const b = e.target.closest('.ztile');
+    if(b && b.dataset.id) vote(b.dataset.id, 1);
+  });
   el.soundBtn.addEventListener('click', function(){
     if(!Sound.supported) return;
     state.sound = !state.sound;
@@ -2067,7 +2704,7 @@ function bindEvents(){
 
   el.boardBody.addEventListener('click', function(e){
     const tr = e.target.closest('tr.row');
-    if(tr && tr.dataset.id) vote(tr.dataset.id);
+    if(tr && tr.dataset.id) vote(tr.dataset.id, totalPool() === 0 ? 1 : undefined);
   });
   el.jumpBoard.addEventListener('click', function(){
     try{ el.boardPanel.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ el.boardPanel.scrollIntoView(); }
@@ -2136,9 +2773,14 @@ function bindEvents(){
 }
 
 function setLang(lang){
+  if(LANGS.indexOf(lang) === -1) lang = 'en';
   if(state.lang === lang) return;
   state.lang = lang;
   LS.set('goatwar.lang', lang);
+  try{
+    const u = new URL(location.href);
+    if(u.searchParams.has('lang')){ u.searchParams.set('lang', lang); history.replaceState(null, '', u.toString()); }
+  }catch(e){}
   Sound.tick();
   render();
 }
@@ -2147,6 +2789,7 @@ function setLang(lang){
 loadArtists();
 buildFilters();
 buildChips();
+buildLangSel();
 buildSwatches();
 buildCatSeg();
 bindEvents();
@@ -2155,7 +2798,7 @@ render();
 if(state.q && state.q.trim().length >= 2) scheduleLive(state.q);
 
 // expose a tiny debug hook for verification (harmless)
-window.__goatwar = { state: state, render: render, vote: vote, liveSearch: fetchLive, live: live };
+window.__goatwar = { state: state, render: render, vote: vote, liveSearch: fetchLive, live: live, setLang: setLang };
 
 })();
 </script>
