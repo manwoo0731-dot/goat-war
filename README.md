@@ -8,7 +8,7 @@ adds territory to an artist and pushes the ranking in real time. The first $1 cl
 ## What's here
 
 - `index.html` — the whole app (single static file, no build step).
-- `terms.html` · `privacy.html` · `refund.html` — Creem-review legal pages (Terms of Service, Privacy Policy,
+- `terms.html` · `privacy.html` · `refund.html` — Dodo Payments-review legal pages (Terms of Service, Privacy Policy,
   Refund Policy) with the same dark `#0B0D12` look and a link back to the arena.
 - `og-image.png` — 1200×630 share card (ARTIST WARS · $0 start).
 - `CNAME` — custom domain `artistwars.com` for GitHub Pages.
@@ -28,7 +28,7 @@ adds territory to an artist and pushes the ranking in real time. The first $1 cl
   Nancy Ajram). Real live amounts (`$0 vs $0` at launch, “First to $1?” badge); tapping a side opens that artist's
   boost modal.
 - **Artist boost + SHARE BATTLE modal** — tap any leaderboard row or VS side to open it: live rank, amount, pool %,
-  `+$1 / +$5 / +$10 / +$50` boost buttons and a 1-tap **SHARE BATTLE** button (X/Twitter intent; Web Share API
+  `+$1 / +$3 / +$5 / +$10` boost buttons and a 1-tap **SHARE BATTLE** button (X/Twitter intent; Web Share API
   where available, clipboard fallback + toast). Links look like `https://artistwars.com/?artist=<slug>` and open
   that artist's modal directly (e.g. `?artist=diljit-dosanjh`).
 - **REGIONS view (국가·지역 합산)** — `ARTISTS | REGIONS` toggle on the leaderboard aggregates live `$` totals and
@@ -84,9 +84,12 @@ adds territory to an artist and pushes the ranking in real time. The first $1 cl
 ## Demo mode — what is not connected yet
 
 - **No real payments.** The footer says `DEMO MODE · Real payments coming soon · No photos/logos used`.
-  Legal pages state the entertainment-only nature (no gambling, no prizes, no monetary return, no artist
-  ownership/endorsement), the localStorage-only demo privacy model, and the non-refundable digital-content
-  refund policy with a 7-day double-charge / failed-delivery exception via manwoo0731@gmail.com.
+  Legal pages state the entertainment-only nature (no gambling, no cash prizes, no donations, no charity, no monetary return,
+  no artist ownership/endorsement), the one-time digital display placement slots ($1, $3, $5, $10) on the public music
+  leaderboard, the localStorage-only demo privacy model, and the non-refundable once-live digital-content refund policy
+  (being outranked does not qualify for a refund) with a 7-day double-charge / failed-delivery exception via
+  manwoo0731@gmail.com. When payments go live they are processed by **Dodo Payments, Inc.** (https://dodopayments.com)
+  as Merchant of Record.
 - **No shared central database.** This GitHub Pages version is static: every dollar and custom artist is
   saved in the browser's `localStorage` (per device, per browser). A shared real-time global arena is planned
   via **Supabase / Cloudflare Worker**.
