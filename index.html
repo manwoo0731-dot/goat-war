@@ -551,6 +551,73 @@ button{font-family:inherit;touch-action:manipulation}
   .region-list{max-height:calc(100vh - 430px);min-height:280px;overflow-y:auto}
   .vs-card{min-width:250px}
 }
+
+/* ---------- SEASON 1 countdown badge ---------- */
+.season-badge{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,225,77,.55);background:linear-gradient(180deg, rgba(255,225,77,.18), rgba(255,225,77,.05));font:700 12px var(--font-board);letter-spacing:.05em;white-space:nowrap;flex:none}
+.season-badge .sb-k{color:var(--accent);font-weight:800;letter-spacing:.07em}
+.season-badge .sb-v{font:800 13px var(--font-mono);color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.season-badge .sb-sub{font:600 11px var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.season-badge.ended{border-color:var(--line-2);background:rgba(255,255,255,.04)}
+.season-badge.ended .sb-k{display:none}
+.season-badge.ended .sb-v{color:var(--ink-2);font-family:var(--font-board);letter-spacing:.04em}
+@media (max-width:480px){
+  .season-badge{height:26px;padding:0 8px;gap:5px;font-size:11px}
+  .season-badge .sb-k{font-size:10.5px;letter-spacing:.03em}
+  .season-badge .sb-v{font-size:12px}
+  .season-badge .sb-sub{display:none}
+}
+
+/* ---------- #1 PIONEER first-supporter pin (boost modal) ---------- */
+.am-pioneer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:9px 11px;border-radius:11px;border:1px solid rgba(255,225,77,.55);background:linear-gradient(180deg, rgba(255,225,77,.16), rgba(255,225,77,.04))}
+.ap-badge{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:800 11px var(--font-board);letter-spacing:.05em;white-space:nowrap;flex:none}
+.ap-txt{font:600 13px/1.35 var(--font-body);color:var(--ink-2);min-width:0;overflow-wrap:anywhere}
+.ap-txt b{font-weight:700;color:var(--ink)}
+.am-pio{margin:0 0 12px;padding:10px 11px;border-radius:11px;border:1px dashed var(--line-2);background:rgba(255,255,255,.03)}
+.am-pio-k{margin:0 0 8px;font:700 12px var(--font-board);letter-spacing:.04em;color:var(--muted)}
+.am-pio-row{display:flex;flex-direction:column;gap:6px}
+.am-pio input{height:42px;border-radius:9px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink);padding:0 10px;font:500 14px var(--font-body);outline:none;width:100%}
+.am-pio input:focus{border-color:var(--accent)}
+.am-pio input.bad{border-color:var(--danger);box-shadow:0 0 0 3px rgba(255,107,107,.16)}
+.am-pio-err{margin:6px 0 0;font:600 12.5px var(--font-body);color:var(--danger)}
+.am-pio-err:empty{display:none}
+
+/* ---------- ADD ARTIST v2 (API-first + category/region pickers) ---------- */
+.add-modal{width:min(100%,470px)}
+.add-search{display:flex;align-items:center;gap:8px;height:48px;padding:0 8px 0 12px;border-radius:11px;border:1px solid var(--line-2);background:var(--bg-2);margin-bottom:8px}
+.add-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,225,77,.14)}
+.add-search svg{flex:none;color:var(--muted)}
+.add-search input{flex:1;min-width:0;height:44px;border:0;background:transparent;color:var(--ink);font:500 16px var(--font-body);outline:none;padding:0}
+.add-search input::placeholder{color:var(--muted)}
+.add-search input::-webkit-search-cancel-button{display:none}
+.add-note{margin:0 0 8px;font:600 12.5px/1.4 var(--font-body);color:var(--muted);display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:18px}
+.add-note:empty{display:none}
+.add-results{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;max-height:232px;overflow-y:auto;scrollbar-width:thin}
+.add-results:empty{display:none}
+.add-res{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:6px 10px;border-radius:11px;border:1px solid var(--line-2);border-inline-start:4px solid var(--live);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;text-align:start;font-family:var(--font-body);-webkit-tap-highlight-color:transparent}
+.add-res:active{background:rgba(255,255,255,.09)}
+.add-res.on{border-color:var(--accent);background:rgba(255,225,77,.13);box-shadow:0 0 0 1px rgba(255,225,77,.4)}
+.add-res .sw{width:11px;height:11px;border-radius:3px;flex:none}
+.add-res .rn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15.5px/1.2 var(--font-title);letter-spacing:0}
+.add-res .rg{flex:none;font:600 11.5px var(--font-mono);color:var(--muted);white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.add-res .rc{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:999px;background:rgba(47,232,107,.14);border:1px solid rgba(47,232,107,.5);color:var(--live);font:700 10.5px var(--font-board);letter-spacing:.03em;white-space:nowrap;flex:none}
+.add-res .rsel{font:800 13px var(--font-mono);color:var(--accent);white-space:nowrap;flex:none;direction:ltr;unicode-bidi:isolate}
+.add-manual-toggle{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 2px;border:0;background:transparent;color:var(--muted);font:600 13px var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin:0 0 8px}
+.add-manual-toggle:hover{color:var(--ink)}
+.add-manual{margin:0 0 10px;padding:10px 11px 0;border-radius:11px;border:1px dashed var(--line-2);background:rgba(255,255,255,.025)}
+.add-manual .field{margin-bottom:10px}
+.add-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.add-grid .field{margin-bottom:0;min-width:0}
+.field select{height:48px;border-radius:10px;border:1px solid var(--line-2);background-color:var(--bg-2);color:var(--ink);padding:0 30px 0 10px;font:600 15px var(--font-body);outline:none;width:100%;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 21px,calc(100% - 11px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
+.field select:focus{border-color:var(--accent)}
+.field select option{background:#11141D;color:#F7F9FC}
+.add-sel{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,225,77,.45);background:rgba(255,225,77,.08);font:600 12.5px/1.35 var(--font-body);color:var(--ink-2);min-width:0}
+.add-sel:empty{display:none}
+.add-sel .sw{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
+.add-sel b{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+@media (max-width:480px){
+  .add-res .rg{display:none}
+  .add-modal{width:100%}
+}
 </style>
 </head>
 <body>
@@ -564,6 +631,11 @@ button{font-family:inherit;touch-action:manipulation}
       </div>
     </div>
     <div class="stats">
+      <div class="season-badge" id="seasonBadge" role="timer" aria-label="SEASON 1">
+        <span class="sb-k" id="seasonK">SEASON 1</span>
+        <span class="sb-v" id="seasonV" dir="ltr">D-30</span>
+        <span class="sb-sub" id="seasonSub" dir="ltr">29d 14h</span>
+      </div>
       <div class="live-badge"><i class="live-dot"></i><b id="countBadge">250+</b><span id="badgeTxt">ARTISTS LIVE</span></div>
       <div class="stat pool"><span class="k" id="poolK">TOTAL POOL</span><span class="vrow"><b class="v" id="poolVal">$0</b><i class="krw" id="poolKrw" hidden></i></span></div>
       <div class="stat leader is-zero" id="leaderStat"><span class="k" id="leaderK">LEADER</span><span class="v"><i class="sw" id="leaderSw"></i><b id="leaderName" class="notranslate" translate="no">—</b><span id="leaderAmt"></span></span></div>
@@ -696,26 +768,43 @@ button{font-family:inherit;touch-action:manipulation}
 </div>
 
 <div class="modal-back" id="addModal" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <div class="modal add-modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
     <h3 id="addTitle">ADD AN ARTIST</h3>
-    <label class="field">
-      <span id="addNameL">NAME</span>
-      <input id="artistName" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Artist name…">
-    </label>
-    <div class="field">
-      <span id="addColorL">COLOR</span>
-      <div class="swatches" id="swatches"></div>
+    <div class="add-search">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="addSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search official artists — iTunes / MusicBrainz" aria-label="Search official artists">
+      <button type="button" class="qclear" id="addSearchClear" aria-label="Clear search" hidden>×</button>
     </div>
-    <div class="field">
-      <span id="addCatL">CATEGORY</span>
-      <div class="seg" id="catSeg"></div>
-    </div>
+    <p class="add-note" id="addNote"></p>
+    <div class="add-results" id="addResults" role="group" aria-label="Official artist cards"></div>
     <div class="dupwarn" id="dupWarn" hidden role="status" aria-live="polite">
       <p class="dup-txt" id="dupTxt"></p>
       <div class="dup-acts">
         <button type="button" class="dup-use" id="dupUse"></button>
         <button type="button" class="dup-force" id="dupForce"></button>
       </div>
+    </div>
+    <button type="button" class="add-manual-toggle" id="addManualToggle" aria-expanded="false" aria-controls="addManual">Can't find them? Add manually</button>
+    <div class="add-manual" id="addManual" hidden>
+      <label class="field">
+        <span id="addNameL">NAME</span>
+        <input id="artistName" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Artist name…">
+      </label>
+    </div>
+    <div class="add-sel" id="addSel" hidden></div>
+    <div class="add-grid">
+      <label class="field">
+        <span id="addCatL">CATEGORY</span>
+        <select id="catSel"></select>
+      </label>
+      <label class="field">
+        <span id="addRegionL">REGION</span>
+        <select id="regionSel"></select>
+      </label>
+    </div>
+    <div class="field">
+      <span id="addColorL">COLOR</span>
+      <div class="swatches" id="swatches"></div>
     </div>
     <p class="err" id="addErr" role="alert"></p>
     <div class="modal-actions">
@@ -746,11 +835,23 @@ button{font-family:inherit;touch-action:manipulation}
       </div>
       <button type="button" class="am-close" id="amClose" aria-label="Close">×</button>
     </div>
+    <div class="am-pioneer" id="amPioneer" hidden>
+      <span class="ap-badge notranslate" translate="no">#1 PIONEER</span>
+      <span class="ap-txt" id="amPioneerTxt"></span>
+    </div>
     <p class="am-kicker" id="amBoostL">BOOST THIS ARTIST</p>
     <div class="am-stats">
       <div class="am-stat"><span class="k" id="amRankK">RANK</span><b id="amRank">—</b></div>
       <div class="am-stat"><span class="k" id="amAmtK">$</span><b id="amAmt" dir="ltr">$0</b></div>
       <div class="am-stat"><span class="k" id="amShareK">%</span><b id="amSharePct" dir="ltr">—</b></div>
+    </div>
+    <div class="am-pio" id="amPioForm" hidden>
+      <p class="am-pio-k" id="amPioK">Be the #1 PIONEER (optional)</p>
+      <div class="am-pio-row">
+        <input id="amPioName" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Supporter nickname (optional · 24)" aria-label="Supporter nickname">
+        <input id="amPioNote" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Short note (optional · 60)" aria-label="Pioneer note">
+      </div>
+      <p class="am-pio-err" id="amPioErr" role="alert"></p>
     </div>
     <div class="am-boost" id="amBoost" role="group"></div>
     <div class="modal-actions">
@@ -2076,6 +2177,192 @@ const I18N = {
 
 function T(){ return I18N[state.lang] || I18N.en; }
 
+/* ---------- SEASON 1 — one synchronized worldwide countdown clock ---------- */
+const SEASON_END_ISO = "2027-01-25T15:00:00Z";
+
+/* pre-launch polish strings (SEASON 1 badge · #1 PIONEER pin · API-first ADD ARTIST v2) */
+const I18N_EXTRA = {
+  en: {
+    seasonK: 'SEASON 1', seasonEnded: 'SEASON 1 ENDED',
+    seasonLeft: function(d, h){ return d + 'd ' + h + 'h'; },
+    seasonHours: function(h, m){ return h + 'h ' + m + 'm'; },
+    seasonAria: function(n){ return n > 0 ? ('Season 1 countdown — D-' + n + ' left') : 'Season 1 countdown — final hours'; },
+    dupMaybe: function(n){ return 'Maybe you meant: “' + n + '” — already in the arena.'; },
+    regionL: 'REGION',
+    addSearchPh: 'Search official artists — iTunes / MusicBrainz',
+    addSearchAria: 'Search official artists',
+    addSearchHint: 'Type a name, then tap an official artist card. Names and genres come from iTunes / MusicBrainz.',
+    addPickFirst: 'Pick an official artist card above, or add them manually.',
+    addManualToggle: "Can't find them? Add manually",
+    addManualToggleClose: 'Hide manual entry',
+    addSel: function(n){ return 'Selected: ' + n; },
+    addSelHint: 'official card · editable below',
+    pioneerK: 'Be the #1 PIONEER (optional)',
+    pioneerNamePh: 'Supporter nickname (optional · 24)',
+    pioneerNotePh: 'Short note (optional · 60)',
+    pioneerNameAria: 'Supporter nickname', pioneerNoteAria: 'Pioneer note',
+    pioneerFirst: 'First supporter',
+    pioneerAnon: 'First to put this artist on the map'
+  },
+  ko: {
+    seasonK: '시즌 1', seasonEnded: '시즌 1 종료',
+    seasonLeft: function(d, h){ return d + '일 ' + h + '시간'; },
+    seasonHours: function(h, m){ return h + '시간 ' + m + '분'; },
+    seasonAria: function(n){ return n > 0 ? ('시즌 1 카운트다운 — D-' + n + ' 남음') : '시즌 1 카운트다운 — 마지막 시간'; },
+    dupMaybe: function(n){ return '혹시 “' + n + '”인가요? 이미 아레나에 있습니다.'; },
+    regionL: '지역',
+    addSearchPh: '공식 아티스트 검색 — iTunes / MusicBrainz',
+    addSearchAria: '공식 아티스트 검색',
+    addSearchHint: '이름을 입력한 뒤 공식 아티스트 카드를 탭하세요. 이름과 장르는 iTunes / MusicBrainz에서 가져옵니다.',
+    addPickFirst: '위에서 공식 아티스트 카드를 고르거나, 직접 입력하세요.',
+    addManualToggle: '검색에 없나요? 직접 입력',
+    addManualToggleClose: '직접 입력 닫기',
+    addSel: function(n){ return '선택: ' + n; },
+    addSelHint: '공식 카드 · 아래에서 수정 가능',
+    pioneerK: '#1 PIONEER가 되어 보세요 (선택)',
+    pioneerNamePh: '지지자 닉네임 (선택 · 24자)',
+    pioneerNotePh: '한 줄 메시지 (선택 · 60자)',
+    pioneerNameAria: '지지자 닉네임', pioneerNoteAria: '피오니어 메시지',
+    pioneerFirst: '첫 지지자',
+    pioneerAnon: '이 아티스트에게 첫 영토를 만들어 준 팬'
+  },
+  zh: {
+    seasonK: '第1季', seasonEnded: '第1季结束',
+    seasonLeft: function(d, h){ return d + '天' + h + '小时'; },
+    seasonHours: function(h, m){ return h + '小时' + m + '分钟'; },
+    seasonAria: function(n){ return n > 0 ? ('第1季倒计时 — 剩 D-' + n) : '第1季倒计时 — 最后几小时'; },
+    dupMaybe: function(n){ return '你是不是想找“' + n + '”？已经在竞技场里了。'; },
+    regionL: '地区',
+    addSearchPh: '搜索官方艺人 — iTunes / MusicBrainz',
+    addSearchAria: '搜索官方艺人',
+    addSearchHint: '输入名字后点选官方艺人卡片。名字和流派来自 iTunes / MusicBrainz。',
+    addPickFirst: '请在上方选择官方艺人卡片，或手动添加。',
+    addManualToggle: '搜不到？手动添加',
+    addManualToggleClose: '收起手动添加',
+    addSel: function(n){ return '已选：' + n; },
+    addSelHint: '官方卡片 · 可在下方修改',
+    pioneerK: '成为 #1 PIONEER（可选）',
+    pioneerNamePh: '支持者昵称（可选 · 24字）',
+    pioneerNotePh: '一句留言（可选 · 60字）',
+    pioneerNameAria: '支持者昵称', pioneerNoteAria: '先锋留言',
+    pioneerFirst: '首位支持者',
+    pioneerAnon: '第一个让这位艺人上榜的粉丝'
+  },
+  ja: {
+    seasonK: 'シーズン1', seasonEnded: 'シーズン1 終了',
+    seasonLeft: function(d, h){ return d + '日' + h + '時間'; },
+    seasonHours: function(h, m){ return h + '時間' + m + '分'; },
+    seasonAria: function(n){ return n > 0 ? ('シーズン1 カウントダウン — D-' + n + ' 残り') : 'シーズン1 カウントダウン — 最終時間'; },
+    dupMaybe: function(n){ return 'もしかして「' + n + '」ですか？すでにアリーナにいます。'; },
+    regionL: '地域',
+    addSearchPh: '公式アーティストを検索 — iTunes / MusicBrainz',
+    addSearchAria: '公式アーティスト検索',
+    addSearchHint: '名前を入力して公式アーティストカードをタップ。名前とジャンルは iTunes / MusicBrainz から取得します。',
+    addPickFirst: '上の公式アーティストカードを選ぶか、手動で追加してください。',
+    addManualToggle: '見つからない？手動で入力',
+    addManualToggleClose: '手動入力欄を閉じる',
+    addSel: function(n){ return '選択中：' + n; },
+    addSelHint: '公式カード・下で編集できます',
+    pioneerK: '#1 PIONEER になる（任意）',
+    pioneerNamePh: '支持者ニックネーム（任意・24文字）',
+    pioneerNotePh: 'ひとことメッセージ（任意・60文字）',
+    pioneerNameAria: '支持者ニックネーム', pioneerNoteAria: 'パイオニアメッセージ',
+    pioneerFirst: '最初の支持者',
+    pioneerAnon: 'このアーティストを最初に地図に載せたファン'
+  },
+  es: {
+    seasonK: 'TEMPORADA 1', seasonEnded: 'TEMPORADA 1 TERMINADA',
+    seasonLeft: function(d, h){ return d + 'd ' + h + 'h'; },
+    seasonHours: function(h, m){ return h + 'h ' + m + 'm'; },
+    seasonAria: function(n){ return n > 0 ? ('Cuenta atrás de la Temporada 1 — faltan D-' + n) : 'Cuenta atrás de la Temporada 1 — últimas horas'; },
+    dupMaybe: function(n){ return '¿Quisiste decir “' + n + '”? Ya está en la arena.'; },
+    regionL: 'REGIÓN',
+    addSearchPh: 'Buscar artistas oficiales — iTunes / MusicBrainz',
+    addSearchAria: 'Buscar artistas oficiales',
+    addSearchHint: 'Escribe un nombre y toca una tarjeta oficial de artista. Nombres y géneros vienen de iTunes / MusicBrainz.',
+    addPickFirst: 'Elige una tarjeta oficial de artista arriba o añádelo manualmente.',
+    addManualToggle: '¿No lo encuentras? Añadir manualmente',
+    addManualToggleClose: 'Ocultar entrada manual',
+    addSel: function(n){ return 'Seleccionado: ' + n; },
+    addSelHint: 'tarjeta oficial · editable abajo',
+    pioneerK: 'Sé el #1 PIONEER (opcional)',
+    pioneerNamePh: 'Apodo del seguidor (opcional · 24)',
+    pioneerNotePh: 'Mensaje corto (opcional · 60)',
+    pioneerNameAria: 'Apodo del seguidor', pioneerNoteAria: 'Mensaje pionero',
+    pioneerFirst: 'Primer seguidor',
+    pioneerAnon: 'El primero en poner a este artista en el mapa'
+  },
+  pt: {
+    seasonK: 'TEMPORADA 1', seasonEnded: 'TEMPORADA 1 ENCERRADA',
+    seasonLeft: function(d, h){ return d + 'd ' + h + 'h'; },
+    seasonHours: function(h, m){ return h + 'h ' + m + 'm'; },
+    seasonAria: function(n){ return n > 0 ? ('Contagem regressiva da Temporada 1 — faltam D-' + n) : 'Contagem regressiva da Temporada 1 — últimas horas'; },
+    dupMaybe: function(n){ return 'Você quis dizer “' + n + '”? Já está na arena.'; },
+    regionL: 'REGIÃO',
+    addSearchPh: 'Buscar artistas oficiais — iTunes / MusicBrainz',
+    addSearchAria: 'Buscar artistas oficiais',
+    addSearchHint: 'Digite um nome e toque em um cartão oficial de artista. Nomes e gêneros vêm do iTunes / MusicBrainz.',
+    addPickFirst: 'Escolha um cartão oficial acima ou adicione manualmente.',
+    addManualToggle: 'Não encontrou? Adicionar manualmente',
+    addManualToggleClose: 'Ocultar entrada manual',
+    addSel: function(n){ return 'Selecionado: ' + n; },
+    addSelHint: 'cartão oficial · editável abaixo',
+    pioneerK: 'Seja o #1 PIONEER (opcional)',
+    pioneerNamePh: 'Apelido do apoiador (opcional · 24)',
+    pioneerNotePh: 'Mensagem curta (opcional · 60)',
+    pioneerNameAria: 'Apelido do apoiador', pioneerNoteAria: 'Mensagem pioneira',
+    pioneerFirst: 'Primeiro apoiador',
+    pioneerAnon: 'O primeiro a colocar este artista no mapa'
+  },
+  ar: {
+    seasonK: 'الموسم 1', seasonEnded: 'انتهى الموسم 1',
+    seasonLeft: function(d, h){ return d + 'ي ' + h + 'س'; },
+    seasonHours: function(h, m){ return h + 'س ' + m + 'د'; },
+    seasonAria: function(n){ return n > 0 ? ('عد تنازلي للموسم 1 — باقي D-' + n) : 'عد تنازلي للموسم 1 — الساعات الأخيرة'; },
+    dupMaybe: function(n){ return 'هل تقصد “' + n + '”؟ إنه بالفعل في الحلبة.'; },
+    regionL: 'المنطقة',
+    addSearchPh: 'ابحث عن فنانين رسميين — iTunes / MusicBrainz',
+    addSearchAria: 'ابحث عن فنانين رسميين',
+    addSearchHint: 'اكتب اسمًا ثم اضغط بطاقة فنان رسمية. الأسماء والأنواع من iTunes / MusicBrainz.',
+    addPickFirst: 'اختر بطاقة فنان رسمية في الأعلى أو أضفه يدويًا.',
+    addManualToggle: 'لم تجده؟ أضفه يدويًا',
+    addManualToggleClose: 'إخفاء الإدخال اليدوي',
+    addSel: function(n){ return 'المختار: ' + n; },
+    addSelHint: 'بطاقة رسمية · قابلة للتعديل أدناه',
+    pioneerK: 'كن أول #1 PIONEER (اختياري)',
+    pioneerNamePh: 'لقب المؤيد (اختياري · 24)',
+    pioneerNotePh: 'رسالة قصيرة (اختياري · 60)',
+    pioneerNameAria: 'لقب المؤيد', pioneerNoteAria: 'رسالة الرائد',
+    pioneerFirst: 'أول مؤيد',
+    pioneerAnon: 'أول من وضع هذا الفنان على الخريطة'
+  },
+  hi: {
+    seasonK: 'सीज़न 1', seasonEnded: 'सीज़न 1 समाप्त',
+    seasonLeft: function(d, h){ return d + 'दि ' + h + 'घं'; },
+    seasonHours: function(h, m){ return h + 'घं ' + m + 'मि'; },
+    seasonAria: function(n){ return n > 0 ? ('सीज़न 1 उलटी गिनती — D-' + n + ' बाकी') : 'सीज़न 1 उलटी गिनती — आखिरी घंटे'; },
+    dupMaybe: function(n){ return 'क्या आपका मतलब “' + n + '” था? यह पहले से अखाड़े में है।'; },
+    regionL: 'क्षेत्र',
+    addSearchPh: 'आधिकारिक कलाकार खोजें — iTunes / MusicBrainz',
+    addSearchAria: 'आधिकारिक कलाकार खोजें',
+    addSearchHint: 'नाम लिखें और आधिकारिक कलाकार कार्ड पर टैप करें। नाम और शैली iTunes / MusicBrainz से आते हैं।',
+    addPickFirst: 'ऊपर आधिकारिक कलाकार कार्ड चुनें, या मैन्युअल रूप से जोड़ें।',
+    addManualToggle: 'नहीं मिला? मैन्युअल रूप से जोड़ें',
+    addManualToggleClose: 'मैन्युअल प्रविष्टि छिपाएँ',
+    addSel: function(n){ return 'चयनित: ' + n; },
+    addSelHint: 'आधिकारिक कार्ड · नीचे बदलें',
+    pioneerK: '#1 PIONEER बनें (वैकल्पिक)',
+    pioneerNamePh: 'समर्थक उपनाम (वैकल्पिक · 24)',
+    pioneerNotePh: 'छोटा संदेश (वैकल्पिक · 60)',
+    pioneerNameAria: 'समर्थक उपनाम', pioneerNoteAria: 'पायनियर संदेश',
+    pioneerFirst: 'पहला समर्थक',
+    pioneerAnon: 'इस कलाकार को नक्शे पर लाने वाला पहला प्रशंसक'
+  }
+};
+Object.keys(I18N_EXTRA).forEach(function(l){
+  if(I18N[l]) Object.assign(I18N[l], I18N_EXTRA[l]);
+});
+
 /* ---------- storage ---------- */
 const LS = {
   get: function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
@@ -2131,13 +2418,16 @@ const el = {
   thRank: $('thRank'), thArtist: $('thArtist'), thAmt: $('thAmt'), thShare: $('thShare'), thNeed: $('thNeed'),
   poolVal: $('poolVal'), poolK: $('poolK'), poolKrw: $('poolKrw'), leaderK: $('leaderK'), leaderStat: $('leaderStat'), leaderSw: $('leaderSw'), leaderName: $('leaderName'), leaderAmt: $('leaderAmt'),
   countBadge: $('countBadge'), badgeTxt: $('badgeTxt'), brandSub: $('brandSub'), brandSub2: $('brandSub2'),
+  seasonBadge: $('seasonBadge'), seasonK: $('seasonK'), seasonV: $('seasonV'), seasonSub: $('seasonSub'),
   q: $('q'), qClear: $('qClear'), filters: $('filters'), chips: $('chips'),
   langSel: $('langSel'), soundBtn: $('soundBtn'),
   zeroState: $('zeroState'), zeroTitle: $('zeroTitle'), zeroSub: $('zeroSub'), zeroGrid: $('zeroGrid'),
   addBtn: $('addBtn'), shareBtn: $('shareBtn'), resetBtn: $('resetBtn'),
-  addModal: $('addModal'), nameInput: $('artistName'), swatches: $('swatches'), catSeg: $('catSeg'), addErr: $('addErr'),
+  addModal: $('addModal'), nameInput: $('artistName'), swatches: $('swatches'), catSel: $('catSel'), regionSel: $('regionSel'), addErr: $('addErr'),
   addCancel: $('addCancel'), addConfirm: $('addConfirm'), addTitle: $('addTitle'),
-  addNameL: $('addNameL'), addColorL: $('addColorL'), addCatL: $('addCatL'),
+  addNameL: $('addNameL'), addColorL: $('addColorL'), addCatL: $('addCatL'), addRegionL: $('addRegionL'),
+  addSearch: $('addSearch'), addSearchClear: $('addSearchClear'), addNote: $('addNote'), addResults: $('addResults'),
+  addManualToggle: $('addManualToggle'), addManual: $('addManual'), addSel: $('addSel'),
   dupWarn: $('dupWarn'), dupTxt: $('dupTxt'), dupUse: $('dupUse'), dupForce: $('dupForce'),
   resetModal: $('resetModal'), resetBody: $('resetBody'), resetOk: $('resetOk'), resetCancel: $('resetCancel'), resetTitle: $('resetTitle'),
   shareOverlay: $('shareOverlay'), poster: $('poster'), posterSave: $('posterSave'), posterClose: $('posterClose'),
@@ -2148,7 +2438,9 @@ const el = {
   viewToggle: $('viewToggle'), regionChip: $('regionChip'), regionList: $('regionList'), boardScroll: $('boardScroll'),
   artistModal: $('artistModal'), amSw: $('amSw'), artistModalTitle: $('artistModalTitle'), amAlias: $('amAlias'), amCat: $('amCat'),
   amClose: $('amClose'), amBoostL: $('amBoostL'), amRankK: $('amRankK'), amRank: $('amRank'), amAmtK: $('amAmtK'), amAmt: $('amAmt'),
-  amShareK: $('amShareK'), amSharePct: $('amSharePct'), amShareBtn: $('amShareBtn'), amBoost: $('amBoost')
+  amShareK: $('amShareK'), amSharePct: $('amSharePct'), amShareBtn: $('amShareBtn'), amBoost: $('amBoost'),
+  amPioneer: $('amPioneer'), amPioneerTxt: $('amPioneerTxt'), amPioForm: $('amPioForm'), amPioK: $('amPioK'),
+  amPioName: $('amPioName'), amPioNote: $('amPioNote'), amPioErr: $('amPioErr')
 };
 
 /* ---------- helpers ---------- */
@@ -2267,10 +2559,39 @@ function dupTokenMatch(t, e){
   if(DUP_HAN_RE.test(t) && DUP_HAN_RE.test(e) && t.length >= 2 && e.length >= 2 && (t.indexOf(e) !== -1 || e.indexOf(t) !== -1)) return true;
   return false;
 }
+function dupLatinCompact(raw){
+  const nm = dupNorm(raw);
+  if(!nm) return '';
+  if(/[\uac00-\ud7af\u3040-\u30ff\u3400-\u9fff\u0600-\u06ff\u0900-\u097f]/.test(nm)) return '';
+  const cp = nm.replace(/ /g, '');
+  return /^[a-z0-9]+$/.test(cp) ? cp : '';
+}
+function dupHangulCompact(raw){
+  const nm = dupNorm(raw);
+  if(!DUP_HANGUL_RE.test(nm)) return '';
+  let out = '';
+  for(const ch of nm.replace(/ /g, '')){ if(DUP_HANGUL_RE.test(ch)) out += ch; }
+  return out;
+}
+/* 1–2 character spelling near-misses, used ONLY as a non-exact suggestion.
+   Latin: 1 edit from 5 letters (Tayler → Taylor), up to 2 edits from 8 letters (Micael Jackson, Micheal Jackson)
+   Hangul: 1 edited syllable from 4 syllables (블렉핑크 → 블랙핑크, 방탄소넌단 → 방탄소년단)
+   Tuned against the full 297-artist roster: no two distinct roster names fall inside these bounds. */
+function dupTypoClose(x, y){
+  if(!x || !y) return 0;
+  const mx = Math.max(x.length, y.length), mn = Math.min(x.length, y.length);
+  if(mx < 4 || mn < 4) return 0;
+  const d = dupLevenshtein(x, y);
+  if(d === 0) return 0;
+  if(DUP_HANGUL_RE.test(x) || DUP_HANGUL_RE.test(y)) return (mx >= 4 && d <= 1) ? d : 0;
+  if(mx >= 5 && d <= 1) return d;
+  if(mx >= 8 && d <= 2) return d;
+  return 0;
+}
 function dupArtistKeys(a){
   if(a && a._dupk) return a._dupk;
   const names = [a.name, a.alias, a.aliasJa, a.aliasZh, a.aliasAr].filter(Boolean);
-  const norms = [], compacts = [], tokens = [], lat = [], han = [];
+  const norms = [], compacts = [], tokens = [], lat = [], han = [], latC = [], hanC = [];
   for(const nmRaw of names){
     const nm = dupNorm(nmRaw);
     if(!nm) continue;
@@ -2281,13 +2602,17 @@ function dupArtistKeys(a){
     const rk = dupRomanKeys(nmRaw);
     for(const x of rk.lat) if(lat.indexOf(x) === -1) lat.push(x);
     for(const x of rk.han) if(han.indexOf(x) === -1) han.push(x);
+    const lc = dupLatinCompact(nmRaw);
+    if(lc.length >= 4 && latC.indexOf(lc) === -1) latC.push(lc);
+    const hc = dupHangulCompact(nmRaw);
+    if(hc.length >= 3 && hanC.indexOf(hc) === -1) hanC.push(hc);
   }
   const nn = dupNorm(a.name);
-  const out = { norms: norms, compacts: compacts, tokens: tokens, lat: lat, han: han, normName: nn, compactName: nn.replace(/ /g, '') };
+  const out = { norms: norms, compacts: compacts, tokens: tokens, lat: lat, han: han, latC: latC, hanC: hanC, normName: nn, compactName: nn.replace(/ /g, '') };
   if(a) a._dupk = out;
   return out;
 }
-function dupMatchArtist(norm, inToks, romanIn, idObj, a){
+function dupMatchArtist(norm, inToks, romanIn, idObj, a, typoIn){
   const keys = dupArtistKeys(a);
   if(idObj){
     if(idObj.itunesId && a.itunesId && String(idObj.itunesId) === String(a.itunesId)) return { artist: a, reason: 'id', exact: true, hits: 1 };
@@ -2296,6 +2621,13 @@ function dupMatchArtist(norm, inToks, romanIn, idObj, a){
   const compact = norm.replace(/ /g, '');
   if(norm === keys.normName || compact === keys.compactName) return { artist: a, reason: 'name', exact: true, hits: 1 };
   if(keys.norms.indexOf(norm) !== -1 || keys.compacts.indexOf(compact) !== -1) return { artist: a, reason: 'alias', exact: true, hits: 1 };
+  /* 1–2 char spelling near-miss across Latin AND Hangul names/aliases → "Maybe you meant" */
+  if(typoIn && (typoIn.lat || typoIn.han)){
+    let bestD = 0;
+    if(typoIn.lat){ for(const y of keys.latC){ const d = dupTypoClose(typoIn.lat, y); if(d && (!bestD || d < bestD)) bestD = d; } }
+    if(typoIn.han){ for(const y of keys.hanC){ const d = dupTypoClose(typoIn.han, y); if(d && (!bestD || d < bestD)) bestD = d; } }
+    if(bestD) return { artist: a, reason: 'typo', exact: false, hits: bestD === 1 ? 3 : 2, dist: bestD };
+  }
   let hits = 0;
   for(const t of inToks){
     for(const e of keys.tokens){
@@ -2316,9 +2648,10 @@ function findPossibleDuplicate(rawName, apiIds){
   else if(apiIds) idObj = { itunesId: apiIds, mbid: apiIds };
   const inToks = dupTokensOf(raw);
   const romanIn = dupRomanKeys(raw);
+  const typoIn = { lat: dupLatinCompact(raw), han: dupHangulCompact(raw) };
   let best = null;
   for(const a of state.artists){
-    const hit = dupMatchArtist(norm, inToks, romanIn, idObj, a);
+    const hit = dupMatchArtist(norm, inToks, romanIn, idObj, a, typoIn);
     if(!hit) continue;
     if(hit.exact) return hit;
     if(!best || hit.hits > best.hits || (hit.hits === best.hits && amt(a) > amt(best.artist))) best = hit;
@@ -2415,7 +2748,7 @@ function mergeLegacyDuplicates(){
    results · stored custom artists. For the future 60-char cheer field,
    call validateUserText(message, 'cheer') before checkout.
    ============================================================ */
-const USER_TEXT_LIMIT = { artist: 40, cheer: 60 };
+const USER_TEXT_LIMIT = { artist: 40, cheer: 60, pioneerName: 24, pioneerNote: 60 };
 const TEXT_GUARD = (function(){
   const RAW_LATIN = [
     /* English */
@@ -2545,7 +2878,7 @@ function scanUserText(text){
 }
 
 function validateUserText(raw, mode){
-  const m = mode === 'cheer' ? 'cheer' : 'artist';
+  const m = Object.prototype.hasOwnProperty.call(USER_TEXT_LIMIT, mode) ? mode : 'artist';
   const limit = USER_TEXT_LIMIT[m];
   const value = String(raw == null ? '' : raw)
     .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
@@ -2603,7 +2936,7 @@ function loadArtists(){
     if(!storedOk.ok) return;
     if(state.byId.has(o.id)) return;
     state.artists.push({
-      id: String(o.id), name: storedOk.value, alias: '', aliasJa: '', aliasZh: '', aliasAr: '', region: 'GLOBAL', cat: CATS.indexOf(o.cat) !== -1 ? o.cat : 'POP',
+      id: String(o.id), name: storedOk.value, alias: '', aliasJa: '', aliasZh: '', aliasAr: '', region: REGION_CODES.indexOf(o.region) !== -1 ? o.region : 'GLOBAL', cat: CATS.indexOf(o.cat) !== -1 ? o.cat : 'POP',
       color: String(o.color), v: 0, added: 0, custom: true, live: !!o.live, itunesId: o.itunesId ? String(o.itunesId) : '', mbid: o.mbid ? String(o.mbid) : '', seq: 100000 + (o.createdAt || 0)
     });
   });
@@ -2626,7 +2959,30 @@ function loadArtists(){
   });
   // fold legacy duplicate custom rows (old exact-name-only check) into the original artist
   mergeLegacyDuplicates();
+  // #1 PIONEER — first $1 supporter pin per artist (local only, cleared on reset)
+  LS.keys().forEach(function(k){
+    if(k.indexOf('goatwar.pioneer.') !== 0) return;
+    const id = k.slice('goatwar.pioneer.'.length);
+    const a = state.byId.get(id);
+    if(!a) return;
+    let p = null;
+    try{ p = JSON.parse(LS.get(k) || 'null'); }catch(e){ p = null; }
+    if(!p || typeof p !== 'object') return;
+    const nv = validateUserText(p.name || '', 'pioneerName');
+    const tv = validateUserText(p.note || '', 'pioneerNote');
+    a.pioneer = { name: nv.ok ? nv.value : '', note: tv.ok ? tv.value : '', ts: Number(p.ts) || 0, amt: Number(p.amt) || 0 };
+  });
   state.rankOrder = [];
+}
+/* pin the first supporter the moment an artist goes $0 → >$0 (never overwritten) */
+function recordPioneer(a, name, note, amount){
+  if(!a || a.pioneer) return null;
+  const nv = validateUserText(name || '', 'pioneerName');
+  const tv = validateUserText(note || '', 'pioneerNote');
+  const p = { name: nv.ok ? nv.value : '', note: tv.ok ? tv.value : '', ts: Date.now(), amt: Number(amount) || 0 };
+  a.pioneer = p;
+  LS.set('goatwar.pioneer.' + a.id, JSON.stringify(p));
+  return p;
 }
 
 /* zero-start GLOBAL ALL-STAR spotlight — one icon per major world region,
@@ -3216,6 +3572,9 @@ function openArtistModal(id){
   const a = state.byId.get(id);
   if(!a) return;
   modalId = id;
+  if(el.amPioName){ el.amPioName.value = ''; el.amPioName.classList.remove('bad'); }
+  if(el.amPioNote){ el.amPioNote.value = ''; el.amPioNote.classList.remove('bad'); }
+  if(el.amPioErr) el.amPioErr.textContent = '';
   openModal(el.artistModal);
   updateArtistModal(computeRanking(), totalPool());
 }
@@ -3246,6 +3605,29 @@ function updateArtistModal(ranked, total){
   el.amSharePct.textContent = share;
   el.amShareBtn.textContent = t.shareBattle;
   el.amClose.setAttribute('aria-label', t.pClose);
+  /* #1 PIONEER pin — only once the artist really has >$0 and a first supporter was recorded */
+  const pio = a.pioneer;
+  const hasPio = v > 0 && !!pio;
+  el.amPioneer.hidden = !hasPio;
+  if(hasPio){
+    let phtml = '';
+    if(pio.name) phtml += '<b class="notranslate" translate="no">' + esc(pio.name) + '</b>';
+    if(pio.note) phtml += (phtml ? ' — ' : '') + '<span class="notranslate" translate="no">' + esc(pio.note) + '</span>';
+    if(!phtml) phtml = esc(t.pioneerAnon);
+    el.amPioneerTxt.innerHTML = phtml;
+    el.amPioneer.setAttribute('aria-label', t.pioneerFirst + ' · #1 PIONEER');
+  } else {
+    el.amPioneerTxt.innerHTML = '';
+  }
+  /* optional pioneer nickname / note — only shown while the artist is still at $0 */
+  const showPioForm = v <= 0 && !pio;
+  el.amPioForm.hidden = !showPioForm;
+  if(!showPioForm){ el.amPioErr.textContent = ''; }
+  el.amPioK.textContent = t.pioneerK;
+  el.amPioName.placeholder = t.pioneerNamePh;
+  el.amPioNote.placeholder = t.pioneerNotePh;
+  el.amPioName.setAttribute('aria-label', t.pioneerNameAria);
+  el.amPioNote.setAttribute('aria-label', t.pioneerNoteAria);
   let bh = '';
   [1,5,10,50].forEach(function(x){
     bh += '<button type="button" class="am-chip' + (x === 1 ? ' boost1' : '') + '" data-amt="' + x + '" dir="ltr">+$' + x + '</button>';
@@ -3346,6 +3728,40 @@ function updateSoundBtn(){
   el.soundBtn.title = label;
   el.soundBtn.disabled = !Sound.supported;
 }
+function updateSeasonBadge(){
+  if(!el.seasonBadge) return;
+  const t = T();
+  const end = Date.parse(SEASON_END_ISO);
+  const diff = end - Date.now();
+  if(!isFinite(end) || diff <= 0){
+    el.seasonBadge.classList.add('ended');
+    el.seasonK.hidden = true;
+    el.seasonV.textContent = t.seasonEnded;
+    el.seasonSub.textContent = '';
+    el.seasonBadge.setAttribute('aria-label', t.seasonEnded);
+    el.seasonBadge.title = t.seasonEnded;
+    return;
+  }
+  const dayMs = 86400000;
+  const days = Math.floor(diff / dayMs);
+  const d = days;
+  const h = Math.floor((diff % dayMs) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  el.seasonBadge.classList.remove('ended');
+  el.seasonK.hidden = false;
+  el.seasonK.textContent = t.seasonK;
+  if(days >= 1){
+    el.seasonV.textContent = 'D-' + days;
+    el.seasonSub.textContent = t.seasonLeft(d, h);
+    el.seasonBadge.setAttribute('aria-label', t.seasonAria(days));
+    el.seasonBadge.title = t.seasonAria(days);
+  } else {
+    el.seasonV.textContent = t.seasonHours(h, m);
+    el.seasonSub.textContent = '';
+    el.seasonBadge.setAttribute('aria-label', t.seasonAria(0));
+    el.seasonBadge.title = t.seasonAria(0);
+  }
+}
 function applyLang(){
   const t = T();
   document.documentElement.lang = state.lang;
@@ -3383,6 +3799,11 @@ function applyLang(){
   el.addNameL.textContent = t.nameL;
   el.addColorL.textContent = t.colorL;
   el.addCatL.textContent = t.catL;
+  el.addRegionL.textContent = t.regionL;
+  el.addSearch.placeholder = t.addSearchPh;
+  el.addSearch.setAttribute('aria-label', t.addSearchAria);
+  el.addSearchClear.setAttribute('aria-label', t.clearAria);
+  el.addManualToggle.textContent = el.addManual.hidden ? t.addManualToggle : t.addManualToggleClose;
   el.nameInput.placeholder = t.namePh;
   el.addCancel.textContent = t.cancel;
   el.addConfirm.textContent = t.confirmAdd;
@@ -3397,6 +3818,9 @@ function applyLang(){
   updateFilters();
   updateChips();
   updateCatSeg();
+  updateSeasonBadge();
+  renderAddSelection();
+  if(!el.addModal.hidden) renderAddResults();
   if(!el.emptyState.hidden){
     el.noResTxt.textContent = t.noRes;
     el.emptyAddBtn.textContent = t.emptyAdd(el.emptyQ.textContent || '?');
@@ -3440,15 +3864,20 @@ function render(){
 
 /* ---------- vote ---------- */
 let hitTimer = null;
-function vote(id, amountOverride){
+function vote(id, amountOverride, pioneerInfo){
   const a = state.byId.get(id);
   if(!a) return;
   const before = computeRanking();
   const prevRank = before.findIndex(function(x){ return x.id === id; }) + 1;
   const prevLeader = before.length ? before[0].id : null;
   const addAmt = amountOverride || state.chip;
+  const wasZero = amt(a) <= 0;
   a.added += addAmt;
   LS.set('goatwar.add.' + a.id, String(a.added));
+  /* $0 → >$0 for the first time → pin the local #1 PIONEER (before render paints the modal) */
+  if(wasZero && amt(a) > 0){
+    recordPioneer(a, pioneerInfo && pioneerInfo.name, pioneerInfo && pioneerInfo.note, addAmt);
+  }
 
   const after = computeRanking();
   const newRank = after.findIndex(function(x){ return x.id === id; }) + 1;
@@ -3489,10 +3918,290 @@ function vote(id, amountOverride){
 const PALETTE = ['#F43F5E','#FB923C','#FACC15','#A3E635','#34D399','#22D3EE','#60A5FA','#818CF8','#C084FC','#F472B6','#E2E8F0','#94A3B8'];
 let newColor = PALETTE[0];
 let newCat = 'POP';
+let newRegion = 'GLOBAL';
 let dupForceName = '';
 let pendingLiveItem = null;
+/* category dropdown order (9) for the ADD ARTIST modal */
+const ADD_CATS = ['POP','K-POP','ROCK','HIP-HOP','ASIA','LATIN','WORLD','EDM','LEGENDS'];
+/* country code → 12-region code, used to auto-preselect REGION from API results */
+const REGION_COUNTRY = {
+  KR:'KOREA', US:'NA', CA:'NA', GB:'EUROPE', IE:'EUROPE', FR:'EUROPE', DE:'EUROPE', IT:'EUROPE', ES:'EUROPE', PT:'EUROPE', NL:'EUROPE', BE:'EUROPE', LU:'EUROPE', AT:'EUROPE', CH:'EUROPE', SE:'EUROPE', NO:'EUROPE', DK:'EUROPE', FI:'EUROPE', IS:'EUROPE', PL:'EUROPE', CZ:'EUROPE', SK:'EUROPE', HU:'EUROPE', RO:'EUROPE', BG:'EUROPE', HR:'EUROPE', RS:'EUROPE', SI:'EUROPE', GR:'EUROPE', CY:'EUROPE', EE:'EUROPE', LV:'EUROPE', LT:'EUROPE', UA:'EUROPE', BY:'EUROPE', RU:'EUROPE', TR:'EUROPE',
+  MX:'LATAM', CO:'LATAM', AR:'LATAM', CL:'LATAM', PE:'LATAM', VE:'LATAM', EC:'LATAM', BO:'LATAM', UY:'LATAM', PY:'LATAM', CR:'LATAM', PA:'LATAM', DO:'LATAM', CU:'LATAM', PR:'LATAM', GT:'LATAM', HN:'LATAM', SV:'LATAM', NI:'LATAM',
+  BR:'BRAZIL', JP:'JAPAN', CN:'CHINA', TW:'CHINA', HK:'CHINA', MO:'CHINA', IN:'INDIA', PK:'INDIA', BD:'INDIA', LK:'INDIA', NP:'INDIA',
+  VN:'SEA', TH:'SEA', ID:'SEA', PH:'SEA', MY:'SEA', SG:'SEA', KH:'SEA', LA:'SEA', MM:'SEA', BN:'SEA',
+  AE:'MENA', SA:'MENA', LB:'MENA', SY:'MENA', JO:'MENA', IQ:'MENA', IR:'MENA', IL:'MENA', EG:'MENA', MA:'MENA', DZ:'MENA', TN:'MENA', LY:'MENA', KW:'MENA', QA:'MENA', BH:'MENA', OM:'MENA', YE:'MENA', SD:'MENA',
+  NG:'AFRICA', GH:'AFRICA', ZA:'AFRICA', KE:'AFRICA', TZ:'AFRICA', SN:'AFRICA', CI:'AFRICA', CM:'AFRICA', ET:'AFRICA', UG:'AFRICA', ZW:'AFRICA', AO:'AFRICA', CD:'AFRICA', ML:'AFRICA', BF:'AFRICA', GW:'AFRICA', NA:'AFRICA', BW:'AFRICA', MZ:'AFRICA', RW:'AFRICA', ZM:'AFRICA'
+};
+function regionFromGenre(genre, tags){
+  const s = (String(genre || '') + ' ' + (tags || []).join(' ')).toLowerCase();
+  if(!s.trim()) return '';
+  if(/(k[- ]?pop|korean|trot)/.test(s)) return 'KOREA';
+  if(/(j[- ]?pop|japanese|enka|anime)/.test(s)) return 'JAPAN';
+  if(/(mandopop|cantopop|mandarin|cantonese|chinese|taiwan|c[- ]?pop)/.test(s)) return 'CHINA';
+  if(/(bollywood|indian|carnatic|filmi|punjabi|tamil|telugu|hindi|qawwali|ghazal)/.test(s)) return 'INDIA';
+  if(/(v[- ]?pop|thai|philippine|opm|indo|vietnamese|malay)/.test(s)) return 'SEA';
+  if(/(brazilian|bossa|samba|mpb|pagode|sertanejo|forr[oó]|tropic[aá]lia|ax[eé]|funk carioca)/.test(s)) return 'BRAZIL';
+  if(/(reggaeton|latin|latino|cumbia|salsa|bachata|merengue|vallenato|banda|corrido|mariachi)/.test(s)) return 'LATAM';
+  if(/(afro|amapiano|highlife|soukous|kizomba|gqom)/.test(s)) return 'AFRICA';
+  if(/(arab|khaliji|tarab|middle eastern|persian)/.test(s)) return 'MENA';
+  if(/(turkish|anatolian|french|german|italian|spanish|portuguese|swedish|dutch|polish|russian|greek)/.test(s)) return 'EUROPE';
+  return '';
+}
+function guessRegion(item){
+  if(!item) return '';
+  const c = String(item.country || '').toUpperCase();
+  if(c && REGION_COUNTRY[c]) return REGION_COUNTRY[c];
+  const g = regionFromGenre(item.genre, item.tags);
+  if(g) return g;
+  const nm = String(item.name || '');
+  if(DUP_HANGUL_RE.test(nm)) return 'KOREA';
+  return '';
+}
+/* ---------- API-first search state inside the ADD ARTIST modal ---------- */
+const addLive = {
+  seq: 0,
+  timer: null,
+  status: 'idle',      // idle | loading | ok | error
+  query: '',
+  source: '',
+  results: [],
+  shown: [],
+  allPresent: false,
+  selected: null,      // picked official API card
+  pickedBy: '',        // 'card' | 'manual' | ''
+  cache: new Map()
+};
+function cleanAddItems(raw, query){
+  const seen = new Set();
+  const fresh = [];
+  let presentCount = 0;
+  for(const r of (raw || [])){
+    const rawName = String(r.name || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+    if(!rawName) continue;
+    const nv = validateUserText(rawName, 'artist');
+    if(!nv.ok) continue;
+    const name = nv.value;
+    const lk = name.toLowerCase();
+    if(seen.has(lk)) continue;
+    seen.add(lk);
+    const dup = findPossibleDuplicate(name, r);
+    if(dup && dup.exact){ presentCount++; continue; }
+    if(query && dupLiveForeign(query, name)) continue;
+    fresh.push({
+      name: name,
+      genre: String(r.genre || '').slice(0, 24),
+      cat: genreToCat(r.genre, r.tags, r.country),
+      region: guessRegion(r),
+      color: colorFromName(name),
+      itunesId: r.itunesId || '',
+      mbid: r.mbid || ''
+    });
+  }
+  if(query) fresh.sort(function(x, y){ return dupLiveScore(query, y.name) - dupLiveScore(query, x.name); });
+  return { items: fresh.slice(0, 10), presentCount: presentCount };
+}
+function scheduleAddSearch(raw){
+  const q = String(raw || '').trim().replace(/\s+/g, ' ');
+  if(addLive.timer){ clearTimeout(addLive.timer); addLive.timer = null; }
+  addLive.seq++;
+  addLive.query = q;
+  addLive.results = [];
+  addLive.shown = [];
+  addLive.source = '';
+  addLive.allPresent = false;
+  if(q.length < 2){ addLive.status = 'idle'; renderAddResults(); return; }
+  const qv = validateUserText(q, 'artist');
+  if(!qv.ok){ addLive.status = 'ok'; renderAddResults(); return; }
+  const qd = findPossibleDuplicate(qv.value);
+  if(qd && qd.exact){ addLive.status = 'ok'; renderAddResults(); return; }
+  addLive.status = 'loading';
+  renderAddResults();
+  addLive.timer = setTimeout(function(){ addLive.timer = null; fetchAddSearch(q); }, 320);
+}
+function fetchAddSearch(q, force){
+  const key = q.toLowerCase();
+  if(!force && addLive.cache.has(key)){
+    const c = addLive.cache.get(key);
+    addLive.status = 'ok';
+    addLive.source = c.src;
+    addLive.results = c.items;
+    addLive.allPresent = c.allPresent;
+    addLive.query = q;
+    renderAddResults();
+    return;
+  }
+  const seq = ++addLive.seq;
+  addLive.query = q;
+  addLive.status = 'loading';
+  addLive.source = '';
+  addLive.results = [];
+  addLive.shown = [];
+  addLive.allPresent = false;
+  renderAddResults();
+  const itunesUrl = LIVE_ITUNES + encodeURIComponent(q) + '&entity=musicArtist&limit=15';
+  const mbUrl = LIVE_MB + encodeURIComponent(q) + '&fmt=json&limit=15';
+  fetchJson(itunesUrl, 6500).then(function(d){
+    return { src: 'itunes', raw: parseItunesResults(d) };
+  }, function(){
+    return { src: 'itunes', raw: null };
+  }).then(function(first){
+    if(seq !== addLive.seq) return null;
+    if(first.raw && first.raw.length){
+      const c = cleanAddItems(first.raw, q);
+      if(c.items.length) return { src: 'itunes', cleaned: c };
+      return fetchJson(mbUrl, 6500).then(function(d){
+        return { src: 'musicbrainz', cleaned: cleanAddItems(parseMbResults(d), q) };
+      }, function(){
+        return { src: 'itunes', cleaned: c };
+      });
+    }
+    return fetchJson(mbUrl, 6500).then(function(d){
+      return { src: 'musicbrainz', cleaned: cleanAddItems(parseMbResults(d), q) };
+    }, function(){
+      if(first.raw) return { src: 'itunes', cleaned: cleanAddItems(first.raw, q) };
+      return null;
+    });
+  }).then(function(out){
+    if(seq !== addLive.seq) return;
+    if(!out){ addLive.status = 'error'; addLive.source = ''; addLive.results = []; addLive.allPresent = false; renderAddResults(); return; }
+    addLive.status = 'ok';
+    addLive.source = out.src;
+    addLive.results = out.cleaned.items;
+    addLive.allPresent = out.cleaned.items.length === 0 && out.cleaned.presentCount > 0;
+    addLive.cache.set(key, { src: addLive.source, items: addLive.results.slice(), presentCount: out.cleaned.presentCount, allPresent: addLive.allPresent });
+    renderAddResults();
+  }).catch(function(){
+    if(seq === addLive.seq){ addLive.status = 'error'; addLive.source = ''; addLive.results = []; addLive.allPresent = false; renderAddResults(); }
+  });
+}
+function renderAddResults(){
+  const t = T();
+  if(!el.addResults) return;
+  const q = addLive.query.trim();
+  if(!q && addLive.status === 'idle'){
+    el.addNote.textContent = t.addSearchHint;
+    el.addResults.innerHTML = '';
+    addLive.shown = [];
+    return;
+  }
+  const qv = validateUserText(q, 'artist');
+  if(!qv.ok){ el.addNote.textContent = t.errBlocked; el.addResults.innerHTML = ''; addLive.shown = []; return; }
+  const qd = qv.value.length >= 2 ? findPossibleDuplicate(qv.value) : null;
+  const useExistBtn = function(a){
+    return '<button type="button" class="add-res" id="addUseExisting" style="border-inline-start-color:var(--accent)"><span class="rn notranslate" translate="no">' + esc(t.dupUseExisting(a.name)) + '</span><span class="rsel">→</span></button>';
+  };
+  const bindExisting = function(a){
+    const ub = $('addUseExisting');
+    if(ub) ub.addEventListener('click', function(){ useExistingArtist(a); });
+  };
+  if(qd && qd.exact){
+    el.addNote.textContent = t.apiInArena(qd.artist.name);
+    el.addResults.innerHTML = useExistBtn(qd.artist);
+    addLive.shown = [];
+    bindExisting(qd.artist);
+    return;
+  }
+  if(addLive.status === 'loading'){
+    if(qd && !qd.exact){
+      el.addNote.innerHTML = '<span>' + esc(t.dupMaybe(qd.artist.name)) + '</span><i class="api-spin" aria-hidden="true"></i>';
+      el.addResults.innerHTML = useExistBtn(qd.artist);
+      bindExisting(qd.artist);
+    } else {
+      el.addNote.innerHTML = '<i class="api-spin" aria-hidden="true"></i><span>' + esc(t.apiLoading(q)) + '</span>';
+      el.addResults.innerHTML = '';
+    }
+    addLive.shown = [];
+    return;
+  }
+  if(addLive.status === 'error'){
+    el.addNote.textContent = t.apiErr;
+    if(qd){ el.addResults.innerHTML = useExistBtn(qd.artist); bindExisting(qd.artist); }
+    else el.addResults.innerHTML = '';
+    addLive.shown = [];
+    return;
+  }
+  const srcLabel = addLive.source === 'musicbrainz' ? t.apiSrcMb : t.apiSrcItunes;
+  const shown = (addLive.results || []).filter(function(r){
+    if(!validateUserText(r.name, 'artist').ok) return false;
+    const d = findPossibleDuplicate(r.name, r);
+    return !(d && d.exact);
+  });
+  addLive.shown = shown;
+  const fuzzy = (qd && !qd.exact) ? qd : null;
+  let note = '';
+  if(fuzzy) note = t.dupMaybe(fuzzy.artist.name);
+  if(shown.length) note += (note ? ' · ' : '') + t.apiHint(shown.length, srcLabel);
+  else if(addLive.allPresent) note += (note ? ' · ' : '') + t.apiAllPresent;
+  else note += (note ? ' · ' : '') + t.apiNone(q);
+  el.addNote.textContent = note;
+  let html = '';
+  if(fuzzy) html += useExistBtn(fuzzy.artist);
+  shown.forEach(function(r, i){
+    const on = !!(addLive.selected && addLive.pickedBy === 'card' && addLive.selected.name === r.name);
+    html += '<button type="button" class="add-res' + (on ? ' on' : '') + '" data-i="' + i + '" style="border-inline-start-color:' + esc(r.color) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<i class="sw" style="background:' + esc(r.color) + '"></i>' +
+      '<span class="rn notranslate" translate="no">' + esc(r.name) + '</span>' +
+      (r.genre ? '<span class="rg">' + esc(r.genre) + '</span>' : '') +
+      '<span class="rc">' + esc(t.apiBadge) + '</span>' +
+      '<span class="rsel">' + (on ? '✓' : esc(t.apiAdd)) + '</span>' +
+      '</button>';
+  });
+  el.addResults.innerHTML = html;
+  if(fuzzy) bindExisting(fuzzy.artist);
+}
+function pickAddCard(i){
+  const r = addLive.shown[i];
+  if(!r) return;
+  addLive.selected = r;
+  addLive.pickedBy = 'card';
+  newCat = CATS.indexOf(r.cat) !== -1 ? r.cat : 'POP';
+  newRegion = REGION_CODES.indexOf(r.region) !== -1 ? r.region : 'GLOBAL';
+  if(/^#[0-9a-f]{6}$/i.test(r.color)) newColor = r.color;
+  el.addErr.textContent = '';
+  el.nameInput.classList.remove('warn');
+  resetDupUI();
+  syncSwatches();
+  updateCatSeg();
+  renderAddSelection();
+  renderAddResults();
+  const dup = findPossibleDuplicate(r.name, r);
+  if(dup) showDupUI(dup, { from: 'card' });
+  Sound.tick();
+}
+function renderAddSelection(){
+  const t = T();
+  const on = !!(addLive.selected && addLive.pickedBy === 'card');
+  if(!on){
+    el.addSel.innerHTML = '';
+    el.addSel.hidden = true;
+    el.addSel.removeAttribute('aria-label');
+    return;
+  }
+  const r = addLive.selected;
+  el.addSel.hidden = false;
+  el.addSel.setAttribute('aria-label', t.addSel(r.name));
+  el.addSel.innerHTML = '<i class="sw" style="background:' + esc(r.color) + '"></i>' +
+    '<span><b class="notranslate" translate="no">' + esc(r.name) + '</b> · ' + esc(t.addSelHint) + '</span>' +
+    '<span class="rc" style="margin-inline-start:auto">' + esc(t.apiBadge) + '</span>';
+}
+function setAddManual(open){
+  const t = T();
+  el.addManual.hidden = !open;
+  el.addManualToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  el.addManualToggle.textContent = open ? t.addManualToggleClose : t.addManualToggle;
+  if(open){
+    setTimeout(function(){ try{ el.nameInput.focus(); }catch(e){} }, 30);
+  } else {
+    el.nameInput.classList.remove('warn', 'bad');
+  }
+}
+function closeAddModal(){
+  if(addLive.timer){ clearTimeout(addLive.timer); addLive.timer = null; }
+  addLive.seq++;
+  closeModal(el.addModal);
+}
 
-function addCustomArtist(name, color, cat, isLive, ids){
+function addCustomArtist(name, color, cat, isLive, ids, region){
   const verdict = validateUserText(name, 'artist');
   if(!verdict.ok){
     if(verdict.code !== 'empty') showBlockedToast(T());
@@ -3503,16 +4212,18 @@ function addCustomArtist(name, color, cat, isLive, ids){
   const dupNow = findPossibleDuplicate(name, ids);
   if(dupNow && dupNow.exact) return null;
   cancelLive();
+  const regionCode = (region && REGION_CODES.indexOf(region) !== -1) ? region : 'GLOBAL';
   const id = 'c-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 1296).toString(36);
-  const obj = { id: id, name: name, color: color, cat: cat, createdAt: Date.now() };
+  const obj = { id: id, name: name, color: color, cat: cat, region: regionCode, createdAt: Date.now() };
   if(isLive) obj.live = true;
   if(ids && ids.itunesId) obj.itunesId = String(ids.itunesId);
   if(ids && ids.mbid) obj.mbid = String(ids.mbid);
   LS.set('goatwar.custom.' + id, JSON.stringify(obj));
-  const a = { id: id, name: name, alias: '', aliasJa: '', aliasZh: '', aliasAr: '', region: 'GLOBAL', cat: cat, color: color, v: 0, added: 1, custom: true, live: !!isLive, itunesId: obj.itunesId || '', mbid: obj.mbid || '', seq: 200000 + obj.createdAt };
+  const a = { id: id, name: name, alias: '', aliasJa: '', aliasZh: '', aliasAr: '', region: regionCode, cat: cat, color: color, v: 0, added: 1, custom: true, live: !!isLive, itunesId: obj.itunesId || '', mbid: obj.mbid || '', seq: 200000 + obj.createdAt };
   state.artists.push(a);
   state.byId.set(id, a);
   LS.set('goatwar.add.' + id, '1');
+  recordPioneer(a, '', '', 1);
 
   pushLog({ t: Date.now(), id: id, name: name, color: color, amt: 1, type: 'add', rank: 0, need: 0, total: 1 });
 
@@ -3848,13 +4559,21 @@ function renderApiPanel(){
     return !(d && d.exact);
   });
   live.shown = shown;
-  if(!shown.length){
+  const fuzzy = (qd && !qd.exact) ? qd : null;
+  if(!shown.length && !fuzzy){
     el.apiNote.textContent = live.allPresent ? t.apiAllPresent : t.apiNone(live.query);
     el.apiList.innerHTML = '';
     return;
   }
-  el.apiNote.textContent = t.apiHint(shown.length, srcLabel);
+  let noteTxt = '';
+  if(fuzzy) noteTxt = t.dupMaybe(fuzzy.artist.name);
+  if(shown.length) noteTxt += (noteTxt ? ' · ' : '') + t.apiHint(shown.length, srcLabel);
+  else if(!fuzzy) noteTxt = live.allPresent ? t.apiAllPresent : t.apiNone(live.query);
+  el.apiNote.textContent = noteTxt;
   let html = '';
+  if(fuzzy){
+    html += '<button type="button" class="api-item api-existing" id="apiUseExisting"><span class="an notranslate" translate="no">' + esc(t.dupUseExisting(fuzzy.artist.name)) + '</span><span class="api-plus">→</span></button>';
+  }
   shown.forEach(function(r, i){
     html += '<button type="button" class="api-item" data-i="' + i + '" style="border-left-color:' + esc(r.color) + '">' +
       '<i class="sw" style="background:' + esc(r.color) + '"></i>' +
@@ -3865,6 +4584,10 @@ function renderApiPanel(){
       '</button>';
   });
   el.apiList.innerHTML = html;
+  if(fuzzy){
+    const ub2 = $('apiUseExisting');
+    if(ub2) ub2.addEventListener('click', function(){ useExistingArtist(fuzzy.artist); });
+  }
 }
 function addLiveArtist(item){
   if(!item) return;
@@ -3873,14 +4596,15 @@ function addLiveArtist(item){
   const name = verdict.value;
   const dup = findPossibleDuplicate(name, item);
   if(dup && dup.exact){ cancelLive(); useExistingArtist(dup.artist); return; }
+  const region = guessRegion(item);
   if(dup){
     /* word overlap with an existing artist → let the user pick the existing slot or add anyway */
     cancelLive();
-    openAddModal(name, { color: item.color, cat: item.cat, liveItem: item });
+    openAddModal(name, { color: item.color, cat: item.cat, region: region, liveItem: item });
     return;
   }
   cancelLive();
-  addCustomArtist(name, item.color, item.cat, true, item);
+  addCustomArtist(name, item.color, item.cat, true, item, region);
 }
 
 /* ---------- modals ---------- */
@@ -3915,23 +4639,32 @@ function syncSwatches(){
 }
 
 function buildCatSeg(){
-  el.catSeg.innerHTML = CATS.map(function(c){
-    return '<button type="button" data-cat="' + c + '" aria-pressed="false"></button>';
+  el.catSel.innerHTML = ADD_CATS.map(function(c){
+    return '<option value="' + c + '"></option>';
   }).join('');
-  el.catSeg.addEventListener('click', function(e){
-    const b = e.target.closest('button');
-    if(!b) return;
-    newCat = b.dataset.cat;
-    updateCatSeg();
+  el.catSel.addEventListener('change', function(){
+    if(CATS.indexOf(el.catSel.value) !== -1) newCat = el.catSel.value;
+  });
+  el.regionSel.innerHTML = REGION_CODES.map(function(c){
+    return '<option value="' + c + '"></option>';
+  }).join('');
+  el.regionSel.addEventListener('change', function(){
+    if(REGION_CODES.indexOf(el.regionSel.value) !== -1) newRegion = el.regionSel.value;
   });
 }
 function updateCatSeg(){
-  el.catSeg.querySelectorAll('button').forEach(function(b){
-    b.textContent = CAT_LABEL[b.dataset.cat][state.lang];
-    const on = b.dataset.cat === newCat;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const t = T();
+  if(!el.catSel) return;
+  el.catSel.querySelectorAll('option').forEach(function(o){
+    o.textContent = (CAT_LABEL[o.value] && CAT_LABEL[o.value][state.lang]) || o.value;
   });
+  el.regionSel.querySelectorAll('option').forEach(function(o){
+    o.textContent = (REGION_LABEL[o.value] && REGION_LABEL[o.value][state.lang]) || o.value;
+  });
+  el.catSel.value = CATS.indexOf(newCat) !== -1 ? newCat : 'POP';
+  el.regionSel.value = REGION_CODES.indexOf(newRegion) !== -1 ? newRegion : 'GLOBAL';
+  el.catSel.setAttribute('aria-label', t.catL);
+  el.regionSel.setAttribute('aria-label', t.regionL);
 }
 
 function resetDupUI(){
@@ -3945,17 +4678,18 @@ function resetDupUI(){
   el.dupForce.hidden = false;
   el.nameInput.classList.remove('warn');
 }
-function showDupUI(dup){
+function showDupUI(dup, opts){
   const t = T();
   const a = dup.artist;
+  const from = opts && opts.from;
   el.dupWarn.hidden = false;
   el.dupWarn.classList.toggle('exact', !!dup.exact);
   el.dupWarn.dataset.reason = dup.reason || '';
-  el.dupTxt.textContent = dup.exact ? t.dupExact(a.name) : t.dupPossible(a.name);
+  el.dupTxt.textContent = dup.exact ? t.dupExact(a.name) : (dup.reason === 'typo' ? t.dupMaybe(a.name) : t.dupPossible(a.name));
   el.dupUse.textContent = t.dupUseExisting(a.name);
   el.dupUse.dataset.id = a.id;
   el.dupForce.textContent = t.dupAddAnyway;
-  el.dupForce.hidden = !!dup.exact;
+  el.dupForce.hidden = !!dup.exact || from === 'search';
 }
 function refreshDupCheck(){
   const raw = el.nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 40);
@@ -3965,7 +4699,7 @@ function refreshDupCheck(){
   if(!verdict.ok){ resetDupUI(); return null; }
   const dup = findPossibleDuplicate(verdict.value);
   if(dup){
-    showDupUI(dup);
+    showDupUI(dup, { from: 'manual' });
     el.nameInput.classList.add('warn');
   } else {
     el.dupWarn.hidden = true;
@@ -3979,7 +4713,9 @@ function useExistingArtist(a){
   if(!a) return;
   resetDupUI();
   pendingLiveItem = null;
-  closeModal(el.addModal);
+  addLive.selected = null;
+  addLive.pickedBy = '';
+  closeAddModal();
   cancelLive();
   state.filter = 'ALL'; LS.sset('goatwar.filter', 'ALL');
   state.region = ''; LS.sset('goatwar.region', '');
@@ -3999,55 +4735,114 @@ function openAddModal(prefill, opts){
   opts = opts || {};
   pendingLiveItem = opts.liveItem || null;
   newCat = (opts.cat && CATS.indexOf(opts.cat) !== -1) ? opts.cat : (state.filter !== 'ALL' ? state.filter : 'POP');
+  newRegion = (opts.region && REGION_CODES.indexOf(opts.region) !== -1) ? opts.region : 'GLOBAL';
   newColor = (opts.color && /^#[0-9a-f]{6}$/i.test(opts.color)) ? opts.color : PALETTE[Math.floor(Math.random() * PALETTE.length)];
-  el.nameInput.value = prefill || '';
+  if(addLive.timer){ clearTimeout(addLive.timer); addLive.timer = null; }
+  addLive.seq++;
+  addLive.status = 'idle';
+  addLive.query = '';
+  addLive.source = '';
+  addLive.results = [];
+  addLive.shown = [];
+  addLive.allPresent = false;
+  addLive.selected = null;
+  addLive.pickedBy = '';
+  el.addSearch.value = '';
+  el.addSearchClear.hidden = true;
   el.addErr.textContent = '';
-  el.nameInput.classList.remove('bad');
+  el.addErr.classList.remove('bad');
   resetDupUI();
+  const manualOpen = !!prefill && !opts.liveItem;
+  el.nameInput.value = manualOpen ? prefill : '';
+  el.nameInput.classList.remove('bad');
+  if(opts.liveItem){
+    /* opened from a live card on the main panel with a word overlap → preselect that card */
+    const li = opts.liveItem;
+    const liRegion = guessRegion(li) || newRegion;
+    addLive.selected = { name: li.name, genre: li.genre || '', cat: (li.cat && CATS.indexOf(li.cat) !== -1) ? li.cat : newCat, region: REGION_CODES.indexOf(liRegion) !== -1 ? liRegion : 'GLOBAL', color: li.color || newColor, itunesId: li.itunesId || '', mbid: li.mbid || '' };
+    addLive.pickedBy = 'card';
+    newCat = addLive.selected.cat;
+    newRegion = addLive.selected.region;
+    if(/^#[0-9a-f]{6}$/i.test(addLive.selected.color)) newColor = addLive.selected.color;
+  } else if(manualOpen){
+    addLive.pickedBy = 'manual';
+  }
+  setAddManual(manualOpen);
   syncSwatches();
   updateCatSeg();
   el.addTitle.textContent = t.addTitle;
-  openModal(el.addModal);
+  renderAddSelection();
+  renderAddResults();
   refreshDupCheck();
-  setTimeout(function(){ try{ el.nameInput.focus(); }catch(e){} }, 60);
+  openModal(el.addModal);
+  if(opts.liveItem){
+    const dup = findPossibleDuplicate(opts.liveItem.name, opts.liveItem);
+    if(dup) showDupUI(dup, { from: 'card' });
+  }
+  if(!manualOpen && !opts.liveItem){ setTimeout(function(){ try{ el.addSearch.focus(); }catch(e){} }, 60); }
 }
 
 function submitAdd(){
   const t = T();
-  const raw = el.nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 40);
-  if(!raw){ el.addErr.textContent = t.errName; return; }
-  const verdict = validateUserText(raw, 'artist');
-  if(!verdict.ok){
-    el.addErr.textContent = verdict.code === 'empty' ? t.errName : t.errBlocked;
-    if(verdict.code !== 'empty'){
-      el.nameInput.classList.add('bad');
-      showBlockedToast(t);
+  let name = '';
+  let li = null;
+  if(addLive.pickedBy === 'card' && addLive.selected){
+    li = addLive.selected;
+    name = li.name;
+  } else {
+    const raw = el.nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 40);
+    if(!raw){
+      el.addErr.textContent = addLive.query.trim() ? t.addPickFirst : t.errName;
+      return;
     }
+    const verdict = validateUserText(raw, 'artist');
+    if(!verdict.ok){
+      el.addErr.textContent = verdict.code === 'empty' ? t.errName : t.errBlocked;
+      if(verdict.code !== 'empty'){
+        el.nameInput.classList.add('bad');
+        showBlockedToast(t);
+      }
+      return;
+    }
+    name = verdict.value;
+  }
+  const v2 = validateUserText(name, 'artist');
+  if(!v2.ok){
+    el.addErr.textContent = v2.code === 'empty' ? t.errName : t.errBlocked;
+    if(v2.code !== 'empty') showBlockedToast(t);
     return;
   }
-  const name = verdict.value;
-  const dup = findPossibleDuplicate(name);
+  name = v2.value;
+  const ids = li ? { itunesId: li.itunesId, mbid: li.mbid } : undefined;
+  const dup = findPossibleDuplicate(name, ids);
+  const from = (addLive.pickedBy === 'card' && li) ? 'card' : 'manual';
   if(dup && dup.exact){
-    showDupUI(dup); el.nameInput.classList.add('warn'); el.addErr.textContent = ''; return;
+    showDupUI(dup, { from: from }); el.addErr.textContent = ''; return;
   }
   if(dup && dupForceName !== name){
-    /* word overlap only — must pick "Use existing" or explicitly "Add as new anyway" */
-    showDupUI(dup); el.nameInput.classList.add('warn'); el.addErr.textContent = ''; return;
+    /* near-miss or shared word — must pick "Use existing" or explicitly "Add as new anyway" */
+    showDupUI(dup, { from: from }); el.addErr.textContent = ''; return;
   }
-  const li = (pendingLiveItem && validateUserText(pendingLiveItem.name, 'artist').value === name) ? pendingLiveItem : null;
-  const added = addCustomArtist(name, newColor, newCat, !!li, li);
+  const cat = CATS.indexOf(newCat) !== -1 ? newCat : 'POP';
+  const region = REGION_CODES.indexOf(newRegion) !== -1 ? newRegion : 'GLOBAL';
+  const added = addCustomArtist(name, newColor, cat, !!li, li, region);
   if(!added){ el.addErr.textContent = t.errDup; el.nameInput.classList.add('bad'); return; }
   resetDupUI();
   pendingLiveItem = null;
-  closeModal(el.addModal);
+  addLive.selected = null;
+  addLive.pickedBy = '';
+  closeAddModal();
   Sound.tick();
 }
 
 function doReset(){
   cancelLive();
   live.cache.clear();
+  addLive.seq++;
+  if(addLive.timer){ clearTimeout(addLive.timer); addLive.timer = null; }
+  addLive.cache.clear();
   LS.keys().forEach(function(k){
-    if(k.indexOf('goatwar.add.') === 0 || k.indexOf('goatwar.custom.') === 0) LS.del(k);
+    if(k.indexOf('goatwar.add.') === 0 || k.indexOf('goatwar.custom.') === 0 || k.indexOf('goatwar.pioneer.') === 0) LS.del(k);
   });
   state.log = [];
   LS.sdel('goatwar.log');
@@ -4385,7 +5180,25 @@ function bindEvents(){
   el.amBoost.addEventListener('click', function(e){
     const b = e.target.closest('.am-chip');
     if(!b || modalId === null) return;
-    vote(modalId, Number(b.dataset.amt) || 1);
+    const a = state.byId.get(modalId);
+    if(!a) return;
+    let info = null;
+    if(amt(a) <= 0 && !a.pioneer){
+      const nv = validateUserText(el.amPioName.value, 'pioneerName');
+      const tv = validateUserText(el.amPioNote.value, 'pioneerNote');
+      if(!nv.ok || !tv.ok){
+        el.amPioName.classList.toggle('bad', !nv.ok);
+        el.amPioNote.classList.toggle('bad', !tv.ok);
+        el.amPioErr.textContent = T().errBlocked;
+        showBlockedToast(T());
+        return;
+      }
+      el.amPioName.classList.remove('bad');
+      el.amPioNote.classList.remove('bad');
+      el.amPioErr.textContent = '';
+      info = { name: nv.value, note: tv.value };
+    }
+    vote(modalId, Number(b.dataset.amt) || 1, info);
   });
   el.amShareBtn.addEventListener('click', function(){
     if(modalId === null) return;
@@ -4421,12 +5234,51 @@ function bindEvents(){
   });
 
   el.addBtn.addEventListener('click', function(){ openAddModal(''); });
-  el.addCancel.addEventListener('click', function(){ closeModal(el.addModal); });
+  el.addCancel.addEventListener('click', closeAddModal);
   el.addConfirm.addEventListener('click', submitAdd);
+  el.addSearch.addEventListener('input', function(){
+    el.addSearchClear.hidden = !el.addSearch.value;
+    el.addErr.textContent = '';
+    scheduleAddSearch(el.addSearch.value);
+  });
+  el.addSearch.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      if(addLive.shown.length && addLive.status === 'ok') pickAddCard(0);
+    }
+  });
+  el.addSearchClear.addEventListener('click', function(){
+    el.addSearch.value = '';
+    el.addSearchClear.hidden = true;
+    scheduleAddSearch('');
+    try{ el.addSearch.focus(); }catch(e){}
+  });
+  el.addResults.addEventListener('click', function(e){
+    const b = e.target.closest('.add-res[data-i]');
+    if(!b) return;
+    pickAddCard(Number(b.dataset.i));
+  });
+  el.addManualToggle.addEventListener('click', function(){
+    const open = el.addManual.hidden;
+    setAddManual(open);
+    if(open){
+      if(el.nameInput.value.trim()) addLive.pickedBy = 'manual';
+      renderAddSelection();
+      refreshDupCheck();
+    } else {
+      if(addLive.pickedBy === 'manual') addLive.pickedBy = addLive.selected ? 'card' : '';
+      resetDupUI();
+      renderAddSelection();
+      renderAddResults();
+    }
+  });
   el.nameInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); submitAdd(); } });
   el.nameInput.addEventListener('input', function(){
     el.nameInput.classList.remove('bad');
     if(el.addErr.textContent) el.addErr.textContent = '';
+    addLive.pickedBy = el.nameInput.value.trim() ? 'manual' : (addLive.selected ? 'card' : '');
+    if(el.dupForce.textContent && addLive.pickedBy === 'manual') dupForceName = '';
+    renderAddSelection();
     refreshDupCheck();
   });
   el.dupUse.addEventListener('click', function(){
@@ -4434,10 +5286,11 @@ function bindEvents(){
     if(a) useExistingArtist(a);
   });
   el.dupForce.addEventListener('click', function(){
-    dupForceName = el.nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 40);
+    const fromCard = addLive.pickedBy === 'card' && addLive.selected;
+    dupForceName = fromCard ? addLive.selected.name : el.nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 40);
     submitAdd();
   });
-  el.addModal.addEventListener('click', function(e){ if(e.target === el.addModal) closeModal(el.addModal); });
+  el.addModal.addEventListener('click', function(e){ if(e.target === el.addModal) closeAddModal(); });
 
   el.resetBtn.addEventListener('click', function(){ openModal(el.resetModal); });
   el.resetCancel.addEventListener('click', function(){ closeModal(el.resetModal); });
@@ -4451,7 +5304,7 @@ function bindEvents(){
 
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
-      if(!el.addModal.hidden) closeModal(el.addModal);
+      if(!el.addModal.hidden) closeAddModal();
       if(!el.resetModal.hidden) closeModal(el.resetModal);
       if(!el.artistModal.hidden) closeArtistModal();
       if(!el.shareOverlay.hidden) closeModal(el.shareOverlay);
@@ -4502,6 +5355,8 @@ buildCatSeg();
 bindEvents();
 if(state.q) el.q.value = state.q;
 render();
+updateSeasonBadge();
+setInterval(updateSeasonBadge, 30000);
 applyDeepLink();          // ?artist=<slug> — open the shared artist's boost/share modal
 if(state.q && state.q.trim().length >= 2) scheduleLive(state.q);
 
@@ -4514,7 +5369,8 @@ window.ARTIST_WARS.validateArtistName = function(name){ return validateUserText(
 window.ARTIST_WARS.validateCheer = function(message){ return validateUserText(message, 'cheer'); };
 
 // expose a tiny debug hook for verification (harmless)
-window.__goatwar = { state: state, render: render, vote: vote, liveSearch: fetchLive, live: live, setLang: setLang, validateUserText: validateUserText, scanUserText: scanUserText, openArtistModal: openArtistModal, shareArtist: shareArtist, regionOf: regionOf, findPossibleDuplicate: findPossibleDuplicate, openAddModal: openAddModal, mergeLegacyDuplicates: mergeLegacyDuplicates };
+window.__goatwar = { state: state, render: render, vote: vote, liveSearch: fetchLive, live: live, addLive: addLive, setLang: setLang, validateUserText: validateUserText, scanUserText: scanUserText, openArtistModal: openArtistModal, shareArtist: shareArtist, regionOf: regionOf, findPossibleDuplicate: findPossibleDuplicate, openAddModal: openAddModal, mergeLegacyDuplicates: mergeLegacyDuplicates, dupArtistKeys: dupArtistKeys, dupTypoClose: dupTypoClose, guessRegion: guessRegion, recordPioneer: recordPioneer, SEASON_END_ISO: SEASON_END_ISO, updateSeasonBadge: updateSeasonBadge };
+window.ARTIST_WARS.SEASON_END_ISO = SEASON_END_ISO;
 
 })();
 </script>
