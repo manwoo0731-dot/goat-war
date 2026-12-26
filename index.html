@@ -86,6 +86,7 @@ html[lang="ar"] *,html[lang="hi"] *{letter-spacing:0 !important}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);overflow-x:hidden}
+@supports (overflow-x:clip){html,body{overflow-x:clip}} /* clip keeps position:sticky search/filters working while still preventing sideways scroll */
 body{
   font-family:var(--font-body);font-size:15px;line-height:1.45;
   font-weight:500;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;
@@ -352,6 +353,17 @@ button{font-family:inherit;touch-action:manipulation}
 .seg button{height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font:700 13px var(--font-board);letter-spacing:0;cursor:pointer}
 .seg button.on{background:var(--ink);color:#0B0D12;border-color:var(--ink)}
 .err{margin:0 0 10px;color:var(--danger);font-size:13.5px;min-height:18px}
+.dupwarn{margin:0 0 10px;padding:10px 12px;border-radius:11px;border:1px solid rgba(255,225,77,.45);background:rgba(255,225,77,.10);color:var(--ink);font-size:13px;line-height:1.45}
+.dupwarn[hidden]{display:none}
+.dupwarn.exact{border-color:rgba(255,107,107,.55);background:rgba(255,107,107,.10)}
+.dup-txt{margin:0 0 8px;font-weight:600;overflow-wrap:anywhere}
+.dup-acts{display:flex;flex-wrap:wrap;gap:8px}
+.dup-acts button{flex:1 1 auto;min-height:42px;padding:8px 12px;border-radius:10px;font:700 13px/1.25 var(--font-title);cursor:pointer;border:1px solid var(--line-2);background:transparent;color:var(--ink);overflow-wrap:anywhere}
+.dup-acts button[hidden]{display:none}
+.dup-acts .dup-use{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dup-acts .dup-force{color:var(--muted)}
+.field input[type=text].warn{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,225,77,.16)}
+.api-item.api-existing{border-inline-start-color:var(--accent)}
 .field input[type=text].bad{border-color:var(--danger);box-shadow:0 0 0 3px rgba(255,107,107,.16)}
 .empty-add.blocked{background:rgba(255,107,107,.16);border:1px solid rgba(255,107,107,.6);color:var(--ink);box-shadow:none}
 .modal-actions{display:flex;gap:8px;margin-top:6px}
@@ -385,7 +397,7 @@ button{font-family:inherit;touch-action:manipulation}
 .p-bar{display:flex;gap:2px;height:calc(var(--pw,360px)*.045);margin-top:calc(var(--pw,360px)*.035);border-radius:999px;overflow:hidden;background:#1B202A}
 .p-bar i{display:block;height:100%;flex:none}
 .p-list{list-style:none;margin:calc(var(--pw,360px)*.03) 0 0;padding:0;display:flex;flex-direction:column;gap:calc(var(--pw,360px)*.011)}
-.p-list li{display:flex;align-items:center;gap:calc(var(--pw,360px)*.016);font:700 calc(var(--pw,360px)*.046) var(--font-title);min-width:0}
+.p-list li{display:flex;align-items:center;gap:calc(var(--pw,360px)*.016);font:700 calc(var(--pw,360px)*.043) var(--font-title);min-width:0}
 .p-list .r{width:calc(var(--pw,360px)*.07);font:700 calc(var(--pw,360px)*.034) var(--font-mono);color:var(--muted);flex:none}
 .p-list .d{width:calc(var(--pw,360px)*.03);height:calc(var(--pw,360px)*.03);border-radius:3px;flex:none}
 .p-list .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
@@ -474,9 +486,11 @@ button{font-family:inherit;touch-action:manipulation}
   .log{max-height:212px}
 }
 @media (max-width:480px){
-  .panel-head{gap:6px;padding:9px 10px 7px}
-  .panel-head h2{font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .panel-head{gap:4px;padding:9px 8px 7px}
+  .panel-head h2{font-size:15px;flex:0 0 auto}
+  .panel-head .tag{min-width:0;overflow:hidden;text-overflow:ellipsis}
   .tag{font-size:11.5px}
+  .mini-btn{padding:0 9px;font-size:11.5px}
   .dbtn{font-size:12.5px;letter-spacing:0;padding:0 5px}
   .board td{padding:6px 3px}
   .board .nm .nn{font-size:14.5px}
@@ -494,7 +508,7 @@ button{font-family:inherit;touch-action:manipulation}
 .vs-side{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:4px 10px;border:0;background:transparent;color:var(--ink);cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent}
 .vs-side.r{text-align:end}
 .vs-side:active{background:rgba(255,225,77,.18)}
-.vs-name{display:block;font:700 13px/1.2 var(--font-title);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.vs-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font:700 12.5px/1.06 var(--font-title);letter-spacing:-.005em;overflow:hidden;max-width:100%;overflow-wrap:anywhere}
 .vs-amt{display:block;font:800 12px/1.2 var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .vs-amt.hot{color:var(--accent)}
 .vs-mid{flex:none;width:36px;display:flex;align-items:center;justify-content:center;font:800 12.5px var(--font-board);letter-spacing:.04em;color:var(--accent);background:radial-gradient(circle at 50% 50%, rgba(255,225,77,.2), transparent 72%);border-inline:1px solid var(--line)}
@@ -695,6 +709,13 @@ button{font-family:inherit;touch-action:manipulation}
     <div class="field">
       <span id="addCatL">CATEGORY</span>
       <div class="seg" id="catSeg"></div>
+    </div>
+    <div class="dupwarn" id="dupWarn" hidden role="status" aria-live="polite">
+      <p class="dup-txt" id="dupTxt"></p>
+      <div class="dup-acts">
+        <button type="button" class="dup-use" id="dupUse"></button>
+        <button type="button" class="dup-force" id="dupForce"></button>
+      </div>
     </div>
     <p class="err" id="addErr" role="alert"></p>
     <div class="modal-actions">
@@ -1299,6 +1320,11 @@ const I18N = {
     addTitle: 'ADD AN ARTIST', nameL: 'NAME', namePh: 'Artist name…',
     colorL: 'COLOR', catL: 'CATEGORY', cancel: 'CANCEL', confirmAdd: 'ENTER THE ARENA · $1',
     errName: 'Type a name first.', errDup: 'That artist is already in the arena.',
+    dupExact: function(n){ return 'Already in the arena as “' + n + '”.'; },
+    dupPossible: function(n){ return 'Possible duplicate — “' + n + '” is already in the arena. Same artist? Use the existing slot instead of splitting the $ pool.'; },
+    dupUseExisting: function(n){ return 'Use existing: ' + n; },
+    dupAddAnyway: 'Add as new anyway',
+    apiInArena: function(n){ return 'Already in the arena: “' + n + '” — open it instead of adding a duplicate.'; },
     resetTitle: 'RESET THE WAR?',
     resetBody: 'Every dollar you added and every custom artist will be removed. Every artist goes back to $0 — no champion. This cannot be undone.',
     resetOk: 'YES, RESET',
@@ -1394,6 +1420,11 @@ const I18N = {
     addTitle: '아티스트 추가', nameL: '이름', namePh: '아티스트 이름 입력…',
     colorL: '대표 색상', catL: '카테고리', cancel: '취소', confirmAdd: '아레나 투입 · $1',
     errName: '이름을 먼저 입력하세요.', errDup: '이미 아레나에 있는 아티스트입니다.',
+    dupExact: function(n){ return '이미 아레나에 있습니다: “' + n + '”'; },
+    dupPossible: function(n){ return '중복일 수 있습니다 — “' + n + '”이 이미 아레나에 있습니다. 같은 아티스트라면 새 칸을 만들지 말고 기존 칸을 쓰세요.'; },
+    dupUseExisting: function(n){ return '기존 칸 사용: ' + n; },
+    dupAddAnyway: '다른 아티스트로 새로 추가',
+    apiInArena: function(n){ return '이미 아레나에 있습니다: “' + n + '” — 중복 추가하지 말고 기존 칸을 여세요.'; },
     resetTitle: '전체 초기화할까요?',
     resetBody: '내가 넣은 모든 금액과 추가한 아티스트가 지워지고 모든 아티스트가 $0으로 돌아갑니다. 되돌릴 수 없습니다.',
     resetOk: '초기화',
@@ -1489,6 +1520,11 @@ const I18N = {
     addTitle: '添加艺人', nameL: '名称', namePh: '输入艺人名称…',
     colorL: '代表色', catL: '分类', cancel: '取消', confirmAdd: '加入竞技场 · $1',
     errName: '请先输入名称。', errDup: '这位艺人已经在竞技场里了。',
+    dupExact: function(n){ return '已在竞技场中： “' + n + '”'; },
+    dupPossible: function(n){ return '可能重复 — “' + n + '” 已在竞技场中。如果是同一位艺人，请使用现有格子，不要拆分奖金池。'; },
+    dupUseExisting: function(n){ return '使用现有： ' + n; },
+    dupAddAnyway: '仍然作为新艺人添加',
+    apiInArena: function(n){ return '已在竞技场中： “' + n + '” — 请直接打开现有格子。'; },
     resetTitle: '重置整场战争？',
     resetBody: '你投入的所有金额和添加的艺人都会被清除，所有艺人回到 $0。此操作不可撤销。',
     resetOk: '确认重置',
@@ -1584,6 +1620,11 @@ const I18N = {
     addTitle: 'アーティストを追加', nameL: '名前', namePh: 'アーティスト名を入力…',
     colorL: 'カラー', catL: 'カテゴリー', cancel: 'キャンセル', confirmAdd: 'アリーナに参戦 · $1',
     errName: '先に名前を入力してください。', errDup: 'このアーティストはすでにアリーナにいます。',
+    dupExact: function(n){ return 'すでにアリーナにいます: “' + n + '”'; },
+    dupPossible: function(n){ return '重複の可能性 — “' + n + '” はすでにアリーナにいます。同じアーティストなら新しく作らず既存の枠を使ってください。'; },
+    dupUseExisting: function(n){ return '既存を使う: ' + n; },
+    dupAddAnyway: '別アーティストとして追加',
+    apiInArena: function(n){ return 'すでにアリーナにいます: “' + n + '” — 重複追加せず既存の枠を開いてください。'; },
     resetTitle: '戦いをリセットしますか？',
     resetBody: '追加した金額とカスタムアーティストがすべて消え、全アーティストが $0 に戻ります。元に戻せません。',
     resetOk: 'リセットする',
@@ -1679,6 +1720,11 @@ const I18N = {
     addTitle: 'AÑADIR UN ARTISTA', nameL: 'NOMBRE', namePh: 'Nombre del artista…',
     colorL: 'COLOR', catL: 'CATEGORÍA', cancel: 'CANCELAR', confirmAdd: 'ENTRAR A LA ARENA · $1',
     errName: 'Escribe un nombre primero.', errDup: 'Ese artista ya está en la arena.',
+    dupExact: function(n){ return 'Ya está en la arena: “' + n + '”'; },
+    dupPossible: function(n){ return 'Posible duplicado — “' + n + '” ya está en la arena. ¿Es el mismo artista? Usa su espacio en vez de dividir el total.'; },
+    dupUseExisting: function(n){ return 'Usar existente: ' + n; },
+    dupAddAnyway: 'Añadir como nuevo de todos modos',
+    apiInArena: function(n){ return 'Ya está en la arena: “' + n + '” — ábrelo en vez de añadir un duplicado.'; },
     resetTitle: '¿REINICIAR LA GUERRA?',
     resetBody: 'Se borrarán todos los dólares que añadiste y todos los artistas personalizados, y todos volverán a $0. No se puede deshacer.',
     resetOk: 'SÍ, REINICIAR',
@@ -1774,6 +1820,11 @@ const I18N = {
     addTitle: 'ADICIONAR UM ARTISTA', nameL: 'NOME', namePh: 'Nome do artista…',
     colorL: 'COR', catL: 'CATEGORIA', cancel: 'CANCELAR', confirmAdd: 'ENTRAR NA ARENA · $1',
     errName: 'Digite um nome primeiro.', errDup: 'Esse artista já está na arena.',
+    dupExact: function(n){ return 'Já está na arena: “' + n + '”'; },
+    dupPossible: function(n){ return 'Possível duplicado — “' + n + '” já está na arena. É o mesmo artista? Use o espaço existente em vez de dividir o total.'; },
+    dupUseExisting: function(n){ return 'Usar existente: ' + n; },
+    dupAddAnyway: 'Adicionar como novo mesmo assim',
+    apiInArena: function(n){ return 'Já está na arena: “' + n + '” — abra-o em vez de adicionar um duplicado.'; },
     resetTitle: 'REINICIAR A GUERRA?',
     resetBody: 'Todos os dólares que você adicionou e todos os artistas personalizados serão removidos, e todos voltam a $0. Não dá para desfazer.',
     resetOk: 'SIM, REINICIAR',
@@ -1869,6 +1920,11 @@ const I18N = {
     addTitle: 'إضافة فنان', nameL: 'الاسم', namePh: 'اسم الفنان…',
     colorL: 'اللون', catL: 'الفئة', cancel: 'إلغاء', confirmAdd: 'دخول الساحة · $1',
     errName: 'اكتب اسمًا أولًا.', errDup: 'هذا الفنان موجود بالفعل في الساحة.',
+    dupExact: function(n){ return 'موجود بالفعل في الساحة: “' + n + '”'; },
+    dupPossible: function(n){ return 'تكرار محتمل — “' + n + '” موجود بالفعل في الساحة. إذا كان نفس الفنان فاستخدم الخانة الحالية بدل تقسيم المجموع.'; },
+    dupUseExisting: function(n){ return 'استخدم الموجود: ' + n; },
+    dupAddAnyway: 'أضفه كفنان جديد رغم ذلك',
+    apiInArena: function(n){ return 'موجود بالفعل في الساحة: “' + n + '” — افتحه بدل إضافة نسخة مكررة.'; },
     resetTitle: 'إعادة تعيين الحرب؟',
     resetBody: 'سيتم حذف كل الدولارات التي أضفتها وكل الفنانين المخصصين، ويعود جميع الفنانين إلى $0. لا يمكن التراجع.',
     resetOk: 'نعم، إعادة تعيين',
@@ -1964,6 +2020,11 @@ const I18N = {
     addTitle: 'कलाकार जोड़ें', nameL: 'नाम', namePh: 'कलाकार का नाम लिखें…',
     colorL: 'रंग', catL: 'श्रेणी', cancel: 'रद्द करें', confirmAdd: 'अखाड़े में शामिल हों · $1',
     errName: 'पहले नाम लिखें।', errDup: 'यह कलाकार पहले से अखाड़े में है।',
+    dupExact: function(n){ return 'पहले से अखाड़े में है: “' + n + '”'; },
+    dupPossible: function(n){ return 'संभावित डुप्लिकेट — “' + n + '” पहले से अखाड़े में है। अगर यही कलाकार है तो नया स्लॉट बनाने के बजाय मौजूदा स्लॉट इस्तेमाल करें।'; },
+    dupUseExisting: function(n){ return 'मौजूदा इस्तेमाल करें: ' + n; },
+    dupAddAnyway: 'फिर भी नया जोड़ें',
+    apiInArena: function(n){ return 'पहले से अखाड़े में है: “' + n + '” — डुप्लिकेट जोड़ने के बजाय इसे खोलें।'; },
     resetTitle: 'जंग रीसेट करें?',
     resetBody: 'आपकी जोड़ी हर रकम और कस्टम कलाकार हट जाएँगे और सभी कलाकार $0 पर लौट आएँगे। इसे वापस नहीं किया जा सकता।',
     resetOk: 'हाँ, रीसेट करें',
@@ -2077,6 +2138,7 @@ const el = {
   addModal: $('addModal'), nameInput: $('artistName'), swatches: $('swatches'), catSeg: $('catSeg'), addErr: $('addErr'),
   addCancel: $('addCancel'), addConfirm: $('addConfirm'), addTitle: $('addTitle'),
   addNameL: $('addNameL'), addColorL: $('addColorL'), addCatL: $('addCatL'),
+  dupWarn: $('dupWarn'), dupTxt: $('dupTxt'), dupUse: $('dupUse'), dupForce: $('dupForce'),
   resetModal: $('resetModal'), resetBody: $('resetBody'), resetOk: $('resetOk'), resetCancel: $('resetCancel'), resetTitle: $('resetTitle'),
   shareOverlay: $('shareOverlay'), poster: $('poster'), posterSave: $('posterSave'), posterClose: $('posterClose'),
   toasts: $('toasts'), footSub: $('footSub'), boardPanel: $('boardPanel'),
@@ -2101,6 +2163,243 @@ function slug(name){
   let s = String(name).toLowerCase().replace(/&/g,'and').replace(/\+/g,'plus').replace(/\$/g,'s');
   s = s.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
   return s;
+}
+
+/* ============================================================
+   DUPLICATE-ARTIST GUARD (multilingual) — findPossibleDuplicate(rawName, apiIds)
+   One singer must never split into two $ blocks because of script or spelling:
+     a) exact normalized name  (NFKC · case · accents · leading "The " · punctuation · spacing)
+     b) exact match against ANY alias (KO · JA · ZH · AR)
+     c) exact iTunes artistId / MusicBrainz mbid (live-search artists)
+     d) token overlap          ("류우녕" inside "Liu Yuning 刘宇宁 류우녕", "刘宇宁" inside
+                                "摩登兄弟刘宇宁", "BTS" inside "BTS 방탄소년단")
+     e) Hangul→Latin romanization fuzzy match ("리우유닝" ≈ "Liu Yuning")
+   (d)/(e) return exact:false → the Add modal shows an inline warning with a 1-tap
+   "Use existing: <name>" (plus "Add as new anyway" for different acts that share a word).
+   Common words (the · band · dj · lil · big · king · queen …) never trigger (d).
+   ============================================================ */
+const DUP_STOP = { the:1, a:1, an:1, and:1, of:1, in:1, on:1, to:1, at:1, by:1, 'for':1, band:1, dj:1, mc:1, mr:1, ms:1, mrs:1, dr:1, lil:1, big:1, young:1, baby:1, king:1, queen:1, feat:1, ft:1, vs:1, x:1, de:1, la:1, el:1, los:1, las:1, y:1, e:1, da:1, do:1, dos:1, das:1, di:1, du:1, le:1, les:1, des:1 };
+const DUP_CJK_RE = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
+const DUP_HAN_RE = /[\u3400-\u9fff]/;
+const DUP_HANGUL_RE = /[\uac00-\ud7af]/;
+const DUP_HANGUL_L = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+const DUP_HANGUL_V = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+const DUP_HANGUL_T = ['','k','k','ks','n','nj','nh','t','l','lk','lm','lb','ls','lt','lp','lh','m','p','ps','t','t','ng','t','t','k','t','p','h'];
+
+function dupFold(s){
+  let t = String(s == null ? '' : s);
+  try{ t = t.normalize('NFKC'); }catch(e){}
+  t = t.toLowerCase();
+  try{ t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC'); }catch(e){}
+  return t.replace(/&/g, ' and ').replace(/\+/g, ' plus ').replace(/\$/g, 's');
+}
+function dupNorm(s){
+  let t = dupFold(s).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  t = t.replace(/^the /, '');
+  return t;
+}
+function dupTokensOf(raw){
+  const norm = dupNorm(raw);
+  if(!norm) return [];
+  const out = [];
+  for(const p of norm.split(' ')){
+    if(p.length < 2) continue;
+    if(DUP_STOP[p]) continue;
+    if(/^\d+$/.test(p)) continue;
+    if(out.indexOf(p) === -1) out.push(p);
+  }
+  return out;
+}
+function dupRomanizeHangul(s){
+  let out = '';
+  for(const ch of String(s)){
+    const c = ch.codePointAt(0);
+    if(c >= 0xAC00 && c <= 0xD7A3){
+      const n = c - 0xAC00;
+      out += DUP_HANGUL_L[Math.floor(n / 588)] + DUP_HANGUL_V[Math.floor((n % 588) / 28)] + DUP_HANGUL_T[n % 28];
+    } else if(/[a-z0-9]/.test(ch)) out += ch;
+  }
+  return out;
+}
+function dupLevenshtein(a, b){
+  if(a === b) return 0;
+  const m = a.length, n = b.length;
+  if(!m || !n) return Math.max(m, n);
+  let prev = [], cur = [];
+  for(let j = 0; j <= n; j++) prev[j] = j;
+  for(let i = 1; i <= m; i++){
+    cur[0] = i;
+    for(let j = 1; j <= n; j++){
+      const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    const tmp = prev; prev = cur; cur = tmp;
+  }
+  return prev[n];
+}
+function dupRomanClose(x, y){
+  if(!x || !y || x.length < 6 || y.length < 6) return false;
+  const l = Math.max(x.length, y.length);
+  return dupLevenshtein(x, y) / l <= 0.15;
+}
+function dupRomanKeys(raw){
+  const lat = [], han = [];
+  const norm = dupNorm(raw);
+  if(!norm) return { lat: lat, han: han };
+  for(const w of norm.split(' ')){
+    if(DUP_HANGUL_RE.test(w)){
+      const r = dupRomanizeHangul(w);
+      if(r.length >= 4 && han.indexOf(r) === -1) han.push(r);
+    }
+  }
+  if(DUP_HANGUL_RE.test(norm)){
+    const all = norm.split(' ').map(dupRomanizeHangul).join('');
+    if(all.length >= 4 && han.indexOf(all) === -1) han.push(all);
+  }
+  let lp = '';
+  for(const w of norm.split(' ')){ if(/^[a-z0-9]+$/.test(w)) lp += w; }
+  if(lp.length >= 6) lat.push(lp);
+  return { lat: lat, han: han };
+}
+function dupTokenMatch(t, e){
+  if(t === e) return true;
+  /* Han characters run together without spaces (摩登兄弟刘宇宁 ⊃ 刘宇宁) */
+  if(DUP_HAN_RE.test(t) && DUP_HAN_RE.test(e) && t.length >= 2 && e.length >= 2 && (t.indexOf(e) !== -1 || e.indexOf(t) !== -1)) return true;
+  return false;
+}
+function dupArtistKeys(a){
+  if(a && a._dupk) return a._dupk;
+  const names = [a.name, a.alias, a.aliasJa, a.aliasZh, a.aliasAr].filter(Boolean);
+  const norms = [], compacts = [], tokens = [], lat = [], han = [];
+  for(const nmRaw of names){
+    const nm = dupNorm(nmRaw);
+    if(!nm) continue;
+    if(norms.indexOf(nm) === -1) norms.push(nm);
+    const cp = nm.replace(/ /g, '');
+    if(compacts.indexOf(cp) === -1) compacts.push(cp);
+    for(const tk of dupTokensOf(nmRaw)) if(tokens.indexOf(tk) === -1) tokens.push(tk);
+    const rk = dupRomanKeys(nmRaw);
+    for(const x of rk.lat) if(lat.indexOf(x) === -1) lat.push(x);
+    for(const x of rk.han) if(han.indexOf(x) === -1) han.push(x);
+  }
+  const nn = dupNorm(a.name);
+  const out = { norms: norms, compacts: compacts, tokens: tokens, lat: lat, han: han, normName: nn, compactName: nn.replace(/ /g, '') };
+  if(a) a._dupk = out;
+  return out;
+}
+function dupMatchArtist(norm, inToks, romanIn, idObj, a){
+  const keys = dupArtistKeys(a);
+  if(idObj){
+    if(idObj.itunesId && a.itunesId && String(idObj.itunesId) === String(a.itunesId)) return { artist: a, reason: 'id', exact: true, hits: 1 };
+    if(idObj.mbid && a.mbid && String(idObj.mbid) === String(a.mbid)) return { artist: a, reason: 'id', exact: true, hits: 1 };
+  }
+  const compact = norm.replace(/ /g, '');
+  if(norm === keys.normName || compact === keys.compactName) return { artist: a, reason: 'name', exact: true, hits: 1 };
+  if(keys.norms.indexOf(norm) !== -1 || keys.compacts.indexOf(compact) !== -1) return { artist: a, reason: 'alias', exact: true, hits: 1 };
+  let hits = 0;
+  for(const t of inToks){
+    for(const e of keys.tokens){
+      if(dupTokenMatch(t, e)){ hits++; break; }
+    }
+  }
+  for(const x of romanIn.lat){ for(const y of keys.han){ if(dupRomanClose(x, y)){ hits++; break; } } }
+  for(const x of romanIn.han){ for(const y of keys.lat){ if(dupRomanClose(x, y)){ hits++; break; } } }
+  if(hits > 0) return { artist: a, reason: 'token', exact: false, hits: hits };
+  return null;
+}
+function findPossibleDuplicate(rawName, apiIds){
+  const raw = String(rawName == null ? '' : rawName).trim();
+  const norm = dupNorm(raw);
+  if(!norm) return null;
+  let idObj = null;
+  if(apiIds && typeof apiIds === 'object') idObj = apiIds;
+  else if(apiIds) idObj = { itunesId: apiIds, mbid: apiIds };
+  const inToks = dupTokensOf(raw);
+  const romanIn = dupRomanKeys(raw);
+  let best = null;
+  for(const a of state.artists){
+    const hit = dupMatchArtist(norm, inToks, romanIn, idObj, a);
+    if(!hit) continue;
+    if(hit.exact) return hit;
+    if(!best || hit.hits > best.hits || (hit.hits === best.hits && amt(a) > amt(best.artist))) best = hit;
+  }
+  return best;
+}
+function dupScripts(raw){
+  const norm = dupNorm(raw);
+  let m = 0;
+  if(/[a-z]/.test(norm)) m |= 1;
+  if(DUP_HANGUL_RE.test(norm)) m |= 2;
+  if(DUP_HAN_RE.test(norm)) m |= 4;
+  if(/[\u3040-\u30ff]/.test(norm)) m |= 8;
+  return m;
+}
+function dupPopcount(m){ let c = 0; while(m){ c += m & 1; m >>= 1; } return c; }
+function dupAllTokensIn(sub, sup){
+  if(!sub.length) return false;
+  for(const t of sub){
+    let ok = false;
+    for(const e of sup){ if(dupTokenMatch(t, e)){ ok = true; break; } }
+    if(!ok) return false;
+  }
+  return true;
+}
+function dupIsPlainToken(t){ return !/[a-z0-9]/.test(t); }
+/* legacy rows already stored under the old check (e.g. "류우녕" + "Liu Yuning 刘宇宁 류우녕"):
+   fold a later duplicate into the earlier artist — exact name/alias/id, or a single-script
+   non-Latin name (Hangul/Han/Kana) fully contained in a multi-script name's tokens */
+function dupLegacyTarget(c, earlier){
+  const norm = dupNorm(c.name);
+  const toks = dupTokensOf(c.name);
+  const rk = dupRomanKeys(c.name);
+  for(const a of earlier){
+    const m = dupMatchArtist(norm, toks, rk, null, a);
+    if(m && m.exact) return a;
+  }
+  const cs = dupScripts(c.name);
+  const cPlain = toks.length > 0 && toks.every(dupIsPlainToken) && dupPopcount(cs) === 1;
+  for(const a of earlier){
+    const k = dupArtistKeys(a);
+    const as = dupScripts(a.name);
+    if(cPlain && dupPopcount(as) >= 2 && dupAllTokensIn(toks, k.tokens)) return a;
+    const aPlain = k.tokens.length > 0 && k.tokens.every(dupIsPlainToken) && dupPopcount(as) === 1;
+    if(aPlain && dupPopcount(cs) >= 2 && dupAllTokensIn(k.tokens, toks)) return a;
+  }
+  return null;
+}
+function mergeLegacyDuplicates(){
+  if(!state.artists.length) return 0;
+  const ordered = state.artists.slice().sort(function(x, y){ return x.seq - y.seq; });
+  let merged = 0;
+  for(let i = 0; i < ordered.length; i++){
+    const c = ordered[i];
+    if(!c.custom || c._folded) continue;
+    const earlier = [];
+    for(let j = 0; j < i; j++){ if(!ordered[j]._folded) earlier.push(ordered[j]); }
+    const target = dupLegacyTarget(c, earlier);
+    if(!target) continue;
+    const v = amt(c);
+    if(v > 0){
+      target.added += v;
+      LS.set('goatwar.add.' + target.id, String(target.added));
+    }
+    LS.del('goatwar.add.' + c.id);
+    LS.del('goatwar.custom.' + c.id);
+    c._folded = true;
+    merged++;
+  }
+  if(merged){
+    const keep = [];
+    state.artists.forEach(function(a){
+      if(a._folded) return;
+      try{ delete a._dupk; }catch(e){}
+      keep.push(a);
+    });
+    state.artists = keep;
+    state.byId.clear();
+    state.artists.forEach(function(a){ state.byId.set(a.id, a); });
+  }
+  return merged;
 }
 /* ============================================================
    USER TEXT SAFETY — one shared validator for EVERY user-entered string
@@ -2305,7 +2604,7 @@ function loadArtists(){
     if(state.byId.has(o.id)) return;
     state.artists.push({
       id: String(o.id), name: storedOk.value, alias: '', aliasJa: '', aliasZh: '', aliasAr: '', region: 'GLOBAL', cat: CATS.indexOf(o.cat) !== -1 ? o.cat : 'POP',
-      color: String(o.color), v: 0, added: 0, custom: true, live: !!o.live, seq: 100000 + (o.createdAt || 0)
+      color: String(o.color), v: 0, added: 0, custom: true, live: !!o.live, itunesId: o.itunesId ? String(o.itunesId) : '', mbid: o.mbid ? String(o.mbid) : '', seq: 100000 + (o.createdAt || 0)
     });
   });
   state.byId.clear();
@@ -2325,6 +2624,8 @@ function loadArtists(){
     const n = Number(LS.get(k));
     if(a && isFinite(n) && n > 0) a.added = Math.floor(n);
   });
+  // fold legacy duplicate custom rows (old exact-name-only check) into the original artist
+  mergeLegacyDuplicates();
   state.rankOrder = [];
 }
 
@@ -3188,20 +3489,27 @@ function vote(id, amountOverride){
 const PALETTE = ['#F43F5E','#FB923C','#FACC15','#A3E635','#34D399','#22D3EE','#60A5FA','#818CF8','#C084FC','#F472B6','#E2E8F0','#94A3B8'];
 let newColor = PALETTE[0];
 let newCat = 'POP';
+let dupForceName = '';
+let pendingLiveItem = null;
 
-function addCustomArtist(name, color, cat, isLive){
+function addCustomArtist(name, color, cat, isLive, ids){
   const verdict = validateUserText(name, 'artist');
   if(!verdict.ok){
     if(verdict.code !== 'empty') showBlockedToast(T());
     return null;
   }
   name = verdict.value;
+  /* last line of defence against the exact same artist in another script / spelling */
+  const dupNow = findPossibleDuplicate(name, ids);
+  if(dupNow && dupNow.exact) return null;
   cancelLive();
   const id = 'c-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 1296).toString(36);
   const obj = { id: id, name: name, color: color, cat: cat, createdAt: Date.now() };
   if(isLive) obj.live = true;
+  if(ids && ids.itunesId) obj.itunesId = String(ids.itunesId);
+  if(ids && ids.mbid) obj.mbid = String(ids.mbid);
   LS.set('goatwar.custom.' + id, JSON.stringify(obj));
-  const a = { id: id, name: name, alias: '', aliasJa: '', aliasZh: '', aliasAr: '', region: 'GLOBAL', cat: cat, color: color, v: 0, added: 1, custom: true, live: !!isLive, seq: 200000 + obj.createdAt };
+  const a = { id: id, name: name, alias: '', aliasJa: '', aliasZh: '', aliasAr: '', region: 'GLOBAL', cat: cat, color: color, v: 0, added: 1, custom: true, live: !!isLive, itunesId: obj.itunesId || '', mbid: obj.mbid || '', seq: 200000 + obj.createdAt };
   state.artists.push(a);
   state.byId.set(id, a);
   LS.set('goatwar.add.' + id, '1');
@@ -3307,7 +3615,7 @@ function parseItunesResults(data){
   for(const r of arr){
     if(!r || !r.artistName) continue;
     if(r.artistType && r.artistType !== 'Artist') continue;
-    out.push({ name: String(r.artistName), genre: String(r.primaryGenreName || ''), tags: [], country: '' });
+    out.push({ name: String(r.artistName), genre: String(r.primaryGenreName || ''), tags: [], country: '', itunesId: r.artistId ? String(r.artistId) : '' });
   }
   return out;
 }
@@ -3318,7 +3626,7 @@ function parseMbResults(data){
     if(!a || !a.name) continue;
     if(typeof a.score === 'number' && a.score < 60) continue;
     const tags = Array.isArray(a.tags) ? a.tags.map(function(x){ return x && x.name ? x.name : ''; }).filter(Boolean) : [];
-    out.push({ name: String(a.name), genre: tags.slice(0, 2).join(' / '), tags: tags, country: a.country || '' });
+    out.push({ name: String(a.name), genre: tags.slice(0, 2).join(' / '), tags: tags, country: a.country || '', mbid: a.id ? String(a.id) : '' });
   }
   return out;
 }
@@ -3338,7 +3646,30 @@ function liveNameSet(){
   for(const a of state.artists) set.add(a.name.toLowerCase());
   return set;
 }
-function cleanLiveItems(raw, present){
+function dupShareToken(query, name){
+  const qt = dupTokensOf(query), nt = dupTokensOf(name);
+  for(const t of qt){ for(const e of nt){ if(dupTokenMatch(t, e)) return true; } }
+  return false;
+}
+/* a pure-Latin live result for a Hangul query that shares nothing with the query is a
+   phonetic false friend ("류우녕" → "Ryan Young"), not the artist — drop it */
+function dupLiveForeign(query, name){
+  const q = dupNorm(query), n = dupNorm(name);
+  if(!q || !n) return false;
+  if(!DUP_HANGUL_RE.test(q)) return false;
+  if(DUP_CJK_RE.test(n)) return false;
+  return !dupShareToken(query, name);
+}
+function dupLiveScore(query, name){
+  const q = dupNorm(query), n = dupNorm(name);
+  if(!q || !n) return 0;
+  if(q === n) return 4;
+  if(n.indexOf(q) === 0) return 3;
+  if(n.indexOf(q) !== -1) return 2;
+  if(dupShareToken(query, name)) return 1;
+  return 0;
+}
+function cleanLiveItems(raw, query){
   const seen = new Set();
   const fresh = [];
   let presentCount = 0;
@@ -3352,13 +3683,21 @@ function cleanLiveItems(raw, present){
     const lk = name.toLowerCase();
     if(seen.has(lk)) continue;
     seen.add(lk);
-    if(present.has(lk)){ presentCount++; continue; }
+    /* same artist already in the arena (name · alias · itunesId · mbid) → not a new result */
+    const dup = findPossibleDuplicate(name, r);
+    if(dup && dup.exact){ presentCount++; continue; }
+    if(query && dupLiveForeign(query, name)) continue;
     fresh.push({
       name: name,
       genre: String(r.genre || '').slice(0, 24),
       cat: genreToCat(r.genre, r.tags, r.country),
-      color: colorFromName(name)
+      color: colorFromName(name),
+      itunesId: r.itunesId || '',
+      mbid: r.mbid || ''
     });
+  }
+  if(query){
+    fresh.sort(function(x, y){ return dupLiveScore(query, y.name) - dupLiveScore(query, x.name); });
   }
   return { items: fresh.slice(0, 12), presentCount: presentCount };
 }
@@ -3441,22 +3780,21 @@ function fetchLive(qRaw, force){
     return { src: 'itunes', raw: null };
   }).then(function(first){
     if(seq !== live.seq) return null;
-    const present = liveNameSet();
     if(first.raw && first.raw.length){
-      const c = cleanLiveItems(first.raw, present);
+      const c = cleanLiveItems(first.raw, q);
       if(c.items.length) return { src: 'itunes', cleaned: c };
-      // every iTunes match is already in the roster → ask MusicBrainz for more
+      // every iTunes match is already in the arena → ask MusicBrainz for more
       return fetchJson(mbUrl, 6500).then(function(d){
-        return { src: 'musicbrainz', cleaned: cleanLiveItems(parseMbResults(d), present) };
+        return { src: 'musicbrainz', cleaned: cleanLiveItems(parseMbResults(d), q) };
       }, function(){
         return { src: 'itunes', cleaned: c };
       });
     }
     // iTunes failed or returned 0 → MusicBrainz fallback
     return fetchJson(mbUrl, 6500).then(function(d){
-      return { src: 'musicbrainz', cleaned: cleanLiveItems(parseMbResults(d), present) };
+      return { src: 'musicbrainz', cleaned: cleanLiveItems(parseMbResults(d), q) };
     }, function(){
-      if(first.raw) return { src: 'itunes', cleaned: cleanLiveItems(first.raw, present) };
+      if(first.raw) return { src: 'itunes', cleaned: cleanLiveItems(first.raw, q) };
       return null;
     });
   }).then(function(out){
@@ -3493,8 +3831,22 @@ function renderApiPanel(){
   }
   const srcLabel = live.source === 'musicbrainz' ? t.apiSrcMb : t.apiSrcItunes;
   el.apiSrc.textContent = srcLabel;
-  const present = liveNameSet();
-  const shown = (live.results || []).filter(function(r){ return !present.has(r.name.toLowerCase()) && validateUserText(r.name, 'artist').ok; });
+  /* the query itself is already in the arena → offer the existing slot, never the decoy results */
+  const qv = validateUserText(live.query, 'artist');
+  const qd = (qv.ok && qv.value.length >= 2) ? findPossibleDuplicate(qv.value) : null;
+  if(qd && qd.exact){
+    live.shown = [];
+    el.apiNote.textContent = t.apiInArena(qd.artist.name);
+    el.apiList.innerHTML = '<button type="button" class="api-item api-existing" id="apiUseExisting"><span class="an notranslate" translate="no">' + esc(t.dupUseExisting(qd.artist.name)) + '</span></button>';
+    const ub = $('apiUseExisting');
+    if(ub) ub.addEventListener('click', function(){ useExistingArtist(qd.artist); });
+    return;
+  }
+  const shown = (live.results || []).filter(function(r){
+    if(!validateUserText(r.name, 'artist').ok) return false;
+    const d = findPossibleDuplicate(r.name, r);
+    return !(d && d.exact);
+  });
   live.shown = shown;
   if(!shown.length){
     el.apiNote.textContent = live.allPresent ? t.apiAllPresent : t.apiNone(live.query);
@@ -3516,18 +3868,19 @@ function renderApiPanel(){
 }
 function addLiveArtist(item){
   if(!item) return;
-  const lk = String(item.name || '').toLowerCase();
-  const existing = state.artists.find(function(a){ return a.name.toLowerCase() === lk; });
-  cancelLive();
-  if(existing){
-    state.filter = 'ALL'; LS.sset('goatwar.filter', 'ALL');
-    state.q = existing.name; el.q.value = existing.name; LS.sset('goatwar.q', existing.name);
-    render();
-    return;
-  }
   const verdict = validateUserText(item.name, 'artist');
   if(!verdict.ok){ showBlockedToast(T()); return; }
-  addCustomArtist(verdict.value, item.color, item.cat, true);
+  const name = verdict.value;
+  const dup = findPossibleDuplicate(name, item);
+  if(dup && dup.exact){ cancelLive(); useExistingArtist(dup.artist); return; }
+  if(dup){
+    /* word overlap with an existing artist → let the user pick the existing slot or add anyway */
+    cancelLive();
+    openAddModal(name, { color: item.color, cat: item.cat, liveItem: item });
+    return;
+  }
+  cancelLive();
+  addCustomArtist(name, item.color, item.cat, true, item);
 }
 
 /* ---------- modals ---------- */
@@ -3581,17 +3934,81 @@ function updateCatSeg(){
   });
 }
 
-function openAddModal(prefill){
+function resetDupUI(){
+  dupForceName = '';
+  el.dupWarn.hidden = true;
+  el.dupWarn.classList.remove('exact');
+  el.dupTxt.textContent = '';
+  el.dupUse.textContent = '';
+  el.dupUse.dataset.id = '';
+  el.dupForce.textContent = '';
+  el.dupForce.hidden = false;
+  el.nameInput.classList.remove('warn');
+}
+function showDupUI(dup){
   const t = T();
-  newCat = state.filter !== 'ALL' ? state.filter : 'POP';
-  newColor = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+  const a = dup.artist;
+  el.dupWarn.hidden = false;
+  el.dupWarn.classList.toggle('exact', !!dup.exact);
+  el.dupWarn.dataset.reason = dup.reason || '';
+  el.dupTxt.textContent = dup.exact ? t.dupExact(a.name) : t.dupPossible(a.name);
+  el.dupUse.textContent = t.dupUseExisting(a.name);
+  el.dupUse.dataset.id = a.id;
+  el.dupForce.textContent = t.dupAddAnyway;
+  el.dupForce.hidden = !!dup.exact;
+}
+function refreshDupCheck(){
+  const raw = el.nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 40);
+  if(dupForceName && raw !== dupForceName) dupForceName = '';
+  if(!raw){ resetDupUI(); return null; }
+  const verdict = validateUserText(raw, 'artist');
+  if(!verdict.ok){ resetDupUI(); return null; }
+  const dup = findPossibleDuplicate(verdict.value);
+  if(dup){
+    showDupUI(dup);
+    el.nameInput.classList.add('warn');
+  } else {
+    el.dupWarn.hidden = true;
+    el.dupWarn.classList.remove('exact');
+    el.nameInput.classList.remove('warn');
+  }
+  return dup;
+}
+/* 1-tap "Use existing": jump to the artist that is already in the arena (no new $ block) */
+function useExistingArtist(a){
+  if(!a) return;
+  resetDupUI();
+  pendingLiveItem = null;
+  closeModal(el.addModal);
+  cancelLive();
+  state.filter = 'ALL'; LS.sset('goatwar.filter', 'ALL');
+  state.region = ''; LS.sset('goatwar.region', '');
+  state.q = a.name; el.q.value = a.name; LS.sset('goatwar.q', a.name);
+  state.lastHit = a.id;
+  render();
+  openArtistModal(a.id);
+  Sound.tick();
+  try{
+    const tr = el.boardBody.querySelector('tr[data-id="' + a.id + '"]');
+    if(tr && tr.scrollIntoView) tr.scrollIntoView({ block: 'center' });
+  }catch(e){}
+}
+
+function openAddModal(prefill, opts){
+  const t = T();
+  opts = opts || {};
+  pendingLiveItem = opts.liveItem || null;
+  newCat = (opts.cat && CATS.indexOf(opts.cat) !== -1) ? opts.cat : (state.filter !== 'ALL' ? state.filter : 'POP');
+  newColor = (opts.color && /^#[0-9a-f]{6}$/i.test(opts.color)) ? opts.color : PALETTE[Math.floor(Math.random() * PALETTE.length)];
   el.nameInput.value = prefill || '';
   el.addErr.textContent = '';
   el.nameInput.classList.remove('bad');
+  resetDupUI();
   syncSwatches();
   updateCatSeg();
   el.addTitle.textContent = t.addTitle;
   openModal(el.addModal);
+  refreshDupCheck();
   setTimeout(function(){ try{ el.nameInput.focus(); }catch(e){} }, 60);
 }
 
@@ -3609,10 +4026,19 @@ function submitAdd(){
     return;
   }
   const name = verdict.value;
-  const dup = state.artists.some(function(a){ return a.name.toLowerCase() === name.toLowerCase(); });
-  if(dup){ el.addErr.textContent = t.errDup; return; }
-  const added = addCustomArtist(name, newColor, newCat);
-  if(!added){ el.addErr.textContent = t.errBlocked; el.nameInput.classList.add('bad'); return; }
+  const dup = findPossibleDuplicate(name);
+  if(dup && dup.exact){
+    showDupUI(dup); el.nameInput.classList.add('warn'); el.addErr.textContent = ''; return;
+  }
+  if(dup && dupForceName !== name){
+    /* word overlap only — must pick "Use existing" or explicitly "Add as new anyway" */
+    showDupUI(dup); el.nameInput.classList.add('warn'); el.addErr.textContent = ''; return;
+  }
+  const li = (pendingLiveItem && validateUserText(pendingLiveItem.name, 'artist').value === name) ? pendingLiveItem : null;
+  const added = addCustomArtist(name, newColor, newCat, !!li, li);
+  if(!added){ el.addErr.textContent = t.errDup; el.nameInput.classList.add('bad'); return; }
+  resetDupUI();
+  pendingLiveItem = null;
   closeModal(el.addModal);
   Sound.tick();
 }
@@ -3632,6 +4058,11 @@ function doReset(){
   LS.sset('goatwar.showAll', '0');
   state.filter = 'ALL';
   LS.sset('goatwar.filter', 'ALL');
+  state.region = '';
+  LS.sset('goatwar.region', '');
+  state.view = 'artists';
+  LS.sset('goatwar.view', 'artists');
+  state.lastHit = null;
   loadArtists();
   render();
   toast('', '↺', T().toastReset, '', 2400);
@@ -3641,7 +4072,7 @@ function doReset(){
 
 /* ---------- share poster ---------- */
 function barSegments(ranked, total){
-  const top = ranked.slice(0, 10);
+  const top = ranked.filter(function(a){ return amt(a) > 0; }).slice(0, 10);
   let html = '';
   let used = 0;
   for(const a of top){
@@ -3661,7 +4092,7 @@ function buildPoster(ranked, total){
   el.poster.style.setProperty('--pw', pw + 'px');
 
   let list = '';
-  const rows = ranked.slice(0, 8);
+  const rows = ranked.filter(function(a){ return amt(a) > 0; }).slice(0, 8);
   rows.forEach(function(a, i){
     list += '<li><span class="r">' + (i + 1) + '</span><i class="d" style="background:' + esc(a.color) + '"></i>' +
             '<span class="n notranslate" translate="no">' + esc(a.name) + '</span>' +
@@ -3680,8 +4111,25 @@ function buildPoster(ranked, total){
     '</div>' +
     '<div class="p-bar">' + barSegments(ranked, total) + '</div>' +
     '<ol class="p-list">' + list + '</ol>' +
-    '<div class="p-more">' + esc(t.posterMore(Math.max(0, ranked.length - 8))) + '</div>' +
+    '<div class="p-more">' + esc(t.posterMore(Math.max(0, ranked.length - rows.length))) + '</div>' +
     '<div class="p-foot"><span>' + esc(t.posterFootL) + '</span><span>' + esc(t.posterFootR) + '</span></div>';
+  fitPosterName();
+}
+/* long champion names (TOMORROW X TOGETHER, Official HIGE DANdism …) shrink to fit the hero
+   and the top-8 rows instead of cutting the artist's name off */
+function fitPosterName(){
+  const fit = function(node, minRatio){
+    if(!node) return;
+    let px = parseFloat(getComputedStyle(node).fontSize) || 28;
+    const base = px;
+    let guard = 0;
+    while(node.scrollWidth > node.clientWidth + 1 && px > base * minRatio && guard++ < 24){
+      px *= 0.94;
+      node.style.fontSize = px.toFixed(1) + 'px';
+    }
+  };
+  fit(el.poster.querySelector('.hname'), 0.5);
+  el.poster.querySelectorAll('.p-list .n').forEach(function(n){ fit(n, 0.78); });
 }
 
 function openShare(){
@@ -3757,8 +4205,14 @@ function drawPosterCanvas(){
   g.font = '104px "Pretendard", "Noto Color Emoji", sans-serif';
   g.fillText('👑', hx + hw - 30, hy + 128);
   g.textAlign = 'left';
-  g.font = '700 74px "Inter", "Noto Sans KR", sans-serif';
-  g.fillText(fitText(g, ld.name, hw - 260), hx + 44, hy + 126);
+  const nameMaxW = hw - 260;
+  let namePx = 74;
+  g.font = '700 ' + namePx + 'px "Inter", "Noto Sans KR", sans-serif';
+  while(namePx > 42 && g.measureText(ld.name).width > nameMaxW){
+    namePx -= 4;
+    g.font = '700 ' + namePx + 'px "Inter", "Noto Sans KR", sans-serif';
+  }
+  g.fillText(fitText(g, ld.name, nameMaxW), hx + 44, hy + 126);
   g.font = '800 196px "Inter", "Noto Sans KR", monospace';
   g.fillText(money(amt(ld)), hx + 44, hy + 352);
   g.textAlign = 'right';
@@ -3770,7 +4224,7 @@ function drawPosterCanvas(){
   // proportional bar
   const by = 1064, bh = 54, bx0 = pad, bw = W - pad * 2;
   let bx = bx0, used = 0;
-  ranked.slice(0, 10).forEach(function(a){
+  ranked.filter(function(a){ return amt(a) > 0; }).slice(0, 10).forEach(function(a){
     const w = bw * amt(a) / total;
     g.fillStyle = a.color;
     g.fillRect(bx, by, Math.max(2, w - 4), bh);
@@ -3779,9 +4233,10 @@ function drawPosterCanvas(){
   g.fillStyle = '#2C3340';
   g.fillRect(bx, by, Math.max(0, bw - used), bh);
 
-  // top 8 list
+  // top 8 list — artists with territory only (no $0 rows)
   const listTop = 1176, rowH = 62;
-  ranked.slice(0, 8).forEach(function(a, i){
+  const posterRows = ranked.filter(function(a){ return amt(a) > 0; }).slice(0, 8);
+  posterRows.forEach(function(a, i){
     const y = listTop + i * rowH;
     g.textAlign = 'left';
     g.fillStyle = '#B6BED2';
@@ -3805,7 +4260,7 @@ function drawPosterCanvas(){
   // more line
   g.fillStyle = '#B6BED2';
   g.font = '600 30px "Inter", "Noto Sans KR", monospace';
-  g.fillText(I18N[state.lang].posterMore(Math.max(0, ranked.length - 8)), pad, listTop + 8 * rowH + 22);
+  g.fillText(I18N[state.lang].posterMore(Math.max(0, ranked.length - posterRows.length)), pad, listTop + 8 * rowH + 22);
 
   // footer
   g.fillStyle = '#B6BED2';
@@ -3959,6 +4414,7 @@ function bindEvents(){
       if(verdict.code !== 'empty'){ showBlockedToast(T()); render(); }
       return;
     }
+    if(findPossibleDuplicate(verdict.value)){ openAddModal(verdict.value); return; }
     const cat = state.filter !== 'ALL' ? state.filter : 'POP';
     const color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
     addCustomArtist(verdict.value, color, cat);
@@ -3971,6 +4427,15 @@ function bindEvents(){
   el.nameInput.addEventListener('input', function(){
     el.nameInput.classList.remove('bad');
     if(el.addErr.textContent) el.addErr.textContent = '';
+    refreshDupCheck();
+  });
+  el.dupUse.addEventListener('click', function(){
+    const a = state.byId.get(el.dupUse.dataset.id || '');
+    if(a) useExistingArtist(a);
+  });
+  el.dupForce.addEventListener('click', function(){
+    dupForceName = el.nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 40);
+    submitAdd();
   });
   el.addModal.addEventListener('click', function(e){ if(e.target === el.addModal) closeModal(el.addModal); });
 
@@ -4049,7 +4514,7 @@ window.ARTIST_WARS.validateArtistName = function(name){ return validateUserText(
 window.ARTIST_WARS.validateCheer = function(message){ return validateUserText(message, 'cheer'); };
 
 // expose a tiny debug hook for verification (harmless)
-window.__goatwar = { state: state, render: render, vote: vote, liveSearch: fetchLive, live: live, setLang: setLang, validateUserText: validateUserText, scanUserText: scanUserText, openArtistModal: openArtistModal, shareArtist: shareArtist, regionOf: regionOf };
+window.__goatwar = { state: state, render: render, vote: vote, liveSearch: fetchLive, live: live, setLang: setLang, validateUserText: validateUserText, scanUserText: scanUserText, openArtistModal: openArtistModal, shareArtist: shareArtist, regionOf: regionOf, findPossibleDuplicate: findPossibleDuplicate, openAddModal: openAddModal, mergeLegacyDuplicates: mergeLegacyDuplicates };
 
 })();
 </script>
