@@ -190,8 +190,10 @@ button{font-family:inherit;touch-action:manipulation}
 .fchip.on .cnt{opacity:.75}
 
 .wrap{max-width:1320px;margin:0 auto;padding:12px var(--pad) 0;display:flex;flex-direction:column;gap:12px}
-.stage{display:grid;gap:12px;grid-template-areas:"arena" "log" "board";min-width:0}
+.stage{display:grid;gap:12px;grid-template-areas:"arena" "vs" "log" "board";min-width:0}
+.vs-panel{grid-area:vs}
 .arena-panel{grid-area:arena}
+.arena-leader{display:none}
 .log-panel{grid-area:log}
 .board-panel{grid-area:board}
 
@@ -224,6 +226,7 @@ button{font-family:inherit;touch-action:manipulation}
 .blk.no-amt{justify-content:center}
 .blk.no-amt .amt{display:none}
 .blk.no-name .name{display:none}
+.blk.wrap-name .name{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;line-height:1.05}
 .blk.plate .name,.blk.plate .amt,.blk.plate .top{background:rgba(0,0,0,.78);padding:0 .25em;border-radius:3px}
 .blk.hit{animation:hit .58s ease-out}
 @keyframes hit{
@@ -466,7 +469,7 @@ button{font-family:inherit;touch-action:manipulation}
   .controls-in{flex-direction:row;align-items:center;gap:10px}
   .search{flex:0 0 300px}
   .filters{flex:1;padding-bottom:0}
-  .stage{grid-template-columns:minmax(0,1.55fr) minmax(370px,1fr);grid-template-areas:"arena log" "arena board";align-items:start;gap:14px}
+  .stage{grid-template-columns:minmax(0,1.55fr) minmax(370px,1fr);grid-template-areas:"vs vs" "arena log" "arena board";align-items:start;gap:14px}
   .arena-panel{position:sticky;top:112px}
   .arena{height:min(64vh,640px)}
   .board-scroll{max-height:calc(100vh - 400px);min-height:280px;overflow-y:auto}
@@ -537,7 +540,9 @@ button{font-family:inherit;touch-action:manipulation}
 .am-id{flex:1;min-width:0}
 .am-head h3{margin:0;font:700 22px/1.15 var(--font-title);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .am-sub{margin:2px 0 0;font:600 12.5px var(--font-body);color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
-.am-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;flex:none;padding:0}
+.am-close{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;flex:none;padding:0}
+.add-head{margin-bottom:12px}
+.add-head h3{margin:0;flex:1;min-width:0}
 .am-kicker{margin:0 0 8px;font:700 12px var(--font-board);letter-spacing:.06em;color:var(--accent)}
 .am-stats{display:flex;gap:8px;margin-bottom:12px}
 .am-stat{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
@@ -575,7 +580,7 @@ button{font-family:inherit;touch-action:manipulation}
 .am-pio{margin:0 0 12px;padding:10px 11px;border-radius:11px;border:1px dashed var(--line-2);background:rgba(255,255,255,.03)}
 .am-pio-k{margin:0 0 8px;font:700 12px var(--font-board);letter-spacing:.04em;color:var(--muted)}
 .am-pio-row{display:flex;flex-direction:column;gap:6px}
-.am-pio input{height:42px;border-radius:9px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink);padding:0 10px;font:500 14px var(--font-body);outline:none;width:100%}
+.am-pio input{height:44px;border-radius:9px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink);padding:0 10px;font:500 16px var(--font-body);outline:none;width:100%}
 .am-pio input:focus{border-color:var(--accent)}
 .am-pio input.bad{border-color:var(--danger);box-shadow:0 0 0 3px rgba(255,107,107,.16)}
 .am-pio-err{margin:6px 0 0;font:600 12.5px var(--font-body);color:var(--danger)}
@@ -607,7 +612,7 @@ button{font-family:inherit;touch-action:manipulation}
 .add-manual .field{margin-bottom:10px}
 .add-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .add-grid .field{margin-bottom:0;min-width:0}
-.field select{height:48px;border-radius:10px;border:1px solid var(--line-2);background-color:var(--bg-2);color:var(--ink);padding:0 30px 0 10px;font:600 15px var(--font-body);outline:none;width:100%;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 21px,calc(100% - 11px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
+.field select{height:48px;border-radius:10px;border:1px solid var(--line-2);background-color:var(--bg-2);color:var(--ink);padding:0 30px 0 10px;font:600 16px var(--font-body);outline:none;width:100%;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 21px,calc(100% - 11px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
 .field select:focus{border-color:var(--accent)}
 .field select option{background:#11141D;color:#F7F9FC}
 .add-sel{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,225,77,.45);background:rgba(255,225,77,.08);font:600 12.5px/1.35 var(--font-body);color:var(--ink-2);min-width:0}
@@ -617,6 +622,124 @@ button{font-family:inherit;touch-action:manipulation}
 @media (max-width:480px){
   .add-res .rg{display:none}
   .add-modal{width:100%}
+}
+
+/* ---------- mobile-first density pass (<=700px) -------------------------------
+   Phone visitors are 90% of the traffic: the territory arena is the hero.
+   · header = two tight rows (brand+tools / season+live+pool) — leader moves into
+     the arena panel head (#arenaLeader) so it sits right above the territory.
+   · VS strip drops right under the arena (grid-area vs) and gets compact.
+   · zero-start arena flows naturally (no inner scroll trap inside the frame).
+   · every input/select is rendered at >=16px so iOS Safari never auto-zooms.
+   --------------------------------------------------------------------------- */
+@media (max-width:700px){
+  body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+
+  /* header */
+  .hdr{padding:8px 12px 6px;gap:6px 8px}
+  .brand{gap:6px}
+  .brand-ico{width:24px;height:24px}
+  .brand h1{font-size:17.5px}
+  .brand-sub{font-size:9.5px;letter-spacing:.05em;margin-top:3px}
+  .tools{gap:6px}
+  .langsel{height:36px;padding:0 16px 0 5px;gap:0}
+  .langsel .globe{font-size:12px}
+  .langsel select{height:34px;font-size:16px;max-width:104px}
+  .langsel::after{right:5px;font-size:10px}
+  [dir="rtl"] .langsel{padding:0 5px 0 16px}
+  [dir="rtl"] .langsel::after{left:5px}
+  .icon-btn{width:38px;height:38px}
+  .icon-btn svg{width:20px;height:20px}
+  .stats{gap:4px 10px;flex-wrap:nowrap;overflow:hidden}
+  .season-badge{height:24px;padding:0 7px;gap:4px}
+  .season-badge .sb-k{font-size:10px;letter-spacing:.02em}
+  .season-badge .sb-v{font-size:12px}
+  .live-badge{height:24px;padding:0 7px;gap:4px;font-size:11px;letter-spacing:.03em}
+  .live-badge b{font-size:12px}
+  .stat .k{font-size:10px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .stat .v{font-size:18px}
+  .stat .krw{font-size:11px;font-weight:600}
+  .stat.leader .v{font-size:14px}
+  .stats .stat.leader{display:none}
+
+  /* sticky controls */
+  .controls-in{padding:8px 12px 7px;gap:6px}
+  .search{height:44px;padding:0 6px 0 10px}
+  .search input{height:42px}
+  .qclear{width:34px;height:34px}
+  .filters{gap:5px}
+  .fchip{height:40px;padding:0 11px;font-size:13px}
+  .fchip .cnt{font-size:11.5px}
+
+  /* stage: arena first — VS strip sits compact right below the territory */
+  .wrap{padding:10px 12px 0;gap:10px}
+  .stage{gap:10px}
+  .panel-head{min-height:36px;padding:6px 10px 4px;gap:6px}
+  .panel-head h2{font-size:14.5px}
+  .arena-panel .panel-head h2{font-size:14px}
+  .arena-panel .panel-head .tag{display:none}
+  .arena-leader{display:none}
+  .arena-leader:not([hidden]){display:inline-flex;align-items:center;gap:5px;margin-inline-start:auto;min-width:0;max-width:66%}
+  .arena-leader .sw{width:9px;height:9px;border-radius:2px;flex:none}
+  .arena-leader b{font:700 13.5px/1.15 var(--font-title);letter-spacing:-.005em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .arena-leader span{font:800 12.5px var(--font-mono);color:var(--accent);flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .arena-wrap{margin:0 8px 6px}
+  .arena-note{padding:0 10px 8px;font-size:12.5px}
+  .vs-panel .panel-head{min-height:30px;padding:5px 10px 2px}
+  .vs-panel .panel-head h2{font-size:12.5px;letter-spacing:.01em}
+  .vs-badge{font-size:10.5px;padding:1px 7px}
+  .vs-strip{gap:6px;padding:0 10px 8px}
+  .vs-card{min-width:204px;height:46px}
+  .vs-side{padding:3px 8px}
+  .vs-name{font-size:12px}
+  .vs-amt{font-size:11.5px}
+  .vs-mid{width:32px;font-size:12px}
+
+  /* zero-start arena: natural page flow — no trapped inner scroll */
+  .arena-wrap.is-zero .arena{height:auto;min-height:0;overflow:visible}
+  .arena-wrap.is-zero .zero{position:static;inset:auto;overflow:visible}
+  .zero{padding:10px;gap:8px}
+  .zero-head{gap:8px}
+  .zero-crown{width:34px;height:34px;border-radius:10px;font-size:19px}
+  .zero-title{font-size:18.5px}
+  .zero-sub{font-size:13px;margin-top:2px}
+  .zero-grid{gap:6px}
+  .zero-grid.fill{grid-auto-rows:minmax(52px,1fr)}
+  .ztile{min-height:52px;padding:6px 8px}
+  .ztile .zn{font-size:14.5px}
+  .ztile .za{font-size:11.5px}
+  .ztile .zp{font-size:12.5px}
+
+  /* dock */
+  .dock{padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+  .dock-in{gap:6px}
+  .chips{gap:5px}
+  .chip{height:44px;font-size:15px}
+  .dock-actions{gap:5px}
+  .dbtn{height:42px;font-size:12.5px;padding:0 4px}
+  .dbtn#addBtn{flex:1.35}
+
+  /* modals — 16px inputs (no iOS zoom), 44px close, comfy inner scroll */
+  .modal-back{padding:10px}
+  .modal{max-height:calc(100dvh - 20px);padding:14px 14px 12px;border-radius:16px}
+  .modal h3{font-size:19px}
+  .am-close{width:44px;height:44px}
+  .am-head h3{font-size:20px}
+  .am-pio input{font-size:16px;height:44px}
+  .add-search{height:46px}
+  .field input[type=text]{height:46px}
+  .field select{height:46px;font-size:16px}
+  .swcustom input{font-size:16px}
+  .add-manual-toggle{min-height:40px}
+  .modal-actions button{height:46px}
+}
+/* very narrow phones (<=400px): keep header on two rows — drop the globe glyph, trim the wordmark */
+@media (max-width:400px){
+  .langsel .globe{display:none}
+  .langsel{padding:0 16px 0 8px}
+  [dir="rtl"] .langsel{padding:0 8px 0 16px}
+  .brand h1{font-size:17px}
+  .icon-btn{width:36px;height:36px}
 }
 </style>
 </head>
@@ -676,17 +799,18 @@ button{font-family:inherit;touch-action:manipulation}
       <p class="api-note" id="apiNote"></p>
       <div class="api-list" id="apiList" role="group" aria-label="Live API results"></div>
     </section>
-    <section class="panel vs-panel" id="vsPanel" aria-labelledby="vsTitle">
-      <div class="panel-head">
-        <h2 id="vsTitle">RIVAL BATTLES</h2>
-        <span class="tag vs-badge" id="vsBadge">First to $1?</span>
-      </div>
-      <div class="vs-strip" id="vsStrip" role="group"></div>
-    </section>
     <div class="stage">
+      <section class="panel vs-panel" id="vsPanel" aria-labelledby="vsTitle">
+        <div class="panel-head">
+          <h2 id="vsTitle">RIVAL BATTLES</h2>
+          <span class="tag vs-badge" id="vsBadge">First to $1?</span>
+        </div>
+        <div class="vs-strip" id="vsStrip" role="group"></div>
+      </section>
       <section class="panel arena-panel" aria-label="Territory arena">
         <div class="panel-head">
           <h2 id="arenaTitle">LIVE TERRITORY ARENA</h2>
+          <span class="arena-leader" id="arenaLeader" hidden><i class="sw" id="arenaLeaderSw"></i><b id="arenaLeaderName" class="notranslate" translate="no">—</b><span id="arenaLeaderAmt" dir="ltr"></span></span>
           <span class="tag" id="arenaTag"></span>
         </div>
         <div class="arena-wrap">
@@ -769,7 +893,10 @@ button{font-family:inherit;touch-action:manipulation}
 
 <div class="modal-back" id="addModal" hidden>
   <div class="modal add-modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
-    <h3 id="addTitle">ADD AN ARTIST</h3>
+    <div class="am-head add-head">
+      <h3 id="addTitle">ADD AN ARTIST</h3>
+      <button type="button" class="am-close" id="addClose" aria-label="Close">×</button>
+    </div>
     <div class="add-search">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="addSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search official artists — iTunes / MusicBrainz" aria-label="Search official artists">
@@ -2437,7 +2564,8 @@ const el = {
   vsTitle: $('vsTitle'), vsBadge: $('vsBadge'), vsStrip: $('vsStrip'),
   viewToggle: $('viewToggle'), regionChip: $('regionChip'), regionList: $('regionList'), boardScroll: $('boardScroll'),
   artistModal: $('artistModal'), amSw: $('amSw'), artistModalTitle: $('artistModalTitle'), amAlias: $('amAlias'), amCat: $('amCat'),
-  amClose: $('amClose'), amBoostL: $('amBoostL'), amRankK: $('amRankK'), amRank: $('amRank'), amAmtK: $('amAmtK'), amAmt: $('amAmt'),
+  amClose: $('amClose'), addClose: $('addClose'), amBoostL: $('amBoostL'), amRankK: $('amRankK'), amRank: $('amRank'), amAmtK: $('amAmtK'), amAmt: $('amAmt'),
+  arenaLeader: $('arenaLeader'), arenaLeaderSw: $('arenaLeaderSw'), arenaLeaderName: $('arenaLeaderName'), arenaLeaderAmt: $('arenaLeaderAmt'),
   amShareK: $('amShareK'), amSharePct: $('amSharePct'), amShareBtn: $('amShareBtn'), amBoost: $('amBoost'),
   amPioneer: $('amPioneer'), amPioneerTxt: $('amPioneerTxt'), amPioForm: $('amPioForm'), amPioK: $('amPioK'),
   amPioName: $('amPioName'), amPioNote: $('amPioNote'), amPioErr: $('amPioErr')
@@ -3244,10 +3372,16 @@ const blockEls = new Map();
 function renderArena(view, ranked, rankOf, total){
   const t = T();
   const q = state.q.trim();
-  const W = el.arena.clientWidth, H = el.arena.clientHeight;
-  if(!W || !H) return;
-  const maxBlocks = W >= 640 ? 32 : 24;
   const claimed = view.filter(function(a){ return amt(a) > 0; });
+  /* zero-start state → on phones the arena grows with its tiles (natural page scroll, no inner scroll trap) */
+  const zeroMode = view.length > 0 && !claimed.length;
+  el.arena.classList.toggle('is-zero', zeroMode);
+  if(el.arena.parentElement) el.arena.parentElement.classList.toggle('is-zero', zeroMode);
+  const W = el.arena.clientWidth, H = el.arena.clientHeight;
+  if(!W) return;
+  /* when the arena is auto-height (zero state on phones) the tiles are what give it its height */
+  if(!H && !zeroMode) return;
+  const maxBlocks = W >= 640 ? 32 : 24;
 
   if(!view.length){
     blockEls.forEach(function(node){ node.style.display = 'none'; });
@@ -3338,6 +3472,8 @@ function renderArena(view, ranked, rankOf, total){
     node.classList.toggle('no-name', !showName);
     node.classList.toggle('no-amt', !showAmt);
     node.classList.toggle('no-top', !showTop);
+    /* narrow blocks: let the name take two lines instead of clipping it to “Arijit Sin…” */
+    node.classList.toggle('wrap-name', showName && bw < 104 && bh >= 44);
 
     node.querySelector('.rk').textContent = '#' + (rankOf.get(a.id) || '');
     node.querySelector('.pct').textContent = total ? (amt(a) / total * 100).toFixed(1) + '%' : '';
@@ -3438,9 +3574,16 @@ function renderStats(ranked, total){
     el.leaderSw.style.background = ld.color;
     el.leaderName.textContent = ld.name;
     el.leaderAmt.textContent = money(amt(ld));
+    if(el.arenaLeader){
+      el.arenaLeader.hidden = false;
+      el.arenaLeaderSw.style.background = ld.color;
+      el.arenaLeaderName.textContent = ld.name;
+      el.arenaLeaderAmt.textContent = money(amt(ld));
+    }
   } else {
     el.leaderName.textContent = '—';
     el.leaderAmt.textContent = '';
+    if(el.arenaLeader) el.arenaLeader.hidden = true;
   }
   el.arenaNote.textContent = hasChampion ? t.arenaNote(state.chip) : t.arenaNoteZero;
 }
@@ -3796,6 +3939,7 @@ function applyLang(){
   el.langSel.value = state.lang;
   el.langSel.setAttribute('aria-label', t.langAria);
   el.addTitle.textContent = t.addTitle;
+  if(el.addClose) el.addClose.setAttribute('aria-label', t.pClose);
   el.addNameL.textContent = t.nameL;
   el.addColorL.textContent = t.colorL;
   el.addCatL.textContent = t.catL;
@@ -5205,6 +5349,7 @@ function bindEvents(){
     shareArtist(state.byId.get(modalId));
   });
   el.amClose.addEventListener('click', closeArtistModal);
+  if(el.addClose) el.addClose.addEventListener('click', closeAddModal);
   el.artistModal.addEventListener('click', function(e){ if(e.target === el.artistModal) closeArtistModal(); });
   el.jumpBoard.addEventListener('click', function(){
     try{ el.boardPanel.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ el.boardPanel.scrollIntoView(); }
