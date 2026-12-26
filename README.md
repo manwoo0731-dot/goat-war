@@ -2,7 +2,7 @@
 
 **Live:** https://artistwars.com/ · **GitHub Pages:** https://manwoo0731-dot.github.io/goat-war/
 
-$1 = 1 territory. 250+ artists start at **$0** in one live arena — a stadium LED scoreboard where every tap
+$1 = 1 territory. 297 artists from 12 world regions start at **$0** in one live arena — a stadium LED scoreboard where every tap
 adds territory to an artist and pushes the ranking in real time. The first $1 claims #1.
 
 ## What's here
@@ -15,6 +15,26 @@ adds territory to an artist and pushes the ranking in real time. The first $1 cl
 
 ## Features
 
+- **297-artist global roster** — 250 original icons plus 47 regional superstars: India / South Asia (Diljit Dosanjh,
+  Shreya Ghoshal, Atif Aslam, Lata Mangeshkar, Kishore Kumar, Neha Kakkar, Badshah, Yo Yo Honey Singh, Sidhu Moose Wala,
+  Anirudh Ravichander), Southeast Asia (Sơn Tùng M-TP, Mỹ Tâm, Bird Thongchai, Jeff Satur, BINI, Ben&Ben, Tulus, Raisa,
+  Siti Nurhaliza), Middle East (Amr Diab, Fairuz, Umm Kulthum, Nancy Ajram, Elissa, Tamer Hosny, Mohamed Ramadan, Assala),
+  Africa / Afrobeats (Burna Boy, Wizkid, Davido, Tems, Rema, Asake, Ayra Starr, Black Coffee), Brazil (Anitta, Alok,
+  Ludmilla, Ivete Sangalo, Caetano Veloso, Roberto Carlos) and Europe / Turkey (Tarkan, Stromae, Aya Nakamura, Gims,
+  Måneskin, Laura Pausini, Rammstein). Category chips: LEGENDS · POP·R&B · ROCK · HIP-HOP · K-POP · ASIA · LATIN ·
+  WORLD · EDM·OST (the 11 Latin artists that were tagged ASIA are now LATIN).
+- **RIVAL BATTLES (VS strip)** — 7 iconic pairs above the stage (BTS vs BLACKPINK, Drake vs Kendrick Lamar,
+  Taylor Swift vs Beyoncé, Bad Bunny vs J Balvin, Arijit Singh vs Diljit Dosanjh, Burna Boy vs Wizkid, Amr Diab vs
+  Nancy Ajram). Real live amounts (`$0 vs $0` at launch, “First to $1?” badge); tapping a side opens that artist's
+  boost modal.
+- **Artist boost + SHARE BATTLE modal** — tap any leaderboard row or VS side to open it: live rank, amount, pool %,
+  `+$1 / +$5 / +$10 / +$50` boost buttons and a 1-tap **SHARE BATTLE** button (X/Twitter intent; Web Share API
+  where available, clipboard fallback + toast). Links look like `https://artistwars.com/?artist=<slug>` and open
+  that artist's modal directly (e.g. `?artist=diljit-dosanjh`).
+- **REGIONS view (국가·지역 합산)** — `ARTISTS | REGIONS` toggle on the leaderboard aggregates live `$` totals and
+  artist counts for 12 regions (Korea, USA·North America, UK·Europe, Latin America, Brazil, Japan, Greater China,
+  India·South Asia, Southeast Asia, Middle East, Africa, Global), shows the top 3 artists per region, and clicking a
+  region filters the artist board (`REGION · KOREA ✕` chip clears it). Custom / live-API artists fall back to GLOBAL.
 - **$0 start — zero-champion arena** — every artist begins at $0. Until the first $1 the arena shows a
   “NO CHAMPION YET — Tap any artist below to claim #1 with $1!” panel with 12 one-tap claim tiles
   (Michael Jackson · BTS · Taylor Swift · Queen · BLACKPINK · Lim Young-woong · The Beatles · IU · Adele ·
@@ -32,9 +52,10 @@ adds territory to an artist and pushes the ranking in real time. The first $1 cl
 - **Artist names are never machine-translated** — `<meta name="google" content="notranslate">` plus
   `translate="no"` / `.notranslate` on every artist name. Korean, Japanese and Simplified-Chinese modes show
   a hand-checked roster alias only as a sub-label and use it for local-language search
-  (`BTS · 방탄소년단`, `Kenshi Yonezu · 米津玄師`, `Jay Chou · 周杰伦`); `Queen` stays `Queen`
+  (`BTS · 방탄소년단`, `Kenshi Yonezu · 米津玄師`, `Jay Chou · 周杰伦`); Arabic mode shows the official Arabic stage name
+  for the 8 Arab icons (`Amr Diab · عمرو دياب`) and Arabic search finds them. `Queen` stays `Queen`
   (`クイーン` / `皇后乐队` are the local media names, never a literal “여왕/女王” translation).
-  EN / ES / PT / AR / HI keep the official Latin name.
+  EN / ES / PT / HI keep the official Latin name.
 - **Shared user-text filter** — `validateUserText(raw, mode)` (`'artist'` max 40 chars, `'cheer'` max 60 chars)
   blocks links/domains/e-mail/8+ digit phone numbers and profanity/hate in EN·KO·ZH·JA·ES·PT on every input path:
   the `+ ADD ARTIST` modal, the zero-result one-tap add button, live API results, and stored custom artists.
@@ -44,9 +65,9 @@ adds territory to an artist and pushes the ranking in real time. The first $1 cl
   input. Blocked attempts show a toast and error message in the current language and never save.
 - **Footer legal links** — `Terms · Privacy · Refund · Contact` (8-language labels) linking to the legal pages.
 - **Stadium LED arena** — squarified treemap of the claimed artists (top 32), live battle log, TOP 100 board,
-  `SHOW ALL 250`, `SHARE CARD` (9:16 PNG export), sound on/off, reset modal (everyone back to $0).
+  `SHOW ALL 297`, `SHARE CARD` (9:16 PNG export), sound on/off, reset modal (everyone back to $0).
 - **Live worldwide search** — type 2+ characters (350 ms debounce):
-  1. the local 250+ roster is filtered instantly;
+  1. the local 297-artist roster is filtered instantly;
   2. at the same time the free public **iTunes Search API** (`entity=musicArtist`, `limit=15`) is queried for
      artists anywhere in the world; if iTunes fails or returns nothing new, **MusicBrainz** (`/ws/2/artist/`)
      is used as a fallback;

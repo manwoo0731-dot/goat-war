@@ -7,12 +7,12 @@
 <meta name="google" content="notranslate">
 <meta name="robots" content="notranslate">
 <meta name="theme-color" content="#0B0D12">
-<meta name="description" content="ARTIST WARS — Who Is The GOAT? $1 = 1 territory. 250+ artists in one live arena, plus live search for any artist in the world. Demo only: names as text + color blocks, no photos, no logos, no payments.">
+<meta name="description" content="ARTIST WARS — Who Is The GOAT? $1 = 1 territory. 297 artists from 12 world regions in one live arena — rival VS battles, a regions view, and live search for any artist in the world. Demo only: names as text + color blocks, no photos, no logos, no payments.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARTIST WARS">
 <meta property="og:url" content="https://artistwars.com/">
 <meta property="og:title" content="ARTIST WARS — Who Is The GOAT?">
-<meta property="og:description" content="$1 = 1 territory. 250+ artists in one live arena — search any artist in the world and tap to join at $1. Demo only · No photos, no logos, no payments.">
+<meta property="og:description" content="$1 = 1 territory. 297 artists from 12 regions — rival VS battles, regions ranking, and live search. Tap to join at $1. Demo only · No photos, no logos, no payments.">
 <meta property="og:image" content="https://artistwars.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,8 +21,9 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ARTIST WARS — Who Is The GOAT?">
-<meta name="twitter:description" content="$1 = 1 territory. 250+ artists in one live arena — search any artist in the world and tap to join at $1.">
+<meta name="twitter:description" content="$1 = 1 territory. 297 artists from 12 regions — rival VS battles, regions ranking, and live search. Tap to join at $1.">
 <meta name="twitter:image" content="https://artistwars.com/og-image.png">
+<meta name="twitter:url" content="https://artistwars.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D12'/%3E%3Cpath d='M12 46h40l4-26-12 9-8-17-8 17-12-9z' fill='%23FFE14D'/%3E%3Crect x='12' y='48' width='40' height='6' rx='2' fill='%23FFE14D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -483,6 +484,58 @@ button{font-family:inherit;touch-action:manipulation}
   .board .sh,.board .nd{font-size:12px}
   .board .rk{font-size:12px}
 }
+
+/* ---------- rival battles strip (VS) ---------- */
+.vs-badge{color:var(--accent);border:1px solid rgba(255,225,77,.45);border-radius:999px;padding:2px 8px;font:700 11.5px var(--font-board);letter-spacing:.02em}
+.vs-strip{display:flex;gap:8px;overflow-x:auto;padding:0 10px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+.vs-strip::-webkit-scrollbar{display:none}
+.vs-card{flex:none;display:flex;align-items:stretch;min-width:232px;height:52px;border:1px solid var(--line-2);border-radius:12px;background:rgba(255,255,255,.04);overflow:hidden}
+.vs-side{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:4px 10px;border:0;background:transparent;color:var(--ink);cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent}
+.vs-side.r{text-align:end}
+.vs-side:active{background:rgba(255,225,77,.18)}
+.vs-name{display:block;font:700 13px/1.2 var(--font-title);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.vs-amt{display:block;font:800 12px/1.2 var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.vs-amt.hot{color:var(--accent)}
+.vs-mid{flex:none;width:36px;display:flex;align-items:center;justify-content:center;font:800 12.5px var(--font-board);letter-spacing:.04em;color:var(--accent);background:radial-gradient(circle at 50% 50%, rgba(255,225,77,.2), transparent 72%);border-inline:1px solid var(--line)}
+
+/* ---------- leaderboard view toggle + regions view ---------- */
+.view-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 10px 8px;min-width:0}
+.view-seg{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;flex:none}
+.view-seg button{height:32px;padding:0 12px;border:0;background:transparent;color:var(--ink-2);font:700 12px var(--font-board);letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+.view-seg button.on{background:var(--ink);color:#0B0D12}
+.region-chip{display:inline-flex;align-items:center;height:32px;max-width:100%;padding:0 10px;border-radius:999px;border:1px solid var(--accent);background:rgba(255,225,77,.12);color:var(--accent);font:700 12px var(--font-title);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.region-list{display:flex;flex-direction:column;gap:6px;padding:0 10px 10px;min-width:0}
+.region-row{display:flex;flex-direction:column;gap:4px;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--ink);cursor:pointer;text-align:start;font-family:var(--font-body);min-width:0}
+.region-row:active{background:rgba(255,255,255,.09)}
+.region-row .rr-top{display:flex;align-items:baseline;gap:8px;min-width:0}
+.region-row .rr-name{font:700 14.5px/1.2 var(--font-title);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.region-row .rr-count{font:600 11.5px var(--font-body);color:var(--muted);white-space:nowrap;flex:none}
+.region-row .rr-total{margin-inline-start:auto;font:800 13.5px var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+.region-row .rr-bar{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.region-row .rr-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),#FF7A45)}
+.region-row .rr-top3{font:600 12.5px/1.3 var(--font-body);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- artist boost + share modal ---------- */
+.artist-modal{width:min(100%,460px)}
+.am-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;min-width:0}
+.am-sw{width:16px;height:16px;border-radius:4px;flex:none}
+.am-id{flex:1;min-width:0}
+.am-head h3{margin:0;font:700 22px/1.15 var(--font-title);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.am-sub{margin:2px 0 0;font:600 12.5px var(--font-body);color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.am-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;flex:none;padding:0}
+.am-kicker{margin:0 0 8px;font:700 12px var(--font-board);letter-spacing:.06em;color:var(--accent)}
+.am-stats{display:flex;gap:8px;margin-bottom:12px}
+.am-stat{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.am-stat .k{font:700 11px var(--font-board);letter-spacing:.05em;color:var(--muted)}
+.am-stat b{font:800 18px/1.2 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-boost{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.am-chip{height:46px;border-radius:11px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:var(--ink);font:800 15px var(--font-mono);cursor:pointer;padding:0;font-variant-numeric:tabular-nums;direction:ltr}
+.am-chip:active{background:rgba(255,225,77,.2)}
+.am-chip.boost1{border-color:rgba(255,225,77,.55)}
+@media (min-width:1000px){
+  .region-list{max-height:calc(100vh - 430px);min-height:280px;overflow-y:auto}
+  .vs-card{min-width:250px}
+}
 </style>
 </head>
 <body>
@@ -536,6 +589,13 @@ button{font-family:inherit;touch-action:manipulation}
       <p class="api-note" id="apiNote"></p>
       <div class="api-list" id="apiList" role="group" aria-label="Live API results"></div>
     </section>
+    <section class="panel vs-panel" id="vsPanel" aria-labelledby="vsTitle">
+      <div class="panel-head">
+        <h2 id="vsTitle">RIVAL BATTLES</h2>
+        <span class="tag vs-badge" id="vsBadge">First to $1?</span>
+      </div>
+      <div class="vs-strip" id="vsStrip" role="group"></div>
+    </section>
     <div class="stage">
       <section class="panel arena-panel" aria-label="Territory arena">
         <div class="panel-head">
@@ -574,6 +634,13 @@ button{font-family:inherit;touch-action:manipulation}
           <span class="tag" id="boardTag"></span>
           <button type="button" class="mini-btn" id="toggleAll"></button>
         </div>
+        <div class="view-row">
+          <div class="view-seg" id="viewToggle" role="group" aria-label="Leaderboard view">
+            <button type="button" data-view="artists" aria-pressed="true"></button>
+            <button type="button" data-view="regions" aria-pressed="false"></button>
+          </div>
+          <button type="button" class="region-chip" id="regionChip" hidden></button>
+        </div>
         <div class="board-scroll" id="boardScroll">
           <table class="board">
             <colgroup><col class="c-rk"><col><col class="c-am"><col class="c-sh"><col class="c-nd"></colgroup>
@@ -581,6 +648,7 @@ button{font-family:inherit;touch-action:manipulation}
             <tbody id="boardBody"></tbody>
           </table>
         </div>
+        <div class="region-list" id="regionList" hidden></div>
         <button type="button" class="more-btn" id="moreBtn"></button>
       </section>
     </div>
@@ -646,6 +714,29 @@ button{font-family:inherit;touch-action:manipulation}
   </div>
 </div>
 
+<div class="modal-back" id="artistModal" hidden>
+  <div class="modal artist-modal" role="dialog" aria-modal="true" aria-labelledby="artistModalTitle">
+    <div class="am-head">
+      <i class="am-sw" id="amSw"></i>
+      <div class="am-id">
+        <h3 id="artistModalTitle" class="notranslate" translate="no">—</h3>
+        <p class="am-sub"><span id="amAlias" class="notranslate" translate="no"></span><span id="amCat"></span></p>
+      </div>
+      <button type="button" class="am-close" id="amClose" aria-label="Close">×</button>
+    </div>
+    <p class="am-kicker" id="amBoostL">BOOST THIS ARTIST</p>
+    <div class="am-stats">
+      <div class="am-stat"><span class="k" id="amRankK">RANK</span><b id="amRank">—</b></div>
+      <div class="am-stat"><span class="k" id="amAmtK">$</span><b id="amAmt" dir="ltr">$0</b></div>
+      <div class="am-stat"><span class="k" id="amShareK">%</span><b id="amSharePct" dir="ltr">—</b></div>
+    </div>
+    <div class="am-boost" id="amBoost" role="group"></div>
+    <div class="modal-actions">
+      <button type="button" id="amShareBtn" class="ok">SHARE BATTLE</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-back share-back" id="shareOverlay" hidden>
   <div class="share-wrap">
     <div class="poster" id="poster"></div>
@@ -663,21 +754,24 @@ button{font-family:inherit;touch-action:manipulation}
 'use strict';
 
 /* ============================================================
-   ROSTER — JSON array [name, category, color, initAmount, alias]
-   250 real artists · text + colors only (no photos, no logos)
+   ROSTER — JSON array [name, category, color, initAmount, alias, region]
+   297 real artists · text + colors only (no photos, no logos)
    Every artist starts at $0 — the first $1 claims #1.
    The 5th field (alias) is a hand-checked Korean name used only in KO mode.
+   The 6th field (region) is the REGIONS view code: KOREA · NA · EUROPE · LATAM ·
+   BRAZIL · JAPAN · CHINA · INDIA · SEA · MENA · AFRICA · GLOBAL.
    ============================================================ */
-const ROSTER = [["Michael Jackson","LEGENDS","#D4AF37",0,""],["BTS","K-POP","#7C3AED",0,"방탄소년단"],["Taylor Swift","POP","#8B5CF6",0,""],["Queen","LEGENDS","#C8102E",0,""],["BLACKPINK","K-POP","#EC4899",0,"블랙핑크"],["The Beatles","LEGENDS","#1D4ED8",0,"비틀즈"],["Elvis Presley","LEGENDS","#0EA5E9",0,"엘비스 프레슬리"],["The Weeknd","POP","#DC2626",0,"위켄드"],["Bruno Mars","POP","#9F1239",0,"브루노 마스"],["Drake","HIP-HOP","#2FC5C6",0,"드레이크"],["Eminem","HIP-HOP","#64748B",0,"에미넴"],["Billie Eilish","POP","#65A30D",0,"빌리 아일리시"],["Adele","POP","#2B3BB6",0,"아델"],["Ariana Grande","POP","#D14223",0,"아리아나 그란데"],["Beyoncé","POP","#23E77E",0,"비욘세"],["Rihanna","POP","#B54DD5",0,"리아나"],["Ed Sheeran","POP","#B8C021",0,"에드 시런"],["Justin Bieber","POP","#1899DC",0,"저스틴 비버"],["Lady Gaga","POP","#D03970",0,"레이디 가가"],["Bad Bunny","ASIA","#4BDE3F",0,"배드 버니"],["Stray Kids","K-POP","#B91C1C",0,"스트레이 키즈"],["IU","K-POP","#10B981",0,"아이유"],["NewJeans","K-POP","#2EDCB9",0,"뉴진스"],["Coldplay","POP","#E935D8",0,"콜드플레이"],["Sabrina Carpenter","POP","#38BDF8",0,"사브리나 카펜터"],["Kendrick Lamar","HIP-HOP","#235BD1",0,"켄드릭 라마"],["Kanye West","HIP-HOP","#E9353A",0,"칸예 웨스트"],["Travis Scott","HIP-HOP","#49D46E",0,"트래비스 스콧"],["SZA","POP","#7921C0",0,"에스자"],["Dua Lipa","POP","#DCBE18",0,"두아 리파"],["Olivia Rodrigo","POP","#39BCD0",0,"올리비아 로드리고"],["Harry Styles","POP","#DE3F9A",0,"해리 스타일스"],["SEVENTEEN","K-POP","#49CA16",0,"세븐틴"],["TWICE","K-POP","#302FC6",0,"트와이스"],["aespa","K-POP","#DC632E",0,"에스파"],["BIGBANG","K-POP","#35E9A0",0,"빅뱅"],["G-DRAGON","K-POP","#A62BB6",0,"지드래곤"],["Fujii Kaze","ASIA","#B2D123",0,"후지이 카제"],["YOASOBI","ASIA","#238AE7",0,"요아소비"],["Kenshi Yonezu","ASIA","#D54D6E",0,"요네즈 켄시"],["Ado","ASIA","#21C029",0,"아도"],["Jay Chou","ASIA","#5C18DC",0,"주걸륜"],["Shakira","ASIA","#D09A39",0,"샤키라"],["Karol G","ASIA","#3FDED3",0,"카롤 G"],["Peso Pluma","ASIA","#CA16A2",0,"페소 플루마"],["J Balvin","ASIA","#78C62F",0,"J 발빈"],["Rauw Alejandro","ASIA","#2E4FDC",0,"라우 알레한드로"],["Maluma","ASIA","#E94735",0,"말루마"],["Daddy Yankee","ASIA","#2BB661",0,"대디 양키"],["Rosalía","ASIA","#9A23D1",0,"로살리아"],["Daft Punk","EDM","#E7E123",0,"다프트 펑크"],["Calvin Harris","EDM","#49AFD4",0,"캘빈 해리스"],["Avicii","EDM","#C02167",0,"아비치"],["David Guetta","EDM","#36DC18",0,"데이비드 게타"],["Marshmello","EDM","#4E39D0",0,"마시멜로"],["Hans Zimmer","EDM","#DE843F",0,"한스 짐머"],["Joe Hisaishi","EDM","#16CA98",0,"히사이시 조"],["John Williams","EDM","#D035CD",0,"존 윌리엄스"],["2Pac","LEGENDS","#F59E0B",0,"투팍"],["The Notorious B.I.G.","LEGENDS","#357DE9",0,"노토리어스 비기"],["Nirvana","LEGENDS","#EAB308",0,"너바나"],["Oasis","ROCK","#23D143",0,"오아시스"],["Radiohead","ROCK","#8023E7",0,"라디오헤드"],["Metallica","ROCK","#D4B449",0,"메탈리카"],["Linkin Park","ROCK","#21B7C0",0,"린킨 파크"],["Green Day","ROCK","#E6199E",0,"그린 데이"],["Red Hot Chili Peppers","ROCK","#6FD039",0,"레드 핫 칠리 페퍼스"],["Pink Floyd","LEGENDS","#3F4ADE",0,"핑크 플로이드"],["Led Zeppelin","LEGENDS","#CA3F16",0,"레드 제플린"],["The Rolling Stones","LEGENDS","#2FC67D",0,"롤링 스톤스"],["AC/DC","LEGENDS","#BA2EDC",0,""],["Madonna","LEGENDS","#D6E935",0,"마돈나"],["Whitney Houston","LEGENDS","#2C82BA",0,"휘트니 휴스턴"],["Celine Dion","LEGENDS","#D1235A",0,"셀린 디온"],["Prince","LEGENDS","#27E723",0,"프린스"],["David Bowie","LEGENDS","#6F49D4",0,"데이비드 보위"],["Frank Sinatra","LEGENDS","#C07A21",0,"프랭크 시나트라"],["Bob Marley","LEGENDS","#18DCBF",0,"밥 말리"],["Stevie Wonder","LEGENDS","#D039BB",0,"스티비 원더"],["Elton John","LEGENDS","#99DE3F",0,"엘튼 존"],["Mariah Carey","POP","#1647CA",0,"머라이어 캐리"],["Frank Ocean","POP","#C6312F",0,"프랭크 오션"],["Charli XCX","POP","#2EDC64",0,"찰리 XCX"],["Chappell Roan","POP","#A135E9",0,"채펠 로안"],["Lana Del Rey","POP","#B6A72B",0,"라나 델 레이"],["Miley Cyrus","POP","#23B1D1",0,"마일리 사이러스"],["Katy Perry","POP","#E72389",0,"케이티 페리"],["Imagine Dragons","POP","#69D449",0,"이매진 드래곤스"],["Maroon 5","POP","#2A21C0",0,"마룬 5"],["Post Malone","HIP-HOP","#DC5E18",0,"포스트 말론"],["Snoop Dogg","HIP-HOP","#39D09B",0,"스눕 독"],["Jay-Z","HIP-HOP","#D43FDE",0,"제이지"],["Nicki Minaj","HIP-HOP","#A1CA16",0,"니키 미나즈"],["Tyler The Creator","HIP-HOP","#357FD0",0,"타일러 더 크리에이터"],["Doja Cat","HIP-HOP","#DC2E4E",0,"도자 캣"],["J. Cole","HIP-HOP","#35E948",0,"J 콜"],["Future","HIP-HOP","#622BB6",0,"퓨처"],["50 Cent","HIP-HOP","#D19B23",0,"50센트"],["Lil Wayne","HIP-HOP","#23E7E3",0,"릴 웨인"],["Nas","HIP-HOP","#D449AF",0,"나스"],["Cardi B","HIP-HOP","#66C021",0,"카디 비"],["A$AP Rocky","HIP-HOP","#1835DC",0,"에이셉 라키"],["Kid Cudi","HIP-HOP","#D1533D",0,"키드 커디"],["Juice WRLD","HIP-HOP","#3FDE85",0,"주스 월드"],["Lil Uzi Vert","HIP-HOP","#9A16CA",0,"릴 우지 버트"],["Playboi Carti","HIP-HOP","#C3C62F",0,"플레이보이 카르티"],["21 Savage","HIP-HOP","#2EA5DC",0,"21 새비지"],["Metro Boomin","HIP-HOP","#E9357C",0,"메트로 부민"],["Dr. Dre","HIP-HOP","#39B62B",0,"닥터 드레"],["Missy Elliott","HIP-HOP","#4423D1",0,"미시 엘리엇"],["OutKast","HIP-HOP","#E78123",0,"아웃캐스트"],["Wu-Tang Clan","HIP-HOP","#49D4B5",0,"우탱 클랜"],["DMX","HIP-HOP","#C021B6",0,"디엠엑스"],["EXO","K-POP","#96DC18",0,"엑소"],["NCT","K-POP","#396ED0",0,"엔시티"],["LE SSERAFIM","K-POP","#DF434D",0,"르세라핌"],["IVE","K-POP","#16CA40",0,"아이브"],["(G)I-DLE","K-POP","#7E2FC6",0,"여자아이들"],["PSY","K-POP","#DCBB2E",0,"싸이"],["ATEEZ","K-POP","#35D5E9",0,"에이티즈"],["ENHYPEN","K-POP","#B62B7E",0,"엔하이픈"],["ROSÉ","K-POP","#59D123",0,"로제"],["Jung Kook","K-POP","#2326E7",0,"정국"],["Lim Young-woong","K-POP","#D46F49",0,"임영웅"],["Cho Yong-pil","K-POP","#21C07B",0,"조용필"],["Jimin","K-POP","#C118DC",0,"지민"],["V","K-POP","#BAD039",0,"뷔"],["Jin","K-POP","#3F98DE",0,"진"],["j-hope","K-POP","#CA1646",0,"제이홉"],["Suga","K-POP","#2FC632",0,"슈가"],["RM","K-POP","#652EDC",0,"알엠"],["Red Velvet","K-POP","#E9A235",0,"레드벨벳"],["ITZY","K-POP","#2BB6A8",0,"있지"],["TOMORROW X TOGETHER","K-POP","#DB29B9",0,"투모로우바이투게더"],["Girls' Generation","K-POP","#88E723",0,"소녀시대"],["SHINee","K-POP","#4968D4",0,"샤이니"],["2NE1","K-POP","#C02B21",0,"투애니원"],["BoA","K-POP","#18DC5F",0,"보아"],["Rain","K-POP","#9C39D0",0,"비"],["Seo Taiji and Boys","K-POP","#DED53F",0,"서태지와 아이들"],["Park Hyo-shin","K-POP","#16A0CA",0,"박효신"],["Sung Si-kyung","K-POP","#C62F76",0,"성시경"],["Younha","K-POP","#4DDC2E",0,"윤하"],["Taeyeon","K-POP","#4935E9",0,"태연"],["Usher","POP","#BA652C",0,"어셔"],["Chris Brown","POP","#23D19C",0,"크리스 브라운"],["Alicia Keys","POP","#E423E7",0,"알리샤 키스"],["John Legend","POP","#AED449",0,"존 레전드"],["Sam Smith","POP","#2165C0",0,"샘 스미스"],["Shawn Mendes","POP","#DC1834",0,"숀 멘데스"],["Camila Cabello","POP","#39D050",0,"카밀라 카베요"],["Selena Gomez","POP","#863FDE",0,"셀레나 고메즈"],["Demi Lovato","POP","#CA9B16",0,"데미 로바토"],["Justin Timberlake","POP","#2FC2C6",0,"저스틴 팀버레이크"],["Britney Spears","POP","#DC32A6",0,"브리트니 스피어스"],["Christina Aguilera","POP","#7BE935",0,"크리스티나 아길레라"],["P!nk","POP","#2B38B6",0,"핑크"],["Avril Lavigne","POP","#DB4C29",0,"에이브릴 라빈"],["One Direction","POP","#23E782",0,"원 디렉션"],["Michael Bublé","POP","#B74DD5",0,"마이클 부블레"],["Kylie Minogue","POP","#B4C021",0,"카일리 미노그"],["Burna Boy","POP","#1895DC",0,"버나 보이"],["Guns N' Roses","ROCK","#D0396D",0,"건즈 앤 로지스"],["Bon Jovi","ROCK","#48DE3F",0,"본 조비"],["U2","ROCK","#4116CA",0,"U2"],["Aerosmith","ROCK","#C67F2F",0,"에어로스미스"],["Muse","ROCK","#2EDCBD",0,"뮤즈"],["Foo Fighters","ROCK","#E935D4",0,"푸 파이터스"],["Arctic Monkeys","ROCK","#7DB62B",0,"악틱 몽키즈"],["Blink-182","ROCK","#2358D1",0,"블링크-182"],["My Chemical Romance","ROCK","#E93537",0,"마이 케미컬 로맨스"],["Evanescence","ROCK","#49D470",0,"에반에센스"],["Journey","ROCK","#7C21C0",0,"저니"],["Eagles","ROCK","#DCC218",0,"이글스"],["The Doors","ROCK","#39B9D0",0,"도어즈"],["Jimi Hendrix","ROCK","#DE3F97",0,"지미 헨드릭스"],["The Who","ROCK","#45CA16",0,"더 후"],["Black Sabbath","ROCK","#332FC6",0,"블랙 사바스"],["Iron Maiden","ROCK","#DC662E",0,"아이언 메이든"],["Slipknot","ROCK","#35E9A4",0,"슬립낫"],["System of a Down","ROCK","#A92BB6",0,"시스템 오브 어 다운"],["The Smiths","ROCK","#AFD123",0,"스미스"],["The Clash","ROCK","#2386E7",0,"더 클래시"],["Ramones","ROCK","#D54D6B",0,"라몬즈"],["Official HIGE DANdism","ASIA","#21C02C",0,"히게단"],["Hikaru Utada","ASIA","#6018DC",0,"우타다 히카루"],["King Gnu","ASIA","#D09D39",0,"킹 누"],["Vaundy","ASIA","#3FDED6",0,"바운디"],["Aimyon","ASIA","#CA169F",0,"아이묭"],["LiSA","ASIA","#75C62F",0,"리사"],["Mrs. GREEN APPLE","ASIA","#2E4CDC",0,"미세스 그린 애플"],["RADWIMPS","ASIA","#E94A35",0,"RADWIMPS"],["ONE OK ROCK","ASIA","#2BB664",0,"원 오크 록"],["X JAPAN","ASIA","#9D23D1",0,"엑스 재팬"],["B'z","ASIA","#E7E523",0,"비즈"],["Namie Amuro","ASIA","#49ADD4",0,"아무로 나미에"],["Teresa Teng","ASIA","#C02164",0,"등려군"],["G.E.M.","ASIA","#32DC18",0,"덩쯔치"],["JJ Lin","ASIA","#5139D0",0,"린쥔제"],["Eason Chan","ASIA","#DE873F",0,"진이쉰"],["Faye Wong","ASIA","#16CA9C",0,"왕페이"],["Jolin Tsai","ASIA","#D035CA",0,"채의림"],["A-Mei","ASIA","#A3DC2E",0,"장혜매"],["Mayday","ASIA","#3579E9",0,"오월천"],["A.R. Rahman","ASIA","#B62B37",0,"A.R. 라흐만"],["Arijit Singh","ASIA","#23D147",0,"아리지트 싱"],["SB19","ASIA","#8323E7",0,"SB19"],["Rich Brian","ASIA","#D4B749",0,"리치 브라이언"],["NIKI","ASIA","#21B3C0",0,"니키"],["Luis Fonsi","ASIA","#E61E9C",0,"루이스 폰시"],["Ozuna","ASIA","#6CD039",0,"오수나"],["Skrillex","EDM","#3F47DE",0,"스크릴렉스"],["Fred again..","EDM","#CA4216",0,"프레드 어게인"],["Martin Garrix","EDM","#2FC680",0,"마틴 게릭스"],["Tiësto","EDM","#C23BDE",0,"티에스토"],["Armin van Buuren","EDM","#D3E935",0,"아민 반 뷰렌"],["Zedd","EDM","#2D82BE",0,"제드"],["Alan Walker","EDM","#D12357",0,"앨런 워커"],["The Chainsmokers","EDM","#24E723",0,"체인스모커스"],["Kygo","EDM","#7149D4",0,"카이고"],["Steve Aoki","EDM","#C07D21",0,"스티브 아오키"],["Diplo","EDM","#18DCC3",0,"디플로"],["DJ Snake","EDM","#D13DB9",0,"DJ 스네이크"],["Swedish House Mafia","EDM","#96DE3F",0,"스웨디시 하우스 마피아"],["Peggy Gou","EDM","#1644CA",0,"페기 구"],["Ennio Morricone","EDM","#C6342F",0,"엔니오 모리코네"],["Danny Elfman","EDM","#2EDC67",0,"대니 엘프먼"],["Howard Shore","EDM","#A535E9",0,"하워드 쇼어"],["Ludwig Göransson","EDM","#B6AA2B",0,"루드비그 괴란손"],["Ramin Djawadi","EDM","#23AED1",0,"라민 자와디"],["Yoko Kanno","EDM","#E72385",0,"칸노 요코"],["Nobuo Uematsu","EDM","#67D449",0,"우에마츠 노부오"],["Ray Charles","LEGENDS","#2D21C0",0,"레이 찰스"],["Aretha Franklin","LEGENDS","#DC6118",0,"아레사 프랭클린"],["Marvin Gaye","LEGENDS","#39D09E",0,"마빈 게이"],["Tina Turner","LEGENDS","#D83FDE",0,"티나 터너"],["Cher","LEGENDS","#9DCA16",0,"셰어"],["Johnny Cash","LEGENDS","#2F74C6",0,"조니 캐시"],["Chuck Berry","LEGENDS","#DC2E4B",0,"척 베리"],["James Brown","LEGENDS","#35E94B",0,"제임스 브라운"],["Billie Holiday","LEGENDS","#642BB6",0,"빌리 홀리데이"],["Louis Armstrong","LEGENDS","#D19E23",0,"루이 암스트롱"],["Ella Fitzgerald","LEGENDS","#23E7E6",0,"엘라 피츠제럴드"],["Miles Davis","LEGENDS","#D449AC",0,"마일스 데이비스"],["Luciano Pavarotti","LEGENDS","#63C021",0,"루치아노 파바로티"],["Andrea Bocelli","LEGENDS","#1831DC",0,"안드레아 보첼리"],["Wolfgang Amadeus Mozart","LEGENDS","#D1563D",0,"모차르트"],["Ludwig van Beethoven","LEGENDS","#3FDE88",0,"베토벤"],["Johann Sebastian Bach","LEGENDS","#9D16CA",0,"바흐"],["Frédéric Chopin","LEGENDS","#C0C62F",0,"쇼팽"]];
+const ROSTER = [["Michael Jackson","LEGENDS","#D4AF37",0,"","NA"],["BTS","K-POP","#7C3AED",0,"방탄소년단","KOREA"],["Taylor Swift","POP","#8B5CF6",0,"","NA"],["Queen","LEGENDS","#C8102E",0,"","EUROPE"],["BLACKPINK","K-POP","#EC4899",0,"블랙핑크","KOREA"],["The Beatles","LEGENDS","#1D4ED8",0,"비틀즈","EUROPE"],["Elvis Presley","LEGENDS","#0EA5E9",0,"엘비스 프레슬리","NA"],["The Weeknd","POP","#DC2626",0,"위켄드","NA"],["Bruno Mars","POP","#9F1239",0,"브루노 마스","NA"],["Drake","HIP-HOP","#2FC5C6",0,"드레이크","NA"],["Eminem","HIP-HOP","#64748B",0,"에미넴","NA"],["Billie Eilish","POP","#65A30D",0,"빌리 아일리시","NA"],["Adele","POP","#2B3BB6",0,"아델","EUROPE"],["Ariana Grande","POP","#D14223",0,"아리아나 그란데","NA"],["Beyoncé","POP","#23E77E",0,"비욘세","NA"],["Rihanna","POP","#B54DD5",0,"리아나","GLOBAL"],["Ed Sheeran","POP","#B8C021",0,"에드 시런","EUROPE"],["Justin Bieber","POP","#1899DC",0,"저스틴 비버","NA"],["Lady Gaga","POP","#D03970",0,"레이디 가가","NA"],["Bad Bunny","LATIN","#4BDE3F",0,"배드 버니","LATAM"],["Stray Kids","K-POP","#B91C1C",0,"스트레이 키즈","KOREA"],["IU","K-POP","#10B981",0,"아이유","KOREA"],["NewJeans","K-POP","#2EDCB9",0,"뉴진스","KOREA"],["Coldplay","POP","#E935D8",0,"콜드플레이","EUROPE"],["Sabrina Carpenter","POP","#38BDF8",0,"사브리나 카펜터","NA"],["Kendrick Lamar","HIP-HOP","#235BD1",0,"켄드릭 라마","NA"],["Kanye West","HIP-HOP","#E9353A",0,"칸예 웨스트","NA"],["Travis Scott","HIP-HOP","#49D46E",0,"트래비스 스콧","NA"],["SZA","POP","#7921C0",0,"에스자","NA"],["Dua Lipa","POP","#DCBE18",0,"두아 리파","EUROPE"],["Olivia Rodrigo","POP","#39BCD0",0,"올리비아 로드리고","NA"],["Harry Styles","POP","#DE3F9A",0,"해리 스타일스","EUROPE"],["SEVENTEEN","K-POP","#49CA16",0,"세븐틴","KOREA"],["TWICE","K-POP","#302FC6",0,"트와이스","KOREA"],["aespa","K-POP","#DC632E",0,"에스파","KOREA"],["BIGBANG","K-POP","#35E9A0",0,"빅뱅","KOREA"],["G-DRAGON","K-POP","#A62BB6",0,"지드래곤","KOREA"],["Fujii Kaze","ASIA","#B2D123",0,"후지이 카제","JAPAN"],["YOASOBI","ASIA","#238AE7",0,"요아소비","JAPAN"],["Kenshi Yonezu","ASIA","#D54D6E",0,"요네즈 켄시","JAPAN"],["Ado","ASIA","#21C029",0,"아도","JAPAN"],["Jay Chou","ASIA","#5C18DC",0,"주걸륜","CHINA"],["Shakira","LATIN","#D09A39",0,"샤키라","LATAM"],["Karol G","LATIN","#3FDED3",0,"카롤 G","LATAM"],["Peso Pluma","LATIN","#CA16A2",0,"페소 플루마","LATAM"],["J Balvin","LATIN","#78C62F",0,"J 발빈","LATAM"],["Rauw Alejandro","LATIN","#2E4FDC",0,"라우 알레한드로","LATAM"],["Maluma","LATIN","#E94735",0,"말루마","LATAM"],["Daddy Yankee","LATIN","#2BB661",0,"대디 양키","LATAM"],["Rosalía","LATIN","#9A23D1",0,"로살리아","EUROPE"],["Diljit Dosanjh","ASIA","#C74723",0,"딜지트 도산지","INDIA"],["Shreya Ghoshal","ASIA","#23C777",0,"슈레야 고샬","INDIA"],["Atif Aslam","ASIA","#A723C7",0,"","INDIA"],["Lata Mangeshkar","ASIA","#B8C723",0,"라타 망게슈카르","INDIA"],["Kishore Kumar","ASIA","#2388C7",0,"키쇼레 쿠마","INDIA"],["Neha Kakkar","ASIA","#C72358",0,"네하 카카르","INDIA"],["Badshah","ASIA","#29C723",0,"","INDIA"],["Yo Yo Honey Singh","ASIA","#4E23C7",0,"","INDIA"],["Sidhu Moose Wala","ASIA","#C77E23",0,"시두 무스왈라","INDIA"],["Anirudh Ravichander","ASIA","#23C7AE",0,"","INDIA"],["Sơn Tùng M-TP","ASIA","#C723B1",0,"선뚱 M-TP","SEA"],["Mỹ Tâm","ASIA","#81C723",0,"미떰","SEA"],["Bird Thongchai","ASIA","#2351C7",0,"통차이 맥인따이","SEA"],["Jeff Satur","ASIA","#C72523",0,"","SEA"],["BINI","ASIA","#23C755",0,"","SEA"],["Ben&Ben","ASIA","#8523C7",0,"","SEA"],["Tulus","ASIA","#C7B523",0,"","SEA"],["Raisa","ASIA","#23AAC7",0,"라이사","SEA"],["Siti Nurhaliza","ASIA","#C7237A",0,"시티 누르할리자","SEA"],["Amr Diab","WORLD","#4AC723",0,"아므르 디압","MENA"],["Fairuz","WORLD","#2C23C7",0,"파이루즈","MENA"],["Umm Kulthum","WORLD","#C75C23",0,"움 쿨숨","MENA"],["Nancy Ajram","WORLD","#23C78C",0,"낸시 아즈람","MENA"],["Elissa","WORLD","#BC23C7",0,"엘리사","MENA"],["Tamer Hosny","WORLD","#A3C723",0,"","MENA"],["Mohamed Ramadan","WORLD","#2373C7",0,"모하메드 라마단","MENA"],["Assala","WORLD","#C72343",0,"아살라 나스리","MENA"],["Wizkid","WORLD","#23C733",0,"위즈키드","AFRICA"],["Davido","WORLD","#6323C7",0,"","AFRICA"],["Tems","WORLD","#C79323",0,"템스","AFRICA"],["Rema","WORLD","#23C7C3",0,"","AFRICA"],["Asake","WORLD","#C7239C",0,"","AFRICA"],["Ayra Starr","WORLD","#6CC723",0,"아이라 스타","AFRICA"],["Black Coffee","WORLD","#233CC7",0,"","AFRICA"],["Anitta","LATIN","#C73A23",0,"아니타","BRAZIL"],["Alok","LATIN","#23C76A",0,"알록","BRAZIL"],["Ludmilla","LATIN","#9A23C7",0,"루드밀라","BRAZIL"],["Ivete Sangalo","LATIN","#C5C723",0,"이베치 상갈루","BRAZIL"],["Caetano Veloso","LATIN","#2395C7",0,"카에타누 벨로주","BRAZIL"],["Roberto Carlos","LATIN","#C72365",0,"호베르투 카를루스","BRAZIL"],["Tarkan","WORLD","#35C723",0,"타르칸","EUROPE"],["Stromae","WORLD","#4123C7",0,"스트로마이","EUROPE"],["Aya Nakamura","WORLD","#C77123",0,"아야 나카무라","EUROPE"],["Gims","WORLD","#23C7A1",0,"","EUROPE"],["Måneskin","ROCK","#C723BE",0,"모네스킨","EUROPE"],["Laura Pausini","WORLD","#8EC723",0,"라우라 파우시니","EUROPE"],["Rammstein","ROCK","#235EC7",0,"람슈타인","EUROPE"],["Daft Punk","EDM","#E7E123",0,"다프트 펑크","EUROPE"],["Calvin Harris","EDM","#49AFD4",0,"캘빈 해리스","EUROPE"],["Avicii","EDM","#C02167",0,"아비치","EUROPE"],["David Guetta","EDM","#36DC18",0,"데이비드 게타","EUROPE"],["Marshmello","EDM","#4E39D0",0,"마시멜로","NA"],["Hans Zimmer","EDM","#DE843F",0,"한스 짐머","EUROPE"],["Joe Hisaishi","EDM","#16CA98",0,"히사이시 조","JAPAN"],["John Williams","EDM","#D035CD",0,"존 윌리엄스","NA"],["2Pac","LEGENDS","#F59E0B",0,"투팍","NA"],["The Notorious B.I.G.","LEGENDS","#357DE9",0,"노토리어스 비기","NA"],["Nirvana","LEGENDS","#EAB308",0,"너바나","NA"],["Oasis","ROCK","#23D143",0,"오아시스","EUROPE"],["Radiohead","ROCK","#8023E7",0,"라디오헤드","EUROPE"],["Metallica","ROCK","#D4B449",0,"메탈리카","NA"],["Linkin Park","ROCK","#21B7C0",0,"린킨 파크","NA"],["Green Day","ROCK","#E6199E",0,"그린 데이","NA"],["Red Hot Chili Peppers","ROCK","#6FD039",0,"레드 핫 칠리 페퍼스","NA"],["Pink Floyd","LEGENDS","#3F4ADE",0,"핑크 플로이드","EUROPE"],["Led Zeppelin","LEGENDS","#CA3F16",0,"레드 제플린","EUROPE"],["The Rolling Stones","LEGENDS","#2FC67D",0,"롤링 스톤스","EUROPE"],["AC/DC","LEGENDS","#BA2EDC",0,"","GLOBAL"],["Madonna","LEGENDS","#D6E935",0,"마돈나","NA"],["Whitney Houston","LEGENDS","#2C82BA",0,"휘트니 휴스턴","NA"],["Celine Dion","LEGENDS","#D1235A",0,"셀린 디온","NA"],["Prince","LEGENDS","#27E723",0,"프린스","NA"],["David Bowie","LEGENDS","#6F49D4",0,"데이비드 보위","EUROPE"],["Frank Sinatra","LEGENDS","#C07A21",0,"프랭크 시나트라","NA"],["Bob Marley","LEGENDS","#18DCBF",0,"밥 말리","GLOBAL"],["Stevie Wonder","LEGENDS","#D039BB",0,"스티비 원더","NA"],["Elton John","LEGENDS","#99DE3F",0,"엘튼 존","EUROPE"],["Mariah Carey","POP","#1647CA",0,"머라이어 캐리","NA"],["Frank Ocean","POP","#C6312F",0,"프랭크 오션","NA"],["Charli XCX","POP","#2EDC64",0,"찰리 XCX","EUROPE"],["Chappell Roan","POP","#A135E9",0,"채펠 로안","NA"],["Lana Del Rey","POP","#B6A72B",0,"라나 델 레이","NA"],["Miley Cyrus","POP","#23B1D1",0,"마일리 사이러스","NA"],["Katy Perry","POP","#E72389",0,"케이티 페리","NA"],["Imagine Dragons","POP","#69D449",0,"이매진 드래곤스","NA"],["Maroon 5","POP","#2A21C0",0,"마룬 5","NA"],["Post Malone","HIP-HOP","#DC5E18",0,"포스트 말론","NA"],["Snoop Dogg","HIP-HOP","#39D09B",0,"스눕 독","NA"],["Jay-Z","HIP-HOP","#D43FDE",0,"제이지","NA"],["Nicki Minaj","HIP-HOP","#A1CA16",0,"니키 미나즈","NA"],["Tyler The Creator","HIP-HOP","#357FD0",0,"타일러 더 크리에이터","NA"],["Doja Cat","HIP-HOP","#DC2E4E",0,"도자 캣","NA"],["J. Cole","HIP-HOP","#35E948",0,"J 콜","NA"],["Future","HIP-HOP","#622BB6",0,"퓨처","NA"],["50 Cent","HIP-HOP","#D19B23",0,"50센트","NA"],["Lil Wayne","HIP-HOP","#23E7E3",0,"릴 웨인","NA"],["Nas","HIP-HOP","#D449AF",0,"나스","NA"],["Cardi B","HIP-HOP","#66C021",0,"카디 비","NA"],["A$AP Rocky","HIP-HOP","#1835DC",0,"에이셉 라키","NA"],["Kid Cudi","HIP-HOP","#D1533D",0,"키드 커디","NA"],["Juice WRLD","HIP-HOP","#3FDE85",0,"주스 월드","NA"],["Lil Uzi Vert","HIP-HOP","#9A16CA",0,"릴 우지 버트","NA"],["Playboi Carti","HIP-HOP","#C3C62F",0,"플레이보이 카르티","NA"],["21 Savage","HIP-HOP","#2EA5DC",0,"21 새비지","NA"],["Metro Boomin","HIP-HOP","#E9357C",0,"메트로 부민","NA"],["Dr. Dre","HIP-HOP","#39B62B",0,"닥터 드레","NA"],["Missy Elliott","HIP-HOP","#4423D1",0,"미시 엘리엇","NA"],["OutKast","HIP-HOP","#E78123",0,"아웃캐스트","NA"],["Wu-Tang Clan","HIP-HOP","#49D4B5",0,"우탱 클랜","NA"],["DMX","HIP-HOP","#C021B6",0,"디엠엑스","NA"],["EXO","K-POP","#96DC18",0,"엑소","KOREA"],["NCT","K-POP","#396ED0",0,"엔시티","KOREA"],["LE SSERAFIM","K-POP","#DF434D",0,"르세라핌","KOREA"],["IVE","K-POP","#16CA40",0,"아이브","KOREA"],["(G)I-DLE","K-POP","#7E2FC6",0,"여자아이들","KOREA"],["PSY","K-POP","#DCBB2E",0,"싸이","KOREA"],["ATEEZ","K-POP","#35D5E9",0,"에이티즈","KOREA"],["ENHYPEN","K-POP","#B62B7E",0,"엔하이픈","KOREA"],["ROSÉ","K-POP","#59D123",0,"로제","KOREA"],["Jung Kook","K-POP","#2326E7",0,"정국","KOREA"],["Lim Young-woong","K-POP","#D46F49",0,"임영웅","KOREA"],["Cho Yong-pil","K-POP","#21C07B",0,"조용필","KOREA"],["Jimin","K-POP","#C118DC",0,"지민","KOREA"],["V","K-POP","#BAD039",0,"뷔","KOREA"],["Jin","K-POP","#3F98DE",0,"진","KOREA"],["j-hope","K-POP","#CA1646",0,"제이홉","KOREA"],["Suga","K-POP","#2FC632",0,"슈가","KOREA"],["RM","K-POP","#652EDC",0,"알엠","KOREA"],["Red Velvet","K-POP","#E9A235",0,"레드벨벳","KOREA"],["ITZY","K-POP","#2BB6A8",0,"있지","KOREA"],["TOMORROW X TOGETHER","K-POP","#DB29B9",0,"투모로우바이투게더","KOREA"],["Girls' Generation","K-POP","#88E723",0,"소녀시대","KOREA"],["SHINee","K-POP","#4968D4",0,"샤이니","KOREA"],["2NE1","K-POP","#C02B21",0,"투애니원","KOREA"],["BoA","K-POP","#18DC5F",0,"보아","KOREA"],["Rain","K-POP","#9C39D0",0,"비","KOREA"],["Seo Taiji and Boys","K-POP","#DED53F",0,"서태지와 아이들","KOREA"],["Park Hyo-shin","K-POP","#16A0CA",0,"박효신","KOREA"],["Sung Si-kyung","K-POP","#C62F76",0,"성시경","KOREA"],["Younha","K-POP","#4DDC2E",0,"윤하","KOREA"],["Taeyeon","K-POP","#4935E9",0,"태연","KOREA"],["Usher","POP","#BA652C",0,"어셔","NA"],["Chris Brown","POP","#23D19C",0,"크리스 브라운","NA"],["Alicia Keys","POP","#E423E7",0,"알리샤 키스","NA"],["John Legend","POP","#AED449",0,"존 레전드","NA"],["Sam Smith","POP","#2165C0",0,"샘 스미스","EUROPE"],["Shawn Mendes","POP","#DC1834",0,"숀 멘데스","NA"],["Camila Cabello","POP","#39D050",0,"카밀라 카베요","NA"],["Selena Gomez","POP","#863FDE",0,"셀레나 고메즈","NA"],["Demi Lovato","POP","#CA9B16",0,"데미 로바토","NA"],["Justin Timberlake","POP","#2FC2C6",0,"저스틴 팀버레이크","NA"],["Britney Spears","POP","#DC32A6",0,"브리트니 스피어스","NA"],["Christina Aguilera","POP","#7BE935",0,"크리스티나 아길레라","NA"],["P!nk","POP","#2B38B6",0,"핑크","NA"],["Avril Lavigne","POP","#DB4C29",0,"에이브릴 라빈","NA"],["One Direction","POP","#23E782",0,"원 디렉션","EUROPE"],["Michael Bublé","POP","#B74DD5",0,"마이클 부블레","NA"],["Kylie Minogue","POP","#B4C021",0,"카일리 미노그","GLOBAL"],["Burna Boy","WORLD","#1895DC",0,"버나 보이","AFRICA"],["Guns N' Roses","ROCK","#D0396D",0,"건즈 앤 로지스","NA"],["Bon Jovi","ROCK","#48DE3F",0,"본 조비","NA"],["U2","ROCK","#4116CA",0,"U2","EUROPE"],["Aerosmith","ROCK","#C67F2F",0,"에어로스미스","NA"],["Muse","ROCK","#2EDCBD",0,"뮤즈","EUROPE"],["Foo Fighters","ROCK","#E935D4",0,"푸 파이터스","NA"],["Arctic Monkeys","ROCK","#7DB62B",0,"악틱 몽키즈","EUROPE"],["Blink-182","ROCK","#2358D1",0,"블링크-182","NA"],["My Chemical Romance","ROCK","#E93537",0,"마이 케미컬 로맨스","NA"],["Evanescence","ROCK","#49D470",0,"에반에센스","NA"],["Journey","ROCK","#7C21C0",0,"저니","NA"],["Eagles","ROCK","#DCC218",0,"이글스","NA"],["The Doors","ROCK","#39B9D0",0,"도어즈","NA"],["Jimi Hendrix","ROCK","#DE3F97",0,"지미 헨드릭스","NA"],["The Who","ROCK","#45CA16",0,"더 후","EUROPE"],["Black Sabbath","ROCK","#332FC6",0,"블랙 사바스","EUROPE"],["Iron Maiden","ROCK","#DC662E",0,"아이언 메이든","EUROPE"],["Slipknot","ROCK","#35E9A4",0,"슬립낫","NA"],["System of a Down","ROCK","#A92BB6",0,"시스템 오브 어 다운","NA"],["The Smiths","ROCK","#AFD123",0,"스미스","EUROPE"],["The Clash","ROCK","#2386E7",0,"더 클래시","EUROPE"],["Ramones","ROCK","#D54D6B",0,"라몬즈","NA"],["Official HIGE DANdism","ASIA","#21C02C",0,"히게단","JAPAN"],["Hikaru Utada","ASIA","#6018DC",0,"우타다 히카루","JAPAN"],["King Gnu","ASIA","#D09D39",0,"킹 누","JAPAN"],["Vaundy","ASIA","#3FDED6",0,"바운디","JAPAN"],["Aimyon","ASIA","#CA169F",0,"아이묭","JAPAN"],["LiSA","ASIA","#75C62F",0,"리사","JAPAN"],["Mrs. GREEN APPLE","ASIA","#2E4CDC",0,"미세스 그린 애플","JAPAN"],["RADWIMPS","ASIA","#E94A35",0,"RADWIMPS","JAPAN"],["ONE OK ROCK","ASIA","#2BB664",0,"원 오크 록","JAPAN"],["X JAPAN","ASIA","#9D23D1",0,"엑스 재팬","JAPAN"],["B'z","ASIA","#E7E523",0,"비즈","JAPAN"],["Namie Amuro","ASIA","#49ADD4",0,"아무로 나미에","JAPAN"],["Teresa Teng","ASIA","#C02164",0,"등려군","CHINA"],["G.E.M.","ASIA","#32DC18",0,"덩쯔치","CHINA"],["JJ Lin","ASIA","#5139D0",0,"린쥔제","SEA"],["Eason Chan","ASIA","#DE873F",0,"진이쉰","CHINA"],["Faye Wong","ASIA","#16CA9C",0,"왕페이","CHINA"],["Jolin Tsai","ASIA","#D035CA",0,"채의림","CHINA"],["A-Mei","ASIA","#A3DC2E",0,"장혜매","CHINA"],["Mayday","ASIA","#3579E9",0,"오월천","CHINA"],["A.R. Rahman","ASIA","#B62B37",0,"A.R. 라흐만","INDIA"],["Arijit Singh","ASIA","#23D147",0,"아리지트 싱","INDIA"],["SB19","ASIA","#8323E7",0,"SB19","SEA"],["Rich Brian","ASIA","#D4B749",0,"리치 브라이언","SEA"],["NIKI","ASIA","#21B3C0",0,"니키","SEA"],["Luis Fonsi","LATIN","#E61E9C",0,"루이스 폰시","LATAM"],["Ozuna","LATIN","#6CD039",0,"오수나","LATAM"],["Skrillex","EDM","#3F47DE",0,"스크릴렉스","NA"],["Fred again..","EDM","#CA4216",0,"프레드 어게인","EUROPE"],["Martin Garrix","EDM","#2FC680",0,"마틴 게릭스","EUROPE"],["Tiësto","EDM","#C23BDE",0,"티에스토","EUROPE"],["Armin van Buuren","EDM","#D3E935",0,"아민 반 뷰렌","EUROPE"],["Zedd","EDM","#2D82BE",0,"제드","EUROPE"],["Alan Walker","EDM","#D12357",0,"앨런 워커","EUROPE"],["The Chainsmokers","EDM","#24E723",0,"체인스모커스","NA"],["Kygo","EDM","#7149D4",0,"카이고","EUROPE"],["Steve Aoki","EDM","#C07D21",0,"스티브 아오키","NA"],["Diplo","EDM","#18DCC3",0,"디플로","NA"],["DJ Snake","EDM","#D13DB9",0,"DJ 스네이크","EUROPE"],["Swedish House Mafia","EDM","#96DE3F",0,"스웨디시 하우스 마피아","EUROPE"],["Peggy Gou","EDM","#1644CA",0,"페기 구","KOREA"],["Ennio Morricone","EDM","#C6342F",0,"엔니오 모리코네","EUROPE"],["Danny Elfman","EDM","#2EDC67",0,"대니 엘프먼","NA"],["Howard Shore","EDM","#A535E9",0,"하워드 쇼어","NA"],["Ludwig Göransson","EDM","#B6AA2B",0,"루드비그 괴란손","EUROPE"],["Ramin Djawadi","EDM","#23AED1",0,"라민 자와디","EUROPE"],["Yoko Kanno","EDM","#E72385",0,"칸노 요코","JAPAN"],["Nobuo Uematsu","EDM","#67D449",0,"우에마츠 노부오","JAPAN"],["Ray Charles","LEGENDS","#2D21C0",0,"레이 찰스","NA"],["Aretha Franklin","LEGENDS","#DC6118",0,"아레사 프랭클린","NA"],["Marvin Gaye","LEGENDS","#39D09E",0,"마빈 게이","NA"],["Tina Turner","LEGENDS","#D83FDE",0,"티나 터너","NA"],["Cher","LEGENDS","#9DCA16",0,"셰어","NA"],["Johnny Cash","LEGENDS","#2F74C6",0,"조니 캐시","NA"],["Chuck Berry","LEGENDS","#DC2E4B",0,"척 베리","NA"],["James Brown","LEGENDS","#35E94B",0,"제임스 브라운","NA"],["Billie Holiday","LEGENDS","#642BB6",0,"빌리 홀리데이","NA"],["Louis Armstrong","LEGENDS","#D19E23",0,"루이 암스트롱","NA"],["Ella Fitzgerald","LEGENDS","#23E7E6",0,"엘라 피츠제럴드","NA"],["Miles Davis","LEGENDS","#D449AC",0,"마일스 데이비스","NA"],["Luciano Pavarotti","LEGENDS","#63C021",0,"루치아노 파바로티","EUROPE"],["Andrea Bocelli","LEGENDS","#1831DC",0,"안드레아 보첼리","EUROPE"],["Wolfgang Amadeus Mozart","LEGENDS","#D1563D",0,"모차르트","EUROPE"],["Ludwig van Beethoven","LEGENDS","#3FDE88",0,"베토벤","EUROPE"],["Johann Sebastian Bach","LEGENDS","#9D16CA",0,"바흐","EUROPE"],["Frédéric Chopin","LEGENDS","#C0C62F",0,"쇼팽","EUROPE"]];
 
 /* ============================================================
-   ROSTER ALIASES — hand-checked native-script names (KO · JA · ZH)
+   ROSTER ALIASES — hand-checked native-script names (KO · JA · ZH · AR)
    • Shown as a secondary sub-label in that language mode and searchable
      from every mode (e.g. "米津玄師", "周杰伦", "방탄소년단").
    • These are the names used by local media / fandoms — never word-for-word
      translations (Queen stays Queen → クイーン / 皇后乐队, never 여왕 / 女王;
      The Weeknd is ザ・ウィークエンド / 威肯, never 주말 / 周末).
-   • AR · HI · ES · PT keep the official Latin name with translate="no".
+   • AR shows the official Arabic stage name for the 8 Arab icons (ALIASES_AR).
+   • HI · ES · PT keep the official Latin name with translate="no".
    ============================================================ */
 const ALIASES_JA = {
   "Michael Jackson": "マイケル・ジャクソン",
@@ -875,7 +969,30 @@ const ALIASES_JA = {
   "Wolfgang Amadeus Mozart": "モーツァルト",
   "Ludwig van Beethoven": "ベートーヴェン",
   "Johann Sebastian Bach": "バッハ",
-  "Frédéric Chopin": "ショパン"
+  "Frédéric Chopin": "ショパン",
+  "Shreya Ghoshal": "シュレヤ・ゴシャル",
+  "Lata Mangeshkar": "ラタ・マンゲシュカル",
+  "Kishore Kumar": "キショール・クマール",
+  "Badshah": "バードシャー",
+  "Amr Diab": "アムル・ディアブ",
+  "Fairuz": "ファイルーズ",
+  "Umm Kulthum": "ウンム・クルスーム",
+  "Nancy Ajram": "ナンシー・アジュラム",
+  "Elissa": "エリッサ",
+  "Anitta": "アニッタ",
+  "Ivete Sangalo": "イヴェッチ・サンガロ",
+  "Caetano Veloso": "カエターノ・ヴェローゾ",
+  "Sơn Tùng M-TP": "ソン・トゥン・M-TP",
+  "Mỹ Tâm": "ミー・タム",
+  "Bird Thongchai": "トンチャイ・メーキンタイ",
+  "Siti Nurhaliza": "シティ・ヌールハリザ",
+  "Tarkan": "タルカン",
+  "Stromae": "ストロマエ",
+  "Aya Nakamura": "アヤ・ナカムラ",
+  "Gims": "メイトル・ギムス",
+  "Måneskin": "マネスキン",
+  "Laura Pausini": "ラウラ・パウジーニ",
+  "Rammstein": "ラムシュタイン"
 };
 const ALIASES_ZH = {
   "Michael Jackson": "迈克尔·杰克逊",
@@ -1033,11 +1150,46 @@ const ALIASES_ZH = {
   "Wolfgang Amadeus Mozart": "莫扎特",
   "Ludwig van Beethoven": "贝多芬",
   "Johann Sebastian Bach": "巴赫",
-  "Frédéric Chopin": "肖邦"
+  "Frédéric Chopin": "肖邦",
+  "Shreya Ghoshal": "舒蕾亞·戈沙爾",
+  "Lata Mangeshkar": "拉塔·曼吉茜卡",
+  "Kishore Kumar": "基肖尔·库马尔",
+  "Anirudh Ravichander": "阿尼魯德·拉維昌德",
+  "Amr Diab": "阿穆尔·迪亚布",
+  "Fairuz": "菲鲁兹",
+  "Umm Kulthum": "烏姆·庫勒蘇姆",
+  "Nancy Ajram": "南希·阿吉莱姆",
+  "Anitta": "阿妮塔",
+  "Alok": "阿洛克",
+  "Caetano Veloso": "卡耶塔諾·費洛索",
+  "Sơn Tùng M-TP": "山松",
+  "Mỹ Tâm": "美心",
+  "Bird Thongchai": "通猜·麦金泰",
+  "Jeff Satur": "罗杰夫",
+  "Siti Nurhaliza": "茜蒂·諾哈麗莎",
+  "Tarkan": "塔尔康",
+  "Stromae": "司徒迈",
+  "Aya Nakamura": "阿雅·中村",
+  "Måneskin": "天際月光樂團",
+  "Laura Pausini": "蘿拉·普西妮",
+  "Rammstein": "德国战车"
+};
+
+/* ROSTER ALIASES AR — official Arabic stage names for the 8 Arab-world icons (shown + searchable in AR mode) */
+const ALIASES_AR = {
+  "Amr Diab": "عمرو دياب",
+  "Fairuz": "فيروز",
+  "Umm Kulthum": "أم كلثوم",
+  "Nancy Ajram": "نانسي عجرم",
+  "Elissa": "إليسا",
+  "Tamer Hosny": "تامر حسني",
+  "Mohamed Ramadan": "محمد رمضان",
+  "Assala": "أصالة نصري"
 };
 
 
-const CATS = ['LEGENDS','POP','ROCK','HIP-HOP','K-POP','ASIA','EDM'];
+
+const CATS = ['LEGENDS','POP','ROCK','HIP-HOP','K-POP','ASIA','LATIN','WORLD','EDM'];
 const CAT_LABEL = {
   ALL: {en:'ALL', ko:'전체', zh:'全部', ja:'すべて', es:'TODOS', pt:'TODOS', ar:'الكل', hi:'सभी'},
   LEGENDS: {en:'LEGENDS', ko:'레전드', zh:'传奇', ja:'レジェンド', es:'LEYENDAS', pt:'LENDAS', ar:'الأساطير', hi:'दिग्गज'},
@@ -1045,8 +1197,29 @@ const CAT_LABEL = {
   ROCK: {en:'ROCK', ko:'록', zh:'摇滚', ja:'ロック', es:'ROCK', pt:'ROCK', ar:'روك', hi:'रॉक'},
   'HIP-HOP': {en:'HIP-HOP', ko:'힙합', zh:'嘻哈', ja:'ヒップホップ', es:'HIP-HOP', pt:'HIP-HOP', ar:'هيب هوب', hi:'हिप-हॉप'},
   'K-POP': {en:'K-POP', ko:'K-POP', zh:'K-POP', ja:'K-POP', es:'K-POP', pt:'K-POP', ar:'K-POP', hi:'K-POP'},
-  ASIA: {en:'ASIA·LATIN', ko:'아시아·라틴', zh:'亚洲·拉丁', ja:'アジア・ラテン', es:'ASIA·LATINO', pt:'ÁSIA·LATINO', ar:'آسيا·لاتين', hi:'एशिया·लैटिन'},
+  ASIA: {en:'ASIA', ko:'아시아', zh:'亚洲', ja:'アジア', es:'ASIA', pt:'ÁSIA', ar:'آسيا', hi:'एशिया'},
+  LATIN: {en:'LATIN', ko:'라틴', zh:'拉丁', ja:'ラテン', es:'LATINO', pt:'LATINO', ar:'لاتيني', hi:'लैटिन'},
+  WORLD: {en:'WORLD', ko:'월드', zh:'世界', ja:'ワールド', es:'MUNDO', pt:'MUNDO', ar:'عالمي', hi:'विश्व'},
   EDM: {en:'EDM·OST', ko:'EDM·OST', zh:'电音·OST', ja:'EDM・OST', es:'EDM·BANDA SONORA', pt:'EDM·TRILHA', ar:'إلكتروني·تصويري', hi:'EDM·ओएसटी'}
+};
+
+/* ---------- regions (국가·지역 합산 view) ----------
+   12 world music markets · every ROSTER row carries its region code (6th field).
+   Custom / live-API artists fall back to GLOBAL. */
+const REGION_CODES = ['KOREA','NA','EUROPE','LATAM','BRAZIL','JAPAN','CHINA','INDIA','SEA','MENA','AFRICA','GLOBAL'];
+const REGION_LABEL = {
+  KOREA:  {en:'KOREA', ko:'한국', zh:'韩国', ja:'韓国', es:'COREA', pt:'COREIA', ar:'كوريا', hi:'कोरिया'},
+  NA:     {en:'USA·NORTH AMERICA', ko:'미국·북미', zh:'美国·北美', ja:'アメリカ・北米', es:'EE.UU.·NORTEAMÉRICA', pt:'EUA·AMÉRICA DO NORTE', ar:'أمريكا·كندا', hi:'अमेरिका·उत्तरी अमेरिका'},
+  EUROPE: {en:'UK·EUROPE', ko:'영국·유럽', zh:'英国·欧洲', ja:'イギリス・ヨーロッパ', es:'REINO UNIDO·EUROPA', pt:'REINO UNIDO·EUROPA', ar:'بريطانيا·أوروبا', hi:'ब्रिटेन·यूरोप'},
+  LATAM:  {en:'LATIN AMERICA', ko:'라틴아메리카', zh:'拉丁美洲', ja:'ラテンアメリカ', es:'LATINOAMÉRICA', pt:'AMÉRICA LATINA', ar:'أمريكا اللاتينية', hi:'लैटिन अमेरिका'},
+  BRAZIL: {en:'BRAZIL', ko:'브라질', zh:'巴西', ja:'ブラジル', es:'BRASIL', pt:'BRASIL', ar:'البرازيل', hi:'ब्राज़ील'},
+  JAPAN:  {en:'JAPAN', ko:'일본', zh:'日本', ja:'日本', es:'JAPÓN', pt:'JAPÃO', ar:'اليابان', hi:'जापान'},
+  CHINA:  {en:'GREATER CHINA', ko:'중화권', zh:'大中华区', ja:'中華圏', es:'GRAN CHINA', pt:'GRANDE CHINA', ar:'الصين الكبرى', hi:'ग्रेटर चाइना'},
+  INDIA:  {en:'INDIA·SOUTH ASIA', ko:'인도·남아시아', zh:'印度·南亚', ja:'インド・南アジア', es:'INDIA·ASIA DEL SUR', pt:'ÍNDIA·SUL DA ÁSIA', ar:'الهند·جنوب آسيا', hi:'भारत·दक्षिण एशिया'},
+  SEA:    {en:'SOUTHEAST ASIA', ko:'동남아시아', zh:'东南亚', ja:'東南アジア', es:'SUDESTE ASIÁTICO', pt:'SUDESTE ASIÁTICO', ar:'جنوب شرق آسيا', hi:'दक्षिण-पूर्व एशिया'},
+  MENA:   {en:'MIDDLE EAST', ko:'중동', zh:'中东', ja:'中東', es:'ORIENTE MEDIO', pt:'ORIENTE MÉDIO', ar:'الشرق الأوسط', hi:'मध्य पूर्व'},
+  AFRICA: {en:'AFRICA', ko:'아프리카', zh:'非洲', ja:'アフリカ', es:'ÁFRICA', pt:'ÁFRICA', ar:'أفريقيا', hi:'अफ़्रीका'},
+  GLOBAL: {en:'GLOBAL', ko:'글로벌', zh:'全球', ja:'グローバル', es:'GLOBAL', pt:'GLOBAL', ar:'عالمي', hi:'वैश्विक'}
 };
 
 /* ---------- languages (8) ---------- */
@@ -1155,6 +1328,22 @@ const I18N = {
     liveTag: 'LIVE',
     terms: 'Terms', privacy: 'Privacy', refund: 'Refund', contact: 'Contact', legalAria: 'Legal and contact',
     blockedTitle: 'NOT ALLOWED', errBlocked: 'Inappropriate language or links are not allowed.',
+    vsTitle: "RIVAL BATTLES",
+    vsAria: "Rival battles",
+    vsBadge: "First to $1?",
+    viewArtists: "ARTISTS",
+    viewRegions: "REGIONS",
+    viewAria: "Leaderboard view",
+    regionsTag: function(n){ return n + ' REGIONS'; },
+    regionCount: function(n){ return n + (n === 1 ? ' artist' : ' artists'); },
+    regionFilterPrefix: "REGION",
+    regionClear: "Clear region filter",
+    boostTitle: "BOOST THIS ARTIST",
+    boostRankK: "RANK",
+    boostBtnAria: function(n){ return 'Open boost & share for ' + n; },
+    shareBattle: "SHARE BATTLE",
+    shareToast: "Battle text copied — opening X…",
+    shareText: function(name, amt, url){ return "Who's stepping up first? " + name + ' is at ' + amt + ' on ARTIST WARS. Make them #1! #ARTISTWARS ' + url; },
   },
   ko: {
     docTitle: 'ARTIST WARS — 역대 최고 아티스트 영토 전쟁',
@@ -1234,6 +1423,22 @@ const I18N = {
     liveTag: 'LIVE',
     terms: '이용약관', privacy: '개인정보처리방침', refund: '환불정책', contact: '문의하기', legalAria: '법적 고지 및 문의',
     blockedTitle: '사용 불가', errBlocked: '욕설·혐오 표현 또는 링크는 사용할 수 없습니다.',
+    vsTitle: "VS 라이벌 배틀",
+    vsAria: "라이벌 배틀",
+    vsBadge: "먼저 $1 찍는 쪽은?",
+    viewArtists: "아티스트",
+    viewRegions: "지역",
+    viewAria: "리더보드 보기",
+    regionsTag: function(n){ return n + '개 지역'; },
+    regionCount: function(n){ return n + '명'; },
+    regionFilterPrefix: "지역",
+    regionClear: "지역 필터 해제",
+    boostTitle: "이 아티스트 밀어주기",
+    boostRankK: "순위",
+    boostBtnAria: function(n){ return n + ' 밀어주기·공유 열기'; },
+    shareBattle: "배틀 공유",
+    shareToast: "배틀 문구 복사 완료 — X로 이동…",
+    shareText: function(name, amt, url){ return '지금 ' + name + ' ' + amt + '… 누가 먼저 1위 만들까요? #ARTISTWARS ' + url; },
   },
   zh: {
     docTitle: 'ARTIST WARS — 谁才是历史最强？',
@@ -1313,6 +1518,22 @@ const I18N = {
     liveTag: 'LIVE',
     terms: '服务条款', privacy: '隐私政策', refund: '退款政策', contact: '联系我们', legalAria: '法律与联系',
     blockedTitle: '不可使用', errBlocked: '不允许使用不当语言或链接。',
+    vsTitle: "对手对决",
+    vsAria: "对手对决",
+    vsBadge: "谁先投 $1？",
+    viewArtists: "艺人",
+    viewRegions: "地区",
+    viewAria: "排行榜视图",
+    regionsTag: function(n){ return n + ' 个地区'; },
+    regionCount: function(n){ return n + ' 位艺人'; },
+    regionFilterPrefix: "地区",
+    regionClear: "清除地区筛选",
+    boostTitle: "为这位艺人助推",
+    boostRankK: "排名",
+    boostBtnAria: function(n){ return '打开 ' + n + ' 的助推与分享'; },
+    shareBattle: "分享对决",
+    shareToast: "已复制对决文案 — 正在打开 X…",
+    shareText: function(name, amt, url){ return '现在 ' + name + ' 只有 ' + amt + '… 谁先把它送上第 1？ #ARTISTWARS ' + url; },
   },
   ja: {
     docTitle: 'ARTIST WARS — 史上最高のアーティストは誰だ？',
@@ -1392,6 +1613,22 @@ const I18N = {
     liveTag: 'LIVE',
     terms: '利用規約', privacy: 'プライバシーポリシー', refund: '返金ポリシー', contact: 'お問い合わせ', legalAria: '法的情報とお問い合わせ',
     blockedTitle: '使用できません', errBlocked: '不適切な言葉やリンクは使用できません。',
+    vsTitle: "ライバル対決",
+    vsAria: "ライバル対決",
+    vsBadge: "先に $1 を入れるのは？",
+    viewArtists: "アーティスト",
+    viewRegions: "地域",
+    viewAria: "リーダーボード表示",
+    regionsTag: function(n){ return n + '地域'; },
+    regionCount: function(n){ return n + '組'; },
+    regionFilterPrefix: "地域",
+    regionClear: "地域フィルターを解除",
+    boostTitle: "このアーティストを応援",
+    boostRankK: "順位",
+    boostBtnAria: function(n){ return n + ' を応援・シェア'; },
+    shareBattle: "対決をシェア",
+    shareToast: "対決テキストをコピー — X を開いています…",
+    shareText: function(name, amt, url){ return '今 ' + name + ' は ' + amt + '… 最初に #1 にするのは誰だ？ #ARTISTWARS ' + url; },
   },
   es: {
     docTitle: 'ARTIST WARS — ¿Quién es el GOAT?',
@@ -1471,6 +1708,22 @@ const I18N = {
     liveTag: 'LIVE',
     terms: 'Términos', privacy: 'Privacidad', refund: 'Reembolsos', contact: 'Contacto', legalAria: 'Legal y contacto',
     blockedTitle: 'NO PERMITIDO', errBlocked: 'No se permite lenguaje inapropiado ni enlaces.',
+    vsTitle: "DUELOS RIVALES",
+    vsAria: "Duelos rivales",
+    vsBadge: "¿Quién pone el primer $1?",
+    viewArtists: "ARTISTAS",
+    viewRegions: "REGIONES",
+    viewAria: "Vista de la tabla",
+    regionsTag: function(n){ return n + ' REGIONES'; },
+    regionCount: function(n){ return n + ' artistas'; },
+    regionFilterPrefix: "REGIÓN",
+    regionClear: "Quitar filtro de región",
+    boostTitle: "IMPULSA A ESTE ARTISTA",
+    boostRankK: "PUESTO",
+    boostBtnAria: function(n){ return 'Abrir impulso y compartir para ' + n; },
+    shareBattle: "COMPARTIR DUELO",
+    shareToast: "Texto copiado — abriendo X…",
+    shareText: function(name, amt, url){ return '¿Quién se anima primero? ' + name + ' está en ' + amt + ' en ARTIST WARS. ¡Hazlo #1! #ARTISTWARS ' + url; },
   },
   pt: {
     docTitle: 'ARTIST WARS — Quem é o GOAT?',
@@ -1550,6 +1803,22 @@ const I18N = {
     liveTag: 'LIVE',
     terms: 'Termos', privacy: 'Privacidade', refund: 'Reembolsos', contact: 'Contato', legalAria: 'Legal e contato',
     blockedTitle: 'NÃO PERMITIDO', errBlocked: 'Linguagem imprópria ou links não são permitidos.',
+    vsTitle: "DUELOS RIVAIS",
+    vsAria: "Duelos rivais",
+    vsBadge: "Quem dá o primeiro $1?",
+    viewArtists: "ARTISTAS",
+    viewRegions: "REGIÕES",
+    viewAria: "Visão da tabela",
+    regionsTag: function(n){ return n + ' REGIÕES'; },
+    regionCount: function(n){ return n + ' artistas'; },
+    regionFilterPrefix: "REGIÃO",
+    regionClear: "Limpar filtro de região",
+    boostTitle: "IMPULSIONE ESTE ARTISTA",
+    boostRankK: "POSIÇÃO",
+    boostBtnAria: function(n){ return 'Abrir impulso e compartilhar de ' + n; },
+    shareBattle: "COMPARTILHAR DUELO",
+    shareToast: "Texto copiado — abrindo o X…",
+    shareText: function(name, amt, url){ return 'Quem vai primeiro? ' + name + ' está com ' + amt + ' no ARTIST WARS. Faça dele o #1! #ARTISTWARS ' + url; },
   },
   ar: {
     docTitle: 'ARTIST WARS — من هو الأعظم؟',
@@ -1629,6 +1898,22 @@ const I18N = {
     liveTag: 'LIVE',
     terms: 'الشروط', privacy: 'الخصوصية', refund: 'الاسترداد', contact: 'تواصل معنا', legalAria: 'الشؤون القانونية والتواصل',
     blockedTitle: 'غير مسموح', errBlocked: 'لا يُسمح باللغة غير اللائقة أو الروابط.',
+    vsTitle: "مواجهات مباشرة",
+    vsAria: "مواجهات مباشرة",
+    vsBadge: "من يضع أول $1؟",
+    viewArtists: "الفنانون",
+    viewRegions: "المناطق",
+    viewAria: "عرض لوحة الصدارة",
+    regionsTag: function(n){ return n + ' منطقة'; },
+    regionCount: function(n){ return n + ' فنان'; },
+    regionFilterPrefix: "المنطقة",
+    regionClear: "إلغاء تصفية المنطقة",
+    boostTitle: "ادعم هذا الفنان",
+    boostRankK: "الترتيب",
+    boostBtnAria: function(n){ return 'فتح الدعم والمشاركة لـ ' + n; },
+    shareBattle: "مشاركة المواجهة",
+    shareToast: "تم نسخ النص — جارٍ فتح X…",
+    shareText: function(name, amt, url){ return 'من يبدأ أولاً؟ ' + name + ' بـ ' + amt + ' فقط على ARTIST WARS. اجعله #1! #ARTISTWARS ' + url; },
   },
   hi: {
     docTitle: 'ARTIST WARS — सबसे महान कौन है?',
@@ -1708,6 +1993,22 @@ const I18N = {
     liveTag: 'LIVE',
     terms: 'शर्तें', privacy: 'गोपनीयता', refund: 'रिफ़ंड', contact: 'संपर्क', legalAria: 'कानूनी और संपर्क',
     blockedTitle: 'अनुमति नहीं', errBlocked: 'अभद्र भाषा या लिंक की अनुमति नहीं है।',
+    vsTitle: "प्रतिद्वंद्वी मुकाबले",
+    vsAria: "प्रतिद्वंद्वी मुकाबले",
+    vsBadge: "पहले $1 कौन डालेगा?",
+    viewArtists: "कलाकार",
+    viewRegions: "क्षेत्र",
+    viewAria: "लीडरबोर्ड दृश्य",
+    regionsTag: function(n){ return n + ' क्षेत्र'; },
+    regionCount: function(n){ return n + ' कलाकार'; },
+    regionFilterPrefix: "क्षेत्र",
+    regionClear: "क्षेत्र फ़िल्टर हटाएँ",
+    boostTitle: "इस कलाकार का समर्थन करें",
+    boostRankK: "रैंक",
+    boostBtnAria: function(n){ return n + ' का समर्थन और शेयर खोलें'; },
+    shareBattle: "मुकाबला शेयर करें",
+    shareToast: "मुकाबले का टेक्स्ट कॉपी — X खोला जा रहा है…",
+    shareText: function(name, amt, url){ return 'कौन पहले आगे बढ़ेगा? ARTIST WARS पर ' + name + ' ' + amt + ' पर है। उसे #1 बनाइए! #ARTISTWARS ' + url; },
   }
 };
 
@@ -1732,6 +2033,8 @@ const state = {
   filter: 'ALL',
   q: '',
   showAll: false,
+  view: 'artists',   // 'artists' | 'regions' — leaderboard view toggle
+  region: '',        // active region filter code ('' = none)
   artists: [],
   byId: new Map(),
   rankOrder: [],
@@ -1746,6 +2049,10 @@ const state = {
   const q = LS.sget('goatwar.q');
   if(q) state.q = q;
   state.showAll = LS.sget('goatwar.showAll') === '1';
+  const vw = LS.sget('goatwar.view');
+  if(vw === 'regions' || vw === 'artists') state.view = vw;
+  const rg = LS.sget('goatwar.region');
+  if(rg && REGION_CODES.indexOf(rg) !== -1) state.region = rg;
   try{
     const lg = JSON.parse(LS.sget('goatwar.log') || '[]');
     if(Array.isArray(lg)) state.log = lg.slice(0,10);
@@ -1773,7 +2080,12 @@ const el = {
   shareOverlay: $('shareOverlay'), poster: $('poster'), posterSave: $('posterSave'), posterClose: $('posterClose'),
   toasts: $('toasts'), footSub: $('footSub'), boardPanel: $('boardPanel'),
   demoLine: $('demoLine'), apiPanel: $('apiPanel'), apiTitle: $('apiTitle'), apiSrc: $('apiSrc'), apiNote: $('apiNote'), apiList: $('apiList'),
-  footLinks: $('footLinks'), flTerms: $('flTerms'), flPrivacy: $('flPrivacy'), flRefund: $('flRefund'), flContact: $('flContact')
+  footLinks: $('footLinks'), flTerms: $('flTerms'), flPrivacy: $('flPrivacy'), flRefund: $('flRefund'), flContact: $('flContact'),
+  vsTitle: $('vsTitle'), vsBadge: $('vsBadge'), vsStrip: $('vsStrip'),
+  viewToggle: $('viewToggle'), regionChip: $('regionChip'), regionList: $('regionList'), boardScroll: $('boardScroll'),
+  artistModal: $('artistModal'), amSw: $('amSw'), artistModalTitle: $('artistModalTitle'), amAlias: $('amAlias'), amCat: $('amCat'),
+  amClose: $('amClose'), amBoostL: $('amBoostL'), amRankK: $('amRankK'), amRank: $('amRank'), amAmtK: $('amAmtK'), amAmt: $('amAmt'),
+  amShareK: $('amShareK'), amSharePct: $('amSharePct'), amShareBtn: $('amShareBtn'), amBoost: $('amBoost')
 };
 
 /* ---------- helpers ---------- */
@@ -1978,8 +2290,8 @@ function loadArtists(){
   state.byId.clear();
   let seq = 0;
   ROSTER.forEach(function(row){
-    const name = row[0], cat = row[1], color = row[2], v = 0, alias = row[4] || '';
-    state.artists.push({ id: slug(name), name: name, alias: alias, aliasJa: ALIASES_JA[name] || '', aliasZh: ALIASES_ZH[name] || '', cat: cat, color: color, v: v, added: 0, custom: false, seq: seq++ });
+    const name = row[0], cat = row[1], color = row[2], v = 0, alias = row[4] || '', region = row[5] || 'GLOBAL';
+    state.artists.push({ id: slug(name), name: name, alias: alias, aliasJa: ALIASES_JA[name] || '', aliasZh: ALIASES_ZH[name] || '', aliasAr: ALIASES_AR[name] || '', region: region, cat: cat, color: color, v: v, added: 0, custom: false, seq: seq++ });
   });
   // custom artists: one localStorage key per artist
   const ck = LS.keys().filter(function(k){ return k.indexOf('goatwar.custom.') === 0; }).sort();
@@ -1991,7 +2303,7 @@ function loadArtists(){
     if(!storedOk.ok) return;
     if(state.byId.has(o.id)) return;
     state.artists.push({
-      id: String(o.id), name: storedOk.value, alias: '', aliasJa: '', aliasZh: '', cat: CATS.indexOf(o.cat) !== -1 ? o.cat : 'POP',
+      id: String(o.id), name: storedOk.value, alias: '', aliasJa: '', aliasZh: '', aliasAr: '', region: 'GLOBAL', cat: CATS.indexOf(o.cat) !== -1 ? o.cat : 'POP',
       color: String(o.color), v: 0, added: 0, custom: true, live: !!o.live, seq: 100000 + (o.createdAt || 0)
     });
   });
@@ -2043,11 +2355,12 @@ function computeRanking(){
   return arr;
 }
 
-/* the alias to show as a sub-label in the current language mode (KO / JA / ZH only) */
+/* the alias to show as a sub-label in the current language mode (KO / JA / ZH / AR only) */
 function aliasFor(a){
   if(!a) return '';
   if(state.lang === 'ja') return a.aliasJa || '';
   if(state.lang === 'zh') return a.aliasZh || '';
+  if(state.lang === 'ar') return a.aliasAr || '';
   if(state.lang === 'ko') return a.alias || '';
   return '';
 }
@@ -2058,6 +2371,7 @@ function matchesQuery(a, q){
   if(a.alias && a.alias.toLowerCase().indexOf(s) !== -1) return true;
   if(a.aliasJa && a.aliasJa.toLowerCase().indexOf(s) !== -1) return true;
   if(a.aliasZh && a.aliasZh.toLowerCase().indexOf(s) !== -1) return true;
+  if(a.aliasAr && a.aliasAr.toLowerCase().indexOf(s) !== -1) return true;
   return false;
 }
 
@@ -2438,6 +2752,214 @@ function renderStats(ranked, total){
   el.arenaNote.textContent = hasChampion ? t.arenaNote(state.chip) : t.arenaNoteZero;
 }
 
+/* ---------- rival battles (VS strip) ---------- */
+const VS_PAIRS = [
+  ['BTS', 'BLACKPINK'],
+  ['Drake', 'Kendrick Lamar'],
+  ['Taylor Swift', 'Beyoncé'],
+  ['Bad Bunny', 'J Balvin'],
+  ['Arijit Singh', 'Diljit Dosanjh'],
+  ['Burna Boy', 'Wizkid'],
+  ['Amr Diab', 'Nancy Ajram']
+];
+let vsBuilt = false;
+function renderVS(){
+  const t = T();
+  if(!vsBuilt){
+    let html = '';
+    for(const pair of VS_PAIRS){
+      let a = null, b = null;
+      for(const x of state.artists){
+        if(x.name === pair[0]) a = x;
+        else if(x.name === pair[1]) b = x;
+      }
+      if(!a || !b) continue;
+      html += '<div class="vs-card">' +
+        '<button type="button" class="vs-side" data-id="' + esc(a.id) + '">' +
+          '<span class="vs-name notranslate" translate="no">' + esc(a.name) + '</span>' +
+          '<span class="vs-amt" data-vs-amt="' + esc(a.id) + '">$0</span></button>' +
+        '<span class="vs-mid" aria-hidden="true">VS</span>' +
+        '<button type="button" class="vs-side r" data-id="' + esc(b.id) + '">' +
+          '<span class="vs-name notranslate" translate="no">' + esc(b.name) + '</span>' +
+          '<span class="vs-amt" data-vs-amt="' + esc(b.id) + '">$0</span></button>' +
+        '</div>';
+    }
+    el.vsStrip.innerHTML = html;
+    vsBuilt = true;
+  }
+  el.vsTitle.textContent = t.vsTitle;
+  el.vsBadge.textContent = t.vsBadge;
+  el.vsStrip.setAttribute('aria-label', t.vsAria);
+  el.vsStrip.querySelectorAll('.vs-side').forEach(function(btn){
+    const a = state.byId.get(btn.dataset.id);
+    btn.setAttribute('aria-label', a ? t.boostBtnAria(a.name) : '');
+  });
+  el.vsStrip.querySelectorAll('[data-vs-amt]').forEach(function(n){
+    const a = state.byId.get(n.getAttribute('data-vs-amt'));
+    const v = a ? amt(a) : 0;
+    n.textContent = money(v);
+    n.classList.toggle('hot', v > 0);
+  });
+}
+
+/* ---------- regions view (국가·지역 합산) ---------- */
+function regionOf(a){
+  return (a && a.region && REGION_LABEL[a.region]) ? a.region : 'GLOBAL';
+}
+function renderViewToggle(){
+  const t = T();
+  el.viewToggle.querySelectorAll('button').forEach(function(b){
+    const on = b.dataset.view === state.view;
+    b.textContent = b.dataset.view === 'regions' ? t.viewRegions : t.viewArtists;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  el.viewToggle.setAttribute('aria-label', t.viewAria);
+  el.boardTitle.textContent = state.view === 'regions' ? t.viewRegions : t.boardTitle;
+  const showChip = !!state.region && state.view === 'artists';
+  el.regionChip.hidden = !showChip;
+  if(showChip){
+    el.regionChip.textContent = t.regionFilterPrefix + ' · ' + REGION_LABEL[state.region][state.lang] + ' ✕';
+    el.regionChip.setAttribute('aria-label', t.regionClear);
+  }
+}
+function renderRegions(ranked, total){
+  const t = T();
+  const map = {};
+  for(const c of REGION_CODES) map[c] = { count: 0, total: 0, top: [] };
+  for(const a of ranked){
+    const o = map[regionOf(a)];
+    o.count++;
+    o.total += amt(a);
+    if(o.top.length < 3) o.top.push(a);
+  }
+  let max = 1;
+  for(const c of REGION_CODES) if(map[c].total > max) max = map[c].total;
+  let html = '';
+  for(const c of REGION_CODES){
+    const r = map[c];
+    const pct = total > 0 && r.total > 0 ? (r.total / total * 100).toFixed(1) : '';
+    const top3 = r.top.map(function(a){ return a.name; }).join(' · ');
+    const w = r.total > 0 ? Math.max(4, (r.total / max * 100)) : 0;
+    html += '<button type="button" class="region-row" data-region="' + c + '">' +
+      '<span class="rr-top"><span class="rr-name notranslate" translate="no">' + esc(REGION_LABEL[c][state.lang]) + '</span>' +
+      '<span class="rr-count">' + esc(t.regionCount(r.count)) + '</span>' +
+      '<span class="rr-total" dir="ltr">' + money(r.total) + (pct ? ' · ' + pct + '%' : '') + '</span></span>' +
+      '<span class="rr-bar"><i style="width:' + w.toFixed(1) + '%"></i></span>' +
+      '<span class="rr-top3 notranslate" translate="no">' + esc(top3) + '</span></button>';
+  }
+  el.regionList.innerHTML = html;
+  el.boardTag.textContent = t.regionsTag(REGION_CODES.length);
+}
+
+/* ---------- artist boost + share modal ---------- */
+let modalId = null;
+function artistShareUrl(a){ return 'https://artistwars.com/?artist=' + encodeURIComponent(a.id); }
+function shareArtist(a){
+  if(!a) return;
+  const t = T();
+  const url = artistShareUrl(a);
+  const text = t.shareText(a.name, money(amt(a)), url);
+  const intent = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+  let usedNative = false;
+  try{
+    if(navigator.share){
+      usedNative = true;
+      try{ navigator.share({ title: 'ARTIST WARS', text: text, url: url }).catch(function(){}); }catch(e){ usedNative = false; }
+    }
+  }catch(e){ usedNative = false; }
+  if(usedNative) return;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function(){});
+  }catch(e){}
+  try{ window.open(intent, '_blank', 'noopener,noreferrer'); }catch(e){}
+  toast('', '🔗', t.shareBattle, t.shareToast, 2600);
+}
+function openArtistModal(id){
+  const a = state.byId.get(id);
+  if(!a) return;
+  modalId = id;
+  openModal(el.artistModal);
+  updateArtistModal(computeRanking(), totalPool());
+}
+function closeArtistModal(){
+  modalId = null;
+  closeModal(el.artistModal);
+}
+function updateArtistModal(ranked, total){
+  if(modalId === null || el.artistModal.hidden) return;
+  const a = state.byId.get(modalId);
+  if(!a){ closeArtistModal(); return; }
+  const t = T();
+  if(!ranked){ ranked = computeRanking(); total = totalPool(); }
+  const rank = ranked.findIndex(function(x){ return x.id === a.id; }) + 1;
+  const v = amt(a);
+  const share = total > 0 && v > 0 ? (v / total * 100).toFixed(1) + '%' : '—';
+  el.amSw.style.background = a.color;
+  el.artistModalTitle.textContent = a.name;
+  const al = aliasFor(a);
+  el.amAlias.textContent = (al && al !== a.name) ? al : '';
+  el.amCat.textContent = (CAT_LABEL[a.cat] && CAT_LABEL[a.cat][state.lang]) || a.cat;
+  el.amBoostL.textContent = t.boostTitle;
+  el.amRankK.textContent = t.boostRankK;
+  el.amRank.textContent = '#' + rank;
+  el.amAmtK.textContent = t.thAmt;
+  el.amAmt.textContent = money(v);
+  el.amShareK.textContent = t.thShare;
+  el.amSharePct.textContent = share;
+  el.amShareBtn.textContent = t.shareBattle;
+  el.amClose.setAttribute('aria-label', t.pClose);
+  let bh = '';
+  [1,5,10,50].forEach(function(x){
+    bh += '<button type="button" class="am-chip' + (x === 1 ? ' boost1' : '') + '" data-amt="' + x + '" dir="ltr">+$' + x + '</button>';
+  });
+  el.amBoost.innerHTML = bh;
+  el.amBoost.setAttribute('aria-label', t.boostTitle);
+}
+
+/* ---------- ?artist=<slug|name> deep link (shared battle links) ---------- */
+function resolveDeepLinkArtist(){
+  let v = '';
+  try{ v = new URLSearchParams(location.search).get('artist') || ''; }catch(e){ v = ''; }
+  v = String(v).trim();
+  if(!v) return null;
+  const low = v.toLowerCase();
+  let a = state.byId.get(v) || state.byId.get(low);
+  if(!a){
+    const sl = slug(v);
+    for(const x of state.artists){ if(x.id === sl || slug(x.name) === sl){ a = x; break; } }
+  }
+  if(!a){
+    for(const x of state.artists){
+      if(x.name.toLowerCase() === low || (x.alias && x.alias === v)){ a = x; break; }
+    }
+  }
+  return a || null;
+}
+function applyDeepLink(){
+  const a = resolveDeepLinkArtist();
+  if(!a) return false;
+  state.view = 'artists';
+  state.region = '';
+  state.filter = 'ALL';
+  state.q = '';
+  el.q.value = '';
+  LS.sset('goatwar.view', 'artists');
+  LS.sset('goatwar.region', '');
+  LS.sset('goatwar.filter', 'ALL');
+  LS.sset('goatwar.q', '');
+  state.lastHit = a.id;
+  render();
+  openArtistModal(a.id);
+  setTimeout(function(){
+    try{
+      const tr = el.boardBody.querySelector('tr[data-id="' + a.id + '"]');
+      if(tr && tr.scrollIntoView) tr.scrollIntoView({ block: 'center' });
+    }catch(e){}
+  }, 80);
+  return true;
+}
+
 /* ---------- controls ---------- */
 function buildFilters(){
   el.filters.innerHTML = ['ALL'].concat(CATS).map(function(c){
@@ -2554,14 +3076,27 @@ function render(){
   const total = totalPool();
   const q = state.q.trim();
   const view = ranked.filter(function(a){
-    return (state.filter === 'ALL' || a.cat === state.filter) && matchesQuery(a, q);
+    return (state.filter === 'ALL' || a.cat === state.filter) && matchesQuery(a, q) && (!state.region || regionOf(a) === state.region);
   });
 
   applyLang();
   renderStats(ranked, total);
+  renderVS();
   renderArena(view, ranked, rankOf, total);
-  renderBoard(view, ranked, rankOf, total);
+  renderViewToggle();
+  if(state.view === 'regions'){
+    el.boardScroll.hidden = true;
+    el.regionList.hidden = false;
+    el.toggleAll.hidden = true;
+    el.moreBtn.hidden = true;
+    renderRegions(ranked, total);
+  } else {
+    el.regionList.hidden = true;
+    el.boardScroll.hidden = false;
+    renderBoard(view, ranked, rankOf, total);
+  }
   renderLog();
+  updateArtistModal(ranked, total);
   el.qClear.hidden = !el.q.value;
   return { ranked: ranked, view: view, rankOf: rankOf, total: total };
 }
@@ -2630,7 +3165,7 @@ function addCustomArtist(name, color, cat, isLive){
   const obj = { id: id, name: name, color: color, cat: cat, createdAt: Date.now() };
   if(isLive) obj.live = true;
   LS.set('goatwar.custom.' + id, JSON.stringify(obj));
-  const a = { id: id, name: name, alias: '', aliasJa: '', aliasZh: '', cat: cat, color: color, v: 0, added: 1, custom: true, live: !!isLive, seq: 200000 + obj.createdAt };
+  const a = { id: id, name: name, alias: '', aliasJa: '', aliasZh: '', aliasAr: '', region: 'GLOBAL', cat: cat, color: color, v: 0, added: 1, custom: true, live: !!isLive, seq: 200000 + obj.createdAt };
   state.artists.push(a);
   state.byId.set(id, a);
   LS.set('goatwar.add.' + id, '1');
@@ -2718,11 +3253,15 @@ function genreToCat(genre, tags, country){
   if(/(rock|metal|punk|grunge|alternative|indie|emo|hardcore|shoegaze)/.test(s)) return 'ROCK';
   if(/(electronic|dance|house|techno|trance|edm|dubstep|drum|synth|soundtrack|score|ambient)/.test(s)) return 'EDM';
   if(/(classical|jazz|opera|gospel|blues|orchestra|baroque)/.test(s)) return 'LEGENDS';
-  if(/(latin|reggaeton|afro|bollywood|indian|carnatic|filmi|world|asia|cumbia|salsa|bossa|samba|mpb|pagode|sertanejo|j[- ]?pop|cantopop|mandopop|v[- ]?pop|enka|trot)/.test(s)) return 'ASIA';
+  if(/(reggaeton|latin|latino|cumbia|salsa|bachata|merengue|vallenato|banda|corrido|mariachi|bossa|samba|mpb|pagode|sertanejo|forr[oó]|tropic[aá]lia|ax[eé]|funk carioca|brazilian)/.test(s)) return 'LATIN';
+  if(/(afro|amapiano|highlife|soukous|arab|khaliji|tarab|turkish|anatolian|world|middle eastern|persian)/.test(s)) return 'WORLD';
+  if(/(bollywood|indian|carnatic|filmi|punjabi|tamil|telugu|hindi|qawwali|ghazal|asia|j[- ]?pop|cantopop|mandopop|v[- ]?pop|thai|philippine|opm|indo|enka|trot)/.test(s)) return 'ASIA';
   if(/(soul|r&b|funk|disco|country|folk|singer|songwriter)/.test(s)) return 'POP';
   if(!s.trim()){
     const c = String(country || '').toUpperCase();
-    if(['IN','VN','TH','ID','PH','MY','CN','TW','HK','JP','KR','BR','MX','CO','AR','CL','PE','NG','GH','ZA','EG','TR'].indexOf(c) !== -1) return 'ASIA';
+    if(['BR','MX','CO','AR','CL','PE','VE','EC','BO','UY','PY','CR','PA','DO','CU','PR','GT','HN','SV','NI'].indexOf(c) !== -1) return 'LATIN';
+    if(['NG','GH','ZA','KE','TZ','SN','CI','CM','MA','DZ','TN','LY','SD','ET','EG','AE','SA','LB','SY','JO','IQ','IR','IL','KW','QA','BH','OM','YE','TR'].indexOf(c) !== -1) return 'WORLD';
+    if(['IN','PK','BD','LK','NP','VN','TH','ID','PH','MY','SG','CN','TW','HK','JP'].indexOf(c) !== -1) return 'ASIA';
   }
   return 'POP';
 }
@@ -3321,8 +3860,48 @@ function bindEvents(){
 
   el.boardBody.addEventListener('click', function(e){
     const tr = e.target.closest('tr.row');
-    if(tr && tr.dataset.id) vote(tr.dataset.id, totalPool() === 0 ? 1 : undefined);
+    if(tr && tr.dataset.id) openArtistModal(tr.dataset.id);
   });
+  el.vsStrip.addEventListener('click', function(e){
+    const b = e.target.closest('.vs-side');
+    if(b && b.dataset.id) openArtistModal(b.dataset.id);
+  });
+  el.viewToggle.addEventListener('click', function(e){
+    const b = e.target.closest('button');
+    if(!b || !b.dataset.view) return;
+    if(state.view === b.dataset.view) return;
+    state.view = b.dataset.view;
+    LS.sset('goatwar.view', state.view);
+    Sound.tick();
+    render();
+  });
+  el.regionChip.addEventListener('click', function(){
+    state.region = '';
+    LS.sset('goatwar.region', '');
+    render();
+  });
+  el.regionList.addEventListener('click', function(e){
+    const b = e.target.closest('.region-row');
+    if(!b || !b.dataset.region) return;
+    state.region = b.dataset.region;
+    state.view = 'artists';
+    LS.sset('goatwar.region', state.region);
+    LS.sset('goatwar.view', 'artists');
+    Sound.tick();
+    render();
+    try{ el.boardPanel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(err){ try{ el.boardPanel.scrollIntoView(); }catch(e2){} }
+  });
+  el.amBoost.addEventListener('click', function(e){
+    const b = e.target.closest('.am-chip');
+    if(!b || modalId === null) return;
+    vote(modalId, Number(b.dataset.amt) || 1);
+  });
+  el.amShareBtn.addEventListener('click', function(){
+    if(modalId === null) return;
+    shareArtist(state.byId.get(modalId));
+  });
+  el.amClose.addEventListener('click', closeArtistModal);
+  el.artistModal.addEventListener('click', function(e){ if(e.target === el.artistModal) closeArtistModal(); });
   el.jumpBoard.addEventListener('click', function(){
     try{ el.boardPanel.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ el.boardPanel.scrollIntoView(); }
   });
@@ -3373,6 +3952,7 @@ function bindEvents(){
     if(e.key === 'Escape'){
       if(!el.addModal.hidden) closeModal(el.addModal);
       if(!el.resetModal.hidden) closeModal(el.resetModal);
+      if(!el.artistModal.hidden) closeArtistModal();
       if(!el.shareOverlay.hidden) closeModal(el.shareOverlay);
     }
   });
@@ -3421,6 +4001,7 @@ buildCatSeg();
 bindEvents();
 if(state.q) el.q.value = state.q;
 render();
+applyDeepLink();          // ?artist=<slug> — open the shared artist's boost/share modal
 if(state.q && state.q.trim().length >= 2) scheduleLive(state.q);
 
 // shared text-safety validator — also ready for the future 60-char cheer message at checkout
@@ -3432,7 +4013,7 @@ window.ARTIST_WARS.validateArtistName = function(name){ return validateUserText(
 window.ARTIST_WARS.validateCheer = function(message){ return validateUserText(message, 'cheer'); };
 
 // expose a tiny debug hook for verification (harmless)
-window.__goatwar = { state: state, render: render, vote: vote, liveSearch: fetchLive, live: live, setLang: setLang, validateUserText: validateUserText, scanUserText: scanUserText };
+window.__goatwar = { state: state, render: render, vote: vote, liveSearch: fetchLive, live: live, setLang: setLang, validateUserText: validateUserText, scanUserText: scanUserText, openArtistModal: openArtistModal, shareArtist: shareArtist, regionOf: regionOf };
 
 })();
 </script>
