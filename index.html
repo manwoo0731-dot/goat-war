@@ -588,14 +588,28 @@ button{font-family:inherit;touch-action:manipulation}
 .ap-badge{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:800 11px var(--font-board);letter-spacing:.05em;white-space:nowrap;flex:none}
 .ap-txt{font:600 13px/1.35 var(--font-body);color:var(--ink-2);min-width:0;overflow-wrap:anywhere}
 .ap-txt b{font-weight:700;color:var(--ink)}
-.am-pio{margin:0 0 12px;padding:10px 11px;border-radius:11px;border:1px dashed var(--line-2);background:rgba(255,255,255,.03)}
-.am-pio-k{margin:0 0 8px;font:700 12px var(--font-board);letter-spacing:.04em;color:var(--muted)}
-.am-pio-row{display:flex;flex-direction:column;gap:6px}
-.am-pio input{height:44px;border-radius:9px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink);padding:0 10px;font:500 16px var(--font-body);outline:none;width:100%}
-.am-pio input:focus{border-color:var(--accent)}
-.am-pio input.bad{border-color:var(--danger);box-shadow:0 0 0 3px rgba(255,107,107,.16)}
-.am-pio-err{margin:6px 0 0;font:600 12.5px var(--font-body);color:var(--danger)}
-.am-pio-err:empty{display:none}
+/* ---------- supporter cheers timeline + 60-char cheer form (boost modal) ---------- */
+.am-cheers{margin:0 0 12px;padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.am-cheers-k{margin:0 0 4px;font:700 12px var(--font-board);letter-spacing:.04em;color:var(--muted)}
+.am-cheers-list{list-style:none;margin:0;padding:0}
+.am-cheer-item{display:flex;align-items:baseline;gap:6px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.07);min-width:0}
+.am-cheer-item:last-child{border-bottom:0;padding-bottom:0}
+.am-cheer-item .ci-amt{flex:none;font:800 11.5px var(--font-mono);color:var(--accent);background:rgba(255,225,77,.12);border:1px solid rgba(255,225,77,.36);border-radius:6px;padding:1px 5px;direction:ltr;font-variant-numeric:tabular-nums}
+.am-cheer-item .ci-nick{flex:none;font:700 13px/1.35 var(--font-body);color:var(--ink);max-width:45%;overflow-wrap:anywhere}
+.am-cheer-item .ci-msg{flex:1;min-width:0;font:600 13px/1.35 var(--font-body);color:var(--ink-2);overflow-wrap:anywhere}
+.am-cheers-empty{margin:0;padding:2px 0 1px;font:600 12.5px/1.4 var(--font-body);color:var(--muted)}
+.am-cheers-empty[hidden]{display:none}
+.am-cheer{margin:0 0 12px;padding:10px 11px;border-radius:11px;border:1px dashed var(--line-2);background:rgba(255,255,255,.03)}
+.am-cheer-k{margin:0 0 8px;font:700 12px var(--font-board);letter-spacing:.04em;color:var(--muted)}
+.am-cheer-row{display:flex;flex-direction:column;gap:6px}
+.am-cheer input{height:44px;border-radius:9px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink);padding:0 10px;font:500 16px var(--font-body);outline:none;width:100%}
+.am-cheer input:focus{border-color:var(--accent)}
+.am-cheer input.bad{border-color:var(--danger);box-shadow:0 0 0 3px rgba(255,107,107,.16)}
+.am-cheer-meta{display:flex;justify-content:flex-end;margin-top:4px}
+.am-cheer-count{font:700 11.5px var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.am-cheer-count.full{color:var(--accent)}
+.am-cheer-err{margin:6px 0 0;font:600 12.5px var(--font-body);color:var(--danger)}
+.am-cheer-err:empty{display:none}
 
 /* ---------- ADD ARTIST v2 (API-first + category/region pickers) ---------- */
 .add-modal{width:min(100%,470px)}
@@ -736,7 +750,7 @@ button{font-family:inherit;touch-action:manipulation}
   .modal h3{font-size:19px}
   .am-close{width:44px;height:44px}
   .am-head h3{font-size:20px}
-  .am-pio input{font-size:16px;height:44px}
+  .am-cheer input{font-size:16px;height:44px}
   .add-search{height:46px}
   .field input[type=text]{height:46px}
   .field select{height:46px;font-size:16px}
@@ -977,19 +991,25 @@ button{font-family:inherit;touch-action:manipulation}
       <span class="ap-badge notranslate" translate="no">#1 PIONEER</span>
       <span class="ap-txt" id="amPioneerTxt"></span>
     </div>
+    <div class="am-cheers" id="amCheers">
+      <p class="am-cheers-k" id="amCheersK">SUPPORTER CHEERS</p>
+      <ol class="am-cheers-list" id="amCheersList"></ol>
+      <p class="am-cheers-empty" id="amCheersEmpty">Be the first to leave a cheer with your boost</p>
+    </div>
     <p class="am-kicker" id="amBoostL">BOOST THIS ARTIST</p>
     <div class="am-stats">
       <div class="am-stat"><span class="k" id="amRankK">RANK</span><b id="amRank">—</b></div>
       <div class="am-stat"><span class="k" id="amAmtK">$</span><b id="amAmt" dir="ltr">$0</b></div>
       <div class="am-stat"><span class="k" id="amShareK">%</span><b id="amSharePct" dir="ltr">—</b></div>
     </div>
-    <div class="am-pio" id="amPioForm" hidden>
-      <p class="am-pio-k" id="amPioK">Be the #1 PIONEER (optional)</p>
-      <div class="am-pio-row">
-        <input id="amPioName" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Supporter nickname (optional · 24)" aria-label="Supporter nickname">
-        <input id="amPioNote" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Short note (optional · 60)" aria-label="Pioneer note">
+    <div class="am-cheer" id="amCheer">
+      <p class="am-cheer-k" id="amCheerK">LEAVE A CHEER (OPTIONAL)</p>
+      <div class="am-cheer-row">
+        <input id="amCheerName" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Supporter nickname (optional · 24)" aria-label="Supporter nickname">
+        <input id="amCheerMsg" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Cheer message (optional · 60)" aria-label="Cheer message">
       </div>
-      <p class="am-pio-err" id="amPioErr" role="alert"></p>
+      <div class="am-cheer-meta"><span class="am-cheer-count" id="amCheerCount" dir="ltr">0/60</span></div>
+      <p class="am-cheer-err" id="amCheerErr" role="alert"></p>
     </div>
     <div class="am-boost" id="amBoost" role="group"></div>
     <div class="modal-actions">
@@ -2340,7 +2360,16 @@ const I18N_EXTRA = {
     pioneerNotePh: 'Short note (optional · 60)',
     pioneerNameAria: 'Supporter nickname', pioneerNoteAria: 'Pioneer note',
     pioneerFirst: 'First supporter',
-    pioneerAnon: 'First to put this artist on the map'
+    pioneerAnon: 'First to put this artist on the map',
+    cheerK: 'LEAVE A CHEER (OPTIONAL)',
+    cheerNamePh: 'Supporter nickname (optional · 24)',
+    cheerMsgPh: 'Cheer message (optional · 60)',
+    cheerNameAria: 'Supporter nickname', cheerMsgAria: 'Cheer message',
+    cheerErr: 'Blocked — no profanity, hate speech or links in your cheer.',
+    cheersK: 'SUPPORTER CHEERS',
+    cheersEmpty: 'Be the first to leave a cheer with your boost',
+    cheerAnon: 'A fan',
+    logCheer: function(n, a, m){ return n + ' +$' + a + ' · "' + m + '"'; }
   },
   ko: {
     seasonK: '시즌 1', seasonEnded: '시즌 1 종료',
@@ -2362,7 +2391,16 @@ const I18N_EXTRA = {
     pioneerNotePh: '한 줄 메시지 (선택 · 60자)',
     pioneerNameAria: '지지자 닉네임', pioneerNoteAria: '피오니어 메시지',
     pioneerFirst: '첫 지지자',
-    pioneerAnon: '이 아티스트에게 첫 영토를 만들어 준 팬'
+    pioneerAnon: '이 아티스트에게 첫 영토를 만들어 준 팬',
+    cheerK: '응원 한마디 남기기 (선택)',
+    cheerNamePh: '지지자 닉네임 (선택 · 24자)',
+    cheerMsgPh: '응원 메시지 (선택 · 60자)',
+    cheerNameAria: '지지자 닉네임', cheerMsgAria: '응원 메시지',
+    cheerErr: '등록할 수 없어요 — 욕설·혐오 표현이나 링크는 응원에 쓸 수 없습니다.',
+    cheersK: '서포터 응원',
+    cheersEmpty: '부스트와 함께 첫 응원을 남겨 보세요',
+    cheerAnon: '팬',
+    logCheer: function(n, a, m){ return n + ' +$' + a + ' · "' + m + '"'; }
   },
   zh: {
     seasonK: '第1季', seasonEnded: '第1季结束',
@@ -2384,7 +2422,16 @@ const I18N_EXTRA = {
     pioneerNotePh: '一句留言（可选 · 60字）',
     pioneerNameAria: '支持者昵称', pioneerNoteAria: '先锋留言',
     pioneerFirst: '首位支持者',
-    pioneerAnon: '第一个让这位艺人上榜的粉丝'
+    pioneerAnon: '第一个让这位艺人上榜的粉丝',
+    cheerK: '留下应援留言（可选）',
+    cheerNamePh: '支持者昵称（可选 · 24字）',
+    cheerMsgPh: '应援留言（可选 · 60字）',
+    cheerNameAria: '支持者昵称', cheerMsgAria: '应援留言',
+    cheerErr: '无法提交——应援内容不能包含脏话、仇恨言论或链接。',
+    cheersK: '粉丝应援',
+    cheersEmpty: '用你的助推留下第一条应援吧',
+    cheerAnon: '粉丝',
+    logCheer: function(n, a, m){ return n + ' +$' + a + ' · “' + m + '”'; }
   },
   ja: {
     seasonK: 'シーズン1', seasonEnded: 'シーズン1 終了',
@@ -2406,7 +2453,16 @@ const I18N_EXTRA = {
     pioneerNotePh: 'ひとことメッセージ（任意・60文字）',
     pioneerNameAria: '支持者ニックネーム', pioneerNoteAria: 'パイオニアメッセージ',
     pioneerFirst: '最初の支持者',
-    pioneerAnon: 'このアーティストを最初に地図に載せたファン'
+    pioneerAnon: 'このアーティストを最初に地図に載せたファン',
+    cheerK: 'エールを残す（任意）',
+    cheerNamePh: '支持者ニックネーム（任意・24文字）',
+    cheerMsgPh: 'エールメッセージ（任意・60文字）',
+    cheerNameAria: '支持者ニックネーム', cheerMsgAria: 'エールメッセージ',
+    cheerErr: '投稿できません — エールに暴言・ヘイト・リンクは使えません。',
+    cheersK: 'サポーターエール',
+    cheersEmpty: 'ブーストと一緒に最初のエールを残そう',
+    cheerAnon: 'ファン',
+    logCheer: function(n, a, m){ return n + ' +$' + a + ' · 「' + m + '」'; }
   },
   es: {
     seasonK: 'TEMPORADA 1', seasonEnded: 'TEMPORADA 1 TERMINADA',
@@ -2428,7 +2484,16 @@ const I18N_EXTRA = {
     pioneerNotePh: 'Mensaje corto (opcional · 60)',
     pioneerNameAria: 'Apodo del seguidor', pioneerNoteAria: 'Mensaje pionero',
     pioneerFirst: 'Primer seguidor',
-    pioneerAnon: 'El primero en poner a este artista en el mapa'
+    pioneerAnon: 'El primero en poner a este artista en el mapa',
+    cheerK: 'DEJA UN ÁNIMO (OPCIONAL)',
+    cheerNamePh: 'Apodo del seguidor (opcional · 24)',
+    cheerMsgPh: 'Mensaje de ánimo (opcional · 60)',
+    cheerNameAria: 'Apodo del seguidor', cheerMsgAria: 'Mensaje de ánimo',
+    cheerErr: 'Bloqueado — sin insultos, odio ni enlaces en tu mensaje.',
+    cheersK: 'ÁNIMOS DE SEGUIDORES',
+    cheersEmpty: 'Sé el primero en dejar un ánimo con tu impulso',
+    cheerAnon: 'Un fan',
+    logCheer: function(n, a, m){ return n + ' +$' + a + ' · «' + m + '»'; }
   },
   pt: {
     seasonK: 'TEMPORADA 1', seasonEnded: 'TEMPORADA 1 ENCERRADA',
@@ -2450,7 +2515,16 @@ const I18N_EXTRA = {
     pioneerNotePh: 'Mensagem curta (opcional · 60)',
     pioneerNameAria: 'Apelido do apoiador', pioneerNoteAria: 'Mensagem pioneira',
     pioneerFirst: 'Primeiro apoiador',
-    pioneerAnon: 'O primeiro a colocar este artista no mapa'
+    pioneerAnon: 'O primeiro a colocar este artista no mapa',
+    cheerK: 'DEIXE UM INCENTIVO (OPCIONAL)',
+    cheerNamePh: 'Apelido do apoiador (opcional · 24)',
+    cheerMsgPh: 'Mensagem de incentivo (opcional · 60)',
+    cheerNameAria: 'Apelido do apoiador', cheerMsgAria: 'Mensagem de incentivo',
+    cheerErr: 'Bloqueado — sem palavrões, ódio ou links no seu incentivo.',
+    cheersK: 'INCENTIVOS DE APOIADORES',
+    cheersEmpty: 'Seja o primeiro a deixar um incentivo com seu impulso',
+    cheerAnon: 'Um fã',
+    logCheer: function(n, a, m){ return n + ' +$' + a + ' · “' + m + '”'; }
   },
   ar: {
     seasonK: 'الموسم 1', seasonEnded: 'انتهى الموسم 1',
@@ -2472,7 +2546,16 @@ const I18N_EXTRA = {
     pioneerNotePh: 'رسالة قصيرة (اختياري · 60)',
     pioneerNameAria: 'لقب المؤيد', pioneerNoteAria: 'رسالة الرائد',
     pioneerFirst: 'أول مؤيد',
-    pioneerAnon: 'أول من وضع هذا الفنان على الخريطة'
+    pioneerAnon: 'أول من وضع هذا الفنان على الخريطة',
+    cheerK: 'اترك تشجيعًا (اختياري)',
+    cheerNamePh: 'لقب المؤيد (اختياري · 24)',
+    cheerMsgPh: 'رسالة تشجيع (اختياري · 60)',
+    cheerNameAria: 'لقب المؤيد', cheerMsgAria: 'رسالة تشجيع',
+    cheerErr: 'مرفوض — لا سباب أو كراهية أو روابط في رسالتك.',
+    cheersK: 'تشجيعات المؤيدين',
+    cheersEmpty: 'كن أول من يترك تشجيعًا مع دعمك',
+    cheerAnon: 'معجب',
+    logCheer: function(n, a, m){ return n + ' +$' + a + ' · «' + m + '»'; }
   },
   hi: {
     seasonK: 'सीज़न 1', seasonEnded: 'सीज़न 1 समाप्त',
@@ -2494,7 +2577,16 @@ const I18N_EXTRA = {
     pioneerNotePh: 'छोटा संदेश (वैकल्पिक · 60)',
     pioneerNameAria: 'समर्थक उपनाम', pioneerNoteAria: 'पायनियर संदेश',
     pioneerFirst: 'पहला समर्थक',
-    pioneerAnon: 'इस कलाकार को नक्शे पर लाने वाला पहला प्रशंसक'
+    pioneerAnon: 'इस कलाकार को नक्शे पर लाने वाला पहला प्रशंसक',
+    cheerK: 'हौसला बढ़ाने वाला संदेश (वैकल्पिक)',
+    cheerNamePh: 'समर्थक उपनाम (वैकल्पिक · 24)',
+    cheerMsgPh: 'संदेश (वैकल्पिक · 60)',
+    cheerNameAria: 'समर्थक उपनाम', cheerMsgAria: 'हौसला संदेश',
+    cheerErr: 'ब्लॉक — संदेश में गाली, नफ़रत या लिंक नहीं हो सकते।',
+    cheersK: 'समर्थकों के संदेश',
+    cheersEmpty: 'बूस्ट के साथ पहला संदेश आप ही छोड़ें',
+    cheerAnon: 'एक प्रशंसक',
+    logCheer: function(n, a, m){ return n + ' +$' + a + ' · “' + m + '”'; }
   }
 };
 Object.keys(I18N_EXTRA).forEach(function(l){
@@ -2526,6 +2618,7 @@ const state = {
   byId: new Map(),
   rankOrder: [],
   log: [],
+  cheers: [],       // demo-session supporter cheers { artistId, amount, nickname, message, ts }
   lastHit: null
 };
 (function initFromSession(){
@@ -2543,6 +2636,18 @@ const state = {
   try{
     const lg = JSON.parse(LS.sget('goatwar.log') || '[]');
     if(Array.isArray(lg)) state.log = lg.slice(0,10);
+  }catch(e){}
+  /* supporter cheers live in session state (cleared by RESET · never persisted to localStorage) */
+  try{
+    const ch = JSON.parse(LS.sget('goatwar.cheers') || '[]');
+    if(Array.isArray(ch)){
+      state.cheers = ch.filter(function(c){ return c && typeof c === 'object' && typeof c.artistId === 'string'; })
+        .map(function(c){
+          return { artistId: String(c.artistId).slice(0, 80), amount: Math.max(0, Math.floor(Number(c.amount) || 0)),
+                   nickname: String(c.nickname == null ? '' : c.nickname).slice(0, 24),
+                   message: String(c.message == null ? '' : c.message).slice(0, 60), ts: Number(c.ts) || 0 };
+        }).slice(0, 200);
+    }
   }catch(e){}
 })();
 
@@ -2578,8 +2683,9 @@ const el = {
   amClose: $('amClose'), addClose: $('addClose'), amBoostL: $('amBoostL'), amRankK: $('amRankK'), amRank: $('amRank'), amAmtK: $('amAmtK'), amAmt: $('amAmt'),
   arenaLeader: $('arenaLeader'), arenaLeaderSw: $('arenaLeaderSw'), arenaLeaderName: $('arenaLeaderName'), arenaLeaderAmt: $('arenaLeaderAmt'),
   amShareK: $('amShareK'), amSharePct: $('amSharePct'), amShareBtn: $('amShareBtn'), amBoost: $('amBoost'),
-  amPioneer: $('amPioneer'), amPioneerTxt: $('amPioneerTxt'), amPioForm: $('amPioForm'), amPioK: $('amPioK'),
-  amPioName: $('amPioName'), amPioNote: $('amPioNote'), amPioErr: $('amPioErr')
+  amPioneer: $('amPioneer'), amPioneerTxt: $('amPioneerTxt'),
+  amCheers: $('amCheers'), amCheersK: $('amCheersK'), amCheersList: $('amCheersList'), amCheersEmpty: $('amCheersEmpty'),
+  amCheer: $('amCheer'), amCheerK: $('amCheerK'), amCheerName: $('amCheerName'), amCheerMsg: $('amCheerMsg'), amCheerCount: $('amCheerCount'), amCheerErr: $('amCheerErr')
 };
 
 /* ---------- helpers ---------- */
@@ -3292,13 +3398,39 @@ function pushLog(e){
   try{ LS.sset('goatwar.log', JSON.stringify(state.log)); }catch(err){}
 }
 
+/* ---------- supporter cheers — demo session state ----------
+   { artistId, amount, nickname, message, ts } · sessionStorage only (cleared by RESET) */
+const CHEER_MAX = 200;
+const CHEER_SHOW = 8;
+function pushCheer(artistId, amount, nickname, message){
+  const rec = {
+    artistId: String(artistId),
+    amount: Math.max(0, Math.floor(Number(amount) || 0)),
+    nickname: String(nickname == null ? '' : nickname).slice(0, 24),
+    message: String(message == null ? '' : message).slice(0, 60),
+    ts: Date.now()
+  };
+  state.cheers.unshift(rec);
+  if(state.cheers.length > CHEER_MAX) state.cheers.length = CHEER_MAX;
+  try{ LS.sset('goatwar.cheers', JSON.stringify(state.cheers)); }catch(err){}
+  return rec;
+}
+function cheersFor(artistId){
+  return state.cheers.filter(function(c){ return c.artistId === artistId; })
+    .sort(function(x, y){ return (y.ts || 0) - (x.ts || 0); }).slice(0, CHEER_SHOW);
+}
+
 function renderLog(){
   const t = T();
+  /* every feed row is built with DOM nodes + textContent (never innerHTML) so user cheers stay inert text */
+  el.logEl.textContent = '';
   if(!state.log.length){
-    el.logEl.innerHTML = '<li class="log-empty">' + esc(t.logEmpty) + '</li>';
+    const li = document.createElement('li');
+    li.className = 'log-empty';
+    li.textContent = t.logEmpty;
+    el.logEl.appendChild(li);
     return;
   }
-  let html = '';
   for(const e of state.log){
     let text;
     if(e.type === 'takeover') text = t.logTakeover(e.name, e.amt, e.total);
@@ -3306,10 +3438,28 @@ function renderLog(){
     else if(e.type === 'add') text = t.logAdd(e.name);
     else if(e.rank === 1) text = t.logLead(e.name, e.amt, e.total);
     else text = t.logVote(e.name, e.amt, e.need);
-    html += '<li class="' + esc(e.type || 'vote') + '"><i class="dot" style="background:' + esc(e.color) + '"></i>' +
-            '<span class="tx notranslate" translate="no">' + esc(text) + '</span><span class="tm">' + fmtTime(e.t) + '</span></li>';
+    if(e.cheer){
+      /* boost with a cheer message → clean inline row: BTS +$5 · "Let's take #1!" */
+      if(e.type === 'takeover' || e.type === 'top100' || e.type === 'add') text += ' · "' + e.cheer + '"';
+      else text = t.logCheer(e.name, e.amt, e.cheer);
+    }
+    const li = document.createElement('li');
+    li.className = String(e.type || 'vote').replace(/[^a-z0-9_-]/gi, '') || 'vote';
+    const dot = document.createElement('i');
+    dot.className = 'dot';
+    dot.style.background = /^#[0-9a-f]{3,8}$/i.test(String(e.color || '')) ? e.color : '#8A93A6';
+    const tx = document.createElement('span');
+    tx.className = 'tx notranslate';
+    tx.setAttribute('translate', 'no');
+    tx.textContent = text;
+    const tm = document.createElement('span');
+    tm.className = 'tm';
+    tm.textContent = fmtTime(e.t);
+    li.appendChild(dot);
+    li.appendChild(tx);
+    li.appendChild(tm);
+    el.logEl.appendChild(li);
   }
-  el.logEl.innerHTML = html;
 }
 
 /* ---------- treemap ---------- */
@@ -3726,9 +3876,10 @@ function openArtistModal(id){
   const a = state.byId.get(id);
   if(!a) return;
   modalId = id;
-  if(el.amPioName){ el.amPioName.value = ''; el.amPioName.classList.remove('bad'); }
-  if(el.amPioNote){ el.amPioNote.value = ''; el.amPioNote.classList.remove('bad'); }
-  if(el.amPioErr) el.amPioErr.textContent = '';
+  if(el.amCheerName){ el.amCheerName.value = ''; el.amCheerName.classList.remove('bad'); }
+  if(el.amCheerMsg){ el.amCheerMsg.value = ''; el.amCheerMsg.classList.remove('bad'); }
+  if(el.amCheerErr) el.amCheerErr.textContent = '';
+  updateCheerCount();
   openModal(el.artistModal);
   navPushModal('artist', navArtistUrl(a.id));
   updateArtistModal(computeRanking(), totalPool());
@@ -3778,21 +3929,61 @@ function updateArtistModal(ranked, total){
   } else {
     el.amPioneerTxt.innerHTML = '';
   }
-  /* optional pioneer nickname / note — only shown while the artist is still at $0 */
-  const showPioForm = v <= 0 && !pio;
-  el.amPioForm.hidden = !showPioForm;
-  if(!showPioForm){ el.amPioErr.textContent = ''; }
-  el.amPioK.textContent = t.pioneerK;
-  el.amPioName.placeholder = t.pioneerNamePh;
-  el.amPioNote.placeholder = t.pioneerNotePh;
-  el.amPioName.setAttribute('aria-label', t.pioneerNameAria);
-  el.amPioNote.setAttribute('aria-label', t.pioneerNoteAria);
+  /* supporter cheer timeline — latest 8 cheers for this artist, right below #1 PIONEER */
+  el.amCheersK.textContent = t.cheersK;
+  el.amCheersEmpty.textContent = t.cheersEmpty;
+  renderCheerTimeline(a);
+  /* optional nickname (24) + cheer message (60), right above the +$1 / +$3 / +$5 / +$10 chips */
+  const firstEver = v <= 0 && !pio;
+  el.amCheerK.textContent = firstEver ? t.pioneerK : t.cheerK;
+  el.amCheerName.placeholder = t.cheerNamePh;
+  el.amCheerMsg.placeholder = t.cheerMsgPh;
+  el.amCheerName.setAttribute('aria-label', t.cheerNameAria);
+  el.amCheerMsg.setAttribute('aria-label', t.cheerMsgAria);
+  updateCheerCount();
   let bh = '';
   [1,3,5,10].forEach(function(x){
     bh += '<button type="button" class="am-chip' + (x === 1 ? ' boost1' : '') + '" data-amt="' + x + '" dir="ltr">+$' + x + '</button>';
   });
   el.amBoost.innerHTML = bh;
   el.amBoost.setAttribute('aria-label', t.boostTitle);
+}
+
+/* cheer timeline — built with DOM nodes + textContent only (XSS-safe) */
+function renderCheerTimeline(a){
+  if(!el.amCheersList || !a) return;
+  const t = T();
+  const items = cheersFor(a.id);
+  el.amCheersList.textContent = '';
+  el.amCheersEmpty.hidden = items.length > 0;
+  for(const c of items){
+    const li = document.createElement('li');
+    li.className = 'am-cheer-item';
+    const amtEl = document.createElement('span');
+    amtEl.className = 'ci-amt';
+    amtEl.dir = 'ltr';
+    amtEl.textContent = '+$' + (Number(c.amount) || 0);
+    const nick = document.createElement('span');
+    nick.className = 'ci-nick notranslate';
+    nick.setAttribute('translate', 'no');
+    nick.textContent = c.nickname || t.cheerAnon;
+    li.appendChild(amtEl);
+    li.appendChild(nick);
+    if(c.message){
+      const msg = document.createElement('span');
+      msg.className = 'ci-msg notranslate';
+      msg.setAttribute('translate', 'no');
+      msg.textContent = c.message;
+      li.appendChild(msg);
+    }
+    el.amCheersList.appendChild(li);
+  }
+}
+function updateCheerCount(){
+  if(!el.amCheerCount || !el.amCheerMsg) return;
+  const n = el.amCheerMsg.value.length;
+  el.amCheerCount.textContent = n + '/' + USER_TEXT_LIMIT.cheer;
+  el.amCheerCount.classList.toggle('full', n >= USER_TEXT_LIMIT.cheer);
 }
 
 /* ---------- ?artist=<slug|name> deep link (shared battle links) ---------- */
@@ -4028,7 +4219,7 @@ function render(){
 
 /* ---------- vote ---------- */
 let hitTimer = null;
-function vote(id, amountOverride, pioneerInfo){
+function vote(id, amountOverride, pioneerInfo, cheerInfo){
   const a = state.byId.get(id);
   if(!a) return;
   const before = computeRanking();
@@ -4042,6 +4233,12 @@ function vote(id, amountOverride, pioneerInfo){
   if(wasZero && amt(a) > 0){
     recordPioneer(a, pioneerInfo && pioneerInfo.name, pioneerInfo && pioneerInfo.note, addAmt);
   }
+  /* optional supporter cheer attached to this boost → demo session state { artistId, amount, nickname, message, ts } */
+  let cheerMsg = '';
+  if(cheerInfo && (cheerInfo.nickname || cheerInfo.message)){
+    pushCheer(a.id, addAmt, cheerInfo.nickname, cheerInfo.message);
+    cheerMsg = String(cheerInfo.message || '').slice(0, USER_TEXT_LIMIT.cheer);
+  }
 
   const after = computeRanking();
   const newRank = after.findIndex(function(x){ return x.id === id; }) + 1;
@@ -4050,11 +4247,13 @@ function vote(id, amountOverride, pioneerInfo){
   const top100 = !takeover && prevRank > 100 && newRank <= 100;
   const need = newRank === 1 ? 0 : Math.max(1, amt(leader) - amt(a) + 1);
 
-  pushLog({
+  const logEntry = {
     t: Date.now(), id: a.id, name: a.name, color: a.color, amt: addAmt,
     type: takeover ? 'takeover' : (top100 ? 'top100' : 'vote'),
     rank: newRank, need: need, total: amt(a)
-  });
+  };
+  if(cheerMsg) logEntry.cheer = cheerMsg;
+  pushLog(logEntry);
   state.lastHit = a.id;
   render();
 
@@ -5153,6 +5352,8 @@ function doReset(){
   });
   state.log = [];
   LS.sdel('goatwar.log');
+  state.cheers = [];
+  LS.sdel('goatwar.cheers');
   state.q = '';
   el.q.value = '';
   LS.sset('goatwar.q', '');
@@ -5497,24 +5698,51 @@ function bindEvents(){
     if(!b || modalId === null) return;
     const a = state.byId.get(modalId);
     if(!a) return;
+    const t = T();
+    /* optional nickname (24) + 60-char cheer message — BOTH go through the shared text guard */
+    const nv = validateUserText(el.amCheerName.value, 'pioneerName');
+    const mv = validateUserText(el.amCheerMsg.value, 'cheer');
+    const nameBad = !nv.ok && nv.code !== 'empty';
+    const msgBad = !mv.ok && mv.code !== 'empty';
+    if(nameBad || msgBad){
+      el.amCheerName.classList.toggle('bad', nameBad);
+      el.amCheerMsg.classList.toggle('bad', msgBad);
+      el.amCheerErr.textContent = t.cheerErr;
+      showBlockedToast(t);
+      return;
+    }
+    el.amCheerName.classList.remove('bad');
+    el.amCheerMsg.classList.remove('bad');
+    el.amCheerErr.textContent = '';
+    const nickname = nv.ok ? nv.value : '';
+    const message = mv.ok ? mv.value : '';
+    /* first $1+ on this artist → the same nickname / message become the #1 PIONEER pin */
     let info = null;
     if(amt(a) <= 0 && !a.pioneer){
-      const nv = validateUserText(el.amPioName.value, 'pioneerName');
-      const tv = validateUserText(el.amPioNote.value, 'pioneerNote');
-      if(!nv.ok || !tv.ok){
-        el.amPioName.classList.toggle('bad', !nv.ok);
-        el.amPioNote.classList.toggle('bad', !tv.ok);
-        el.amPioErr.textContent = T().errBlocked;
-        showBlockedToast(T());
-        return;
-      }
-      el.amPioName.classList.remove('bad');
-      el.amPioNote.classList.remove('bad');
-      el.amPioErr.textContent = '';
-      info = { name: nv.value, note: tv.value };
+      info = { name: nickname, note: message };
     }
-    vote(modalId, Number(b.dataset.amt) || 1, info);
+    const cheer = (nickname || message) ? { nickname: nickname, message: message } : null;
+    vote(modalId, Number(b.dataset.amt) || 1, info, cheer);
+    if(cheer){
+      /* posted — fresh fields for the next cheer (the timeline already shows it) */
+      el.amCheerName.value = '';
+      el.amCheerMsg.value = '';
+      updateCheerCount();
+    }
   });
+  if(el.amCheerName){
+    el.amCheerName.addEventListener('input', function(){
+      el.amCheerName.classList.remove('bad');
+      if(el.amCheerErr) el.amCheerErr.textContent = '';
+    });
+  }
+  if(el.amCheerMsg){
+    el.amCheerMsg.addEventListener('input', function(){
+      el.amCheerMsg.classList.remove('bad');
+      if(el.amCheerErr) el.amCheerErr.textContent = '';
+      updateCheerCount();
+    });
+  }
   el.amShareBtn.addEventListener('click', function(){
     if(modalId === null) return;
     shareArtist(state.byId.get(modalId));
