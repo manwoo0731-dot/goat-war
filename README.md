@@ -8,6 +8,8 @@ adds territory to an artist and pushes the ranking in real time. The first $1 cl
 ## What's here
 
 - `index.html` — the whole app (single static file, no build step).
+- `terms.html` · `privacy.html` · `refund.html` — Creem-review legal pages (Terms of Service, Privacy Policy,
+  Refund Policy) with the same dark `#0B0D12` look and a link back to the arena.
 - `og-image.png` — 1200×630 share card (ARTIST WARS · $0 start).
 - `CNAME` — custom domain `artistwars.com` for GitHub Pages.
 
@@ -28,8 +30,19 @@ adds territory to an artist and pushes the ranking in real time. The first $1 cl
   `<html dir="rtl" lang="ar">` automatically. Korean mode shows a ₩ reference next to the pool
   (≈ 1,400원 per $1) and natural labels (지금까지 모인 총액 · 실시간 역전 · 1위 차지하기).
 - **Artist names are never machine-translated** — `<meta name="google" content="notranslate">` plus
-  `translate="no"` / `.notranslate` on every artist name. Korean mode shows the hand-checked roster alias
-  only as a sub-label (`BTS · 방탄소년단`, `IU · 아이유`, `Lim Young-woong · 임영웅`); `Queen` stays `Queen`.
+  `translate="no"` / `.notranslate` on every artist name. Korean, Japanese and Simplified-Chinese modes show
+  a hand-checked roster alias only as a sub-label and use it for local-language search
+  (`BTS · 방탄소년단`, `Kenshi Yonezu · 米津玄師`, `Jay Chou · 周杰伦`); `Queen` stays `Queen`
+  (`クイーン` / `皇后乐队` are the local media names, never a literal “여왕/女王” translation).
+  EN / ES / PT / AR / HI keep the official Latin name.
+- **Shared user-text filter** — `validateUserText(raw, mode)` (`'artist'` max 40 chars, `'cheer'` max 60 chars)
+  blocks links/domains/e-mail/8+ digit phone numbers and profanity/hate in EN·KO·ZH·JA·ES·PT on every input path:
+  the `+ ADD ARTIST` modal, the zero-result one-tap add button, live API results, and stored custom artists.
+  Latin-script terms use word boundaries + leet/symbol folding, so `Lil Dicky`, `Cockburn`, `Glass Animals`,
+  `Diljit Dosanjh`, `Anitta`, `Sơn Tùng M-TP`, `Snoop Dogg`, `Bass`, `Class` pass cleanly. Exposed as
+  `window.validateUserText` / `window.ARTIST_WARS.validateCheer(message)` for the future paid 60-char cheer
+  input. Blocked attempts show a toast and error message in the current language and never save.
+- **Footer legal links** — `Terms · Privacy · Refund · Contact` (8-language labels) linking to the legal pages.
 - **Stadium LED arena** — squarified treemap of the claimed artists (top 32), live battle log, TOP 100 board,
   `SHOW ALL 250`, `SHARE CARD` (9:16 PNG export), sound on/off, reset modal (everyone back to $0).
 - **Live worldwide search** — type 2+ characters (350 ms debounce):
@@ -48,6 +61,9 @@ adds territory to an artist and pushes the ranking in real time. The first $1 cl
 ## Demo mode — what is not connected yet
 
 - **No real payments.** The footer says `DEMO MODE · Real payments coming soon · No photos/logos used`.
+  Legal pages state the entertainment-only nature (no gambling, no prizes, no monetary return, no artist
+  ownership/endorsement), the localStorage-only demo privacy model, and the non-refundable digital-content
+  refund policy with a 7-day double-charge / failed-delivery exception via manwoo0731@gmail.com.
 - **No shared central database.** This GitHub Pages version is static: every dollar and custom artist is
   saved in the browser's `localStorage` (per device, per browser). A shared real-time global arena is planned
   via **Supabase / Cloudflare Worker**.

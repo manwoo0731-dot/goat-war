@@ -311,6 +311,10 @@ button{font-family:inherit;touch-action:manipulation}
 .foot{padding:12px var(--pad) 2px;text-align:center}
 .demo-line{margin:0 auto;display:inline-block;font:700 12.5px var(--font-body);letter-spacing:.01em;color:var(--ink-2);padding:8px 11px;border:1px dashed rgba(255,255,255,.22);border-radius:8px}
 .foot-sub{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;margin:10px auto 0;max-width:680px;font:600 12.5px/1.4 var(--font-body)}
+.foot-links a{color:var(--ink-2);text-decoration:none;padding:6px 3px;border-bottom:1px solid rgba(255,255,255,.28);white-space:nowrap;cursor:pointer}
+.foot-links a:hover,.foot-links a:focus-visible{color:var(--accent);border-bottom-color:var(--accent);outline:none}
+.foot-links .dot{color:var(--muted);opacity:.65;font-size:11px}
 
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg, rgba(11,13,18,.8), rgba(11,13,18,.98) 42%);
@@ -346,6 +350,8 @@ button{font-family:inherit;touch-action:manipulation}
 .seg button{height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font:700 13px var(--font-board);letter-spacing:0;cursor:pointer}
 .seg button.on{background:var(--ink);color:#0B0D12;border-color:var(--ink)}
 .err{margin:0 0 10px;color:var(--danger);font-size:13.5px;min-height:18px}
+.field input[type=text].bad{border-color:var(--danger);box-shadow:0 0 0 3px rgba(255,107,107,.16)}
+.empty-add.blocked{background:rgba(255,107,107,.16);border:1px solid rgba(255,107,107,.6);color:var(--ink);box-shadow:none}
 .modal-actions{display:flex;gap:8px;margin-top:6px}
 .modal-actions button{flex:1;height:48px;border-radius:11px;font:700 14.5px var(--font-title);letter-spacing:0;cursor:pointer;border:1px solid var(--line-2);background:transparent;color:var(--ink);padding:0 8px}
 .modal-actions .ok{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -402,6 +408,8 @@ button{font-family:inherit;touch-action:manipulation}
 .toast.takeover .tt{color:var(--accent)}
 .toast.top100{border-color:var(--hot);box-shadow:0 0 0 1px rgba(255,122,77,.4),0 18px 50px rgba(255,122,77,.2)}
 .toast.top100 .tt{color:var(--hot)}
+.toast.blocked{border-color:rgba(255,107,107,.55);box-shadow:0 0 0 1px rgba(255,107,107,.28),0 18px 50px rgba(255,107,107,.16)}
+.toast.blocked .tt{color:var(--danger)}
 
 /* ---------- live API search panel ---------- */
 .api-panel{border-color:rgba(47,232,107,.42);background:linear-gradient(180deg, rgba(47,232,107,.07), transparent 72%), var(--panel)}
@@ -579,6 +587,15 @@ button{font-family:inherit;touch-action:manipulation}
 
     <footer class="foot">
       <p class="demo-line" id="demoLine">DEMO MODE · Real payments coming soon · No photos/logos used</p>
+      <nav class="foot-links" id="footLinks" aria-label="Legal and contact">
+        <a id="flTerms" href="terms.html">Terms</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a id="flPrivacy" href="privacy.html">Privacy</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a id="flRefund" href="refund.html">Refund</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a id="flContact" href="mailto:manwoo0731@gmail.com">Contact</a>
+      </nav>
       <p class="foot-sub" id="footSub"></p>
     </footer>
   </main>
@@ -652,6 +669,373 @@ button{font-family:inherit;touch-action:manipulation}
    The 5th field (alias) is a hand-checked Korean name used only in KO mode.
    ============================================================ */
 const ROSTER = [["Michael Jackson","LEGENDS","#D4AF37",0,""],["BTS","K-POP","#7C3AED",0,"방탄소년단"],["Taylor Swift","POP","#8B5CF6",0,""],["Queen","LEGENDS","#C8102E",0,""],["BLACKPINK","K-POP","#EC4899",0,"블랙핑크"],["The Beatles","LEGENDS","#1D4ED8",0,"비틀즈"],["Elvis Presley","LEGENDS","#0EA5E9",0,"엘비스 프레슬리"],["The Weeknd","POP","#DC2626",0,"위켄드"],["Bruno Mars","POP","#9F1239",0,"브루노 마스"],["Drake","HIP-HOP","#2FC5C6",0,"드레이크"],["Eminem","HIP-HOP","#64748B",0,"에미넴"],["Billie Eilish","POP","#65A30D",0,"빌리 아일리시"],["Adele","POP","#2B3BB6",0,"아델"],["Ariana Grande","POP","#D14223",0,"아리아나 그란데"],["Beyoncé","POP","#23E77E",0,"비욘세"],["Rihanna","POP","#B54DD5",0,"리아나"],["Ed Sheeran","POP","#B8C021",0,"에드 시런"],["Justin Bieber","POP","#1899DC",0,"저스틴 비버"],["Lady Gaga","POP","#D03970",0,"레이디 가가"],["Bad Bunny","ASIA","#4BDE3F",0,"배드 버니"],["Stray Kids","K-POP","#B91C1C",0,"스트레이 키즈"],["IU","K-POP","#10B981",0,"아이유"],["NewJeans","K-POP","#2EDCB9",0,"뉴진스"],["Coldplay","POP","#E935D8",0,"콜드플레이"],["Sabrina Carpenter","POP","#38BDF8",0,"사브리나 카펜터"],["Kendrick Lamar","HIP-HOP","#235BD1",0,"켄드릭 라마"],["Kanye West","HIP-HOP","#E9353A",0,"칸예 웨스트"],["Travis Scott","HIP-HOP","#49D46E",0,"트래비스 스콧"],["SZA","POP","#7921C0",0,"에스자"],["Dua Lipa","POP","#DCBE18",0,"두아 리파"],["Olivia Rodrigo","POP","#39BCD0",0,"올리비아 로드리고"],["Harry Styles","POP","#DE3F9A",0,"해리 스타일스"],["SEVENTEEN","K-POP","#49CA16",0,"세븐틴"],["TWICE","K-POP","#302FC6",0,"트와이스"],["aespa","K-POP","#DC632E",0,"에스파"],["BIGBANG","K-POP","#35E9A0",0,"빅뱅"],["G-DRAGON","K-POP","#A62BB6",0,"지드래곤"],["Fujii Kaze","ASIA","#B2D123",0,"후지이 카제"],["YOASOBI","ASIA","#238AE7",0,"요아소비"],["Kenshi Yonezu","ASIA","#D54D6E",0,"요네즈 켄시"],["Ado","ASIA","#21C029",0,"아도"],["Jay Chou","ASIA","#5C18DC",0,"주걸륜"],["Shakira","ASIA","#D09A39",0,"샤키라"],["Karol G","ASIA","#3FDED3",0,"카롤 G"],["Peso Pluma","ASIA","#CA16A2",0,"페소 플루마"],["J Balvin","ASIA","#78C62F",0,"J 발빈"],["Rauw Alejandro","ASIA","#2E4FDC",0,"라우 알레한드로"],["Maluma","ASIA","#E94735",0,"말루마"],["Daddy Yankee","ASIA","#2BB661",0,"대디 양키"],["Rosalía","ASIA","#9A23D1",0,"로살리아"],["Daft Punk","EDM","#E7E123",0,"다프트 펑크"],["Calvin Harris","EDM","#49AFD4",0,"캘빈 해리스"],["Avicii","EDM","#C02167",0,"아비치"],["David Guetta","EDM","#36DC18",0,"데이비드 게타"],["Marshmello","EDM","#4E39D0",0,"마시멜로"],["Hans Zimmer","EDM","#DE843F",0,"한스 짐머"],["Joe Hisaishi","EDM","#16CA98",0,"히사이시 조"],["John Williams","EDM","#D035CD",0,"존 윌리엄스"],["2Pac","LEGENDS","#F59E0B",0,"투팍"],["The Notorious B.I.G.","LEGENDS","#357DE9",0,"노토리어스 비기"],["Nirvana","LEGENDS","#EAB308",0,"너바나"],["Oasis","ROCK","#23D143",0,"오아시스"],["Radiohead","ROCK","#8023E7",0,"라디오헤드"],["Metallica","ROCK","#D4B449",0,"메탈리카"],["Linkin Park","ROCK","#21B7C0",0,"린킨 파크"],["Green Day","ROCK","#E6199E",0,"그린 데이"],["Red Hot Chili Peppers","ROCK","#6FD039",0,"레드 핫 칠리 페퍼스"],["Pink Floyd","LEGENDS","#3F4ADE",0,"핑크 플로이드"],["Led Zeppelin","LEGENDS","#CA3F16",0,"레드 제플린"],["The Rolling Stones","LEGENDS","#2FC67D",0,"롤링 스톤스"],["AC/DC","LEGENDS","#BA2EDC",0,""],["Madonna","LEGENDS","#D6E935",0,"마돈나"],["Whitney Houston","LEGENDS","#2C82BA",0,"휘트니 휴스턴"],["Celine Dion","LEGENDS","#D1235A",0,"셀린 디온"],["Prince","LEGENDS","#27E723",0,"프린스"],["David Bowie","LEGENDS","#6F49D4",0,"데이비드 보위"],["Frank Sinatra","LEGENDS","#C07A21",0,"프랭크 시나트라"],["Bob Marley","LEGENDS","#18DCBF",0,"밥 말리"],["Stevie Wonder","LEGENDS","#D039BB",0,"스티비 원더"],["Elton John","LEGENDS","#99DE3F",0,"엘튼 존"],["Mariah Carey","POP","#1647CA",0,"머라이어 캐리"],["Frank Ocean","POP","#C6312F",0,"프랭크 오션"],["Charli XCX","POP","#2EDC64",0,"찰리 XCX"],["Chappell Roan","POP","#A135E9",0,"채펠 로안"],["Lana Del Rey","POP","#B6A72B",0,"라나 델 레이"],["Miley Cyrus","POP","#23B1D1",0,"마일리 사이러스"],["Katy Perry","POP","#E72389",0,"케이티 페리"],["Imagine Dragons","POP","#69D449",0,"이매진 드래곤스"],["Maroon 5","POP","#2A21C0",0,"마룬 5"],["Post Malone","HIP-HOP","#DC5E18",0,"포스트 말론"],["Snoop Dogg","HIP-HOP","#39D09B",0,"스눕 독"],["Jay-Z","HIP-HOP","#D43FDE",0,"제이지"],["Nicki Minaj","HIP-HOP","#A1CA16",0,"니키 미나즈"],["Tyler The Creator","HIP-HOP","#357FD0",0,"타일러 더 크리에이터"],["Doja Cat","HIP-HOP","#DC2E4E",0,"도자 캣"],["J. Cole","HIP-HOP","#35E948",0,"J 콜"],["Future","HIP-HOP","#622BB6",0,"퓨처"],["50 Cent","HIP-HOP","#D19B23",0,"50센트"],["Lil Wayne","HIP-HOP","#23E7E3",0,"릴 웨인"],["Nas","HIP-HOP","#D449AF",0,"나스"],["Cardi B","HIP-HOP","#66C021",0,"카디 비"],["A$AP Rocky","HIP-HOP","#1835DC",0,"에이셉 라키"],["Kid Cudi","HIP-HOP","#D1533D",0,"키드 커디"],["Juice WRLD","HIP-HOP","#3FDE85",0,"주스 월드"],["Lil Uzi Vert","HIP-HOP","#9A16CA",0,"릴 우지 버트"],["Playboi Carti","HIP-HOP","#C3C62F",0,"플레이보이 카르티"],["21 Savage","HIP-HOP","#2EA5DC",0,"21 새비지"],["Metro Boomin","HIP-HOP","#E9357C",0,"메트로 부민"],["Dr. Dre","HIP-HOP","#39B62B",0,"닥터 드레"],["Missy Elliott","HIP-HOP","#4423D1",0,"미시 엘리엇"],["OutKast","HIP-HOP","#E78123",0,"아웃캐스트"],["Wu-Tang Clan","HIP-HOP","#49D4B5",0,"우탱 클랜"],["DMX","HIP-HOP","#C021B6",0,"디엠엑스"],["EXO","K-POP","#96DC18",0,"엑소"],["NCT","K-POP","#396ED0",0,"엔시티"],["LE SSERAFIM","K-POP","#DF434D",0,"르세라핌"],["IVE","K-POP","#16CA40",0,"아이브"],["(G)I-DLE","K-POP","#7E2FC6",0,"여자아이들"],["PSY","K-POP","#DCBB2E",0,"싸이"],["ATEEZ","K-POP","#35D5E9",0,"에이티즈"],["ENHYPEN","K-POP","#B62B7E",0,"엔하이픈"],["ROSÉ","K-POP","#59D123",0,"로제"],["Jung Kook","K-POP","#2326E7",0,"정국"],["Lim Young-woong","K-POP","#D46F49",0,"임영웅"],["Cho Yong-pil","K-POP","#21C07B",0,"조용필"],["Jimin","K-POP","#C118DC",0,"지민"],["V","K-POP","#BAD039",0,"뷔"],["Jin","K-POP","#3F98DE",0,"진"],["j-hope","K-POP","#CA1646",0,"제이홉"],["Suga","K-POP","#2FC632",0,"슈가"],["RM","K-POP","#652EDC",0,"알엠"],["Red Velvet","K-POP","#E9A235",0,"레드벨벳"],["ITZY","K-POP","#2BB6A8",0,"있지"],["TOMORROW X TOGETHER","K-POP","#DB29B9",0,"투모로우바이투게더"],["Girls' Generation","K-POP","#88E723",0,"소녀시대"],["SHINee","K-POP","#4968D4",0,"샤이니"],["2NE1","K-POP","#C02B21",0,"투애니원"],["BoA","K-POP","#18DC5F",0,"보아"],["Rain","K-POP","#9C39D0",0,"비"],["Seo Taiji and Boys","K-POP","#DED53F",0,"서태지와 아이들"],["Park Hyo-shin","K-POP","#16A0CA",0,"박효신"],["Sung Si-kyung","K-POP","#C62F76",0,"성시경"],["Younha","K-POP","#4DDC2E",0,"윤하"],["Taeyeon","K-POP","#4935E9",0,"태연"],["Usher","POP","#BA652C",0,"어셔"],["Chris Brown","POP","#23D19C",0,"크리스 브라운"],["Alicia Keys","POP","#E423E7",0,"알리샤 키스"],["John Legend","POP","#AED449",0,"존 레전드"],["Sam Smith","POP","#2165C0",0,"샘 스미스"],["Shawn Mendes","POP","#DC1834",0,"숀 멘데스"],["Camila Cabello","POP","#39D050",0,"카밀라 카베요"],["Selena Gomez","POP","#863FDE",0,"셀레나 고메즈"],["Demi Lovato","POP","#CA9B16",0,"데미 로바토"],["Justin Timberlake","POP","#2FC2C6",0,"저스틴 팀버레이크"],["Britney Spears","POP","#DC32A6",0,"브리트니 스피어스"],["Christina Aguilera","POP","#7BE935",0,"크리스티나 아길레라"],["P!nk","POP","#2B38B6",0,"핑크"],["Avril Lavigne","POP","#DB4C29",0,"에이브릴 라빈"],["One Direction","POP","#23E782",0,"원 디렉션"],["Michael Bublé","POP","#B74DD5",0,"마이클 부블레"],["Kylie Minogue","POP","#B4C021",0,"카일리 미노그"],["Burna Boy","POP","#1895DC",0,"버나 보이"],["Guns N' Roses","ROCK","#D0396D",0,"건즈 앤 로지스"],["Bon Jovi","ROCK","#48DE3F",0,"본 조비"],["U2","ROCK","#4116CA",0,"U2"],["Aerosmith","ROCK","#C67F2F",0,"에어로스미스"],["Muse","ROCK","#2EDCBD",0,"뮤즈"],["Foo Fighters","ROCK","#E935D4",0,"푸 파이터스"],["Arctic Monkeys","ROCK","#7DB62B",0,"악틱 몽키즈"],["Blink-182","ROCK","#2358D1",0,"블링크-182"],["My Chemical Romance","ROCK","#E93537",0,"마이 케미컬 로맨스"],["Evanescence","ROCK","#49D470",0,"에반에센스"],["Journey","ROCK","#7C21C0",0,"저니"],["Eagles","ROCK","#DCC218",0,"이글스"],["The Doors","ROCK","#39B9D0",0,"도어즈"],["Jimi Hendrix","ROCK","#DE3F97",0,"지미 헨드릭스"],["The Who","ROCK","#45CA16",0,"더 후"],["Black Sabbath","ROCK","#332FC6",0,"블랙 사바스"],["Iron Maiden","ROCK","#DC662E",0,"아이언 메이든"],["Slipknot","ROCK","#35E9A4",0,"슬립낫"],["System of a Down","ROCK","#A92BB6",0,"시스템 오브 어 다운"],["The Smiths","ROCK","#AFD123",0,"스미스"],["The Clash","ROCK","#2386E7",0,"더 클래시"],["Ramones","ROCK","#D54D6B",0,"라몬즈"],["Official HIGE DANdism","ASIA","#21C02C",0,"히게단"],["Hikaru Utada","ASIA","#6018DC",0,"우타다 히카루"],["King Gnu","ASIA","#D09D39",0,"킹 누"],["Vaundy","ASIA","#3FDED6",0,"바운디"],["Aimyon","ASIA","#CA169F",0,"아이묭"],["LiSA","ASIA","#75C62F",0,"리사"],["Mrs. GREEN APPLE","ASIA","#2E4CDC",0,"미세스 그린 애플"],["RADWIMPS","ASIA","#E94A35",0,"RADWIMPS"],["ONE OK ROCK","ASIA","#2BB664",0,"원 오크 록"],["X JAPAN","ASIA","#9D23D1",0,"엑스 재팬"],["B'z","ASIA","#E7E523",0,"비즈"],["Namie Amuro","ASIA","#49ADD4",0,"아무로 나미에"],["Teresa Teng","ASIA","#C02164",0,"등려군"],["G.E.M.","ASIA","#32DC18",0,"덩쯔치"],["JJ Lin","ASIA","#5139D0",0,"린쥔제"],["Eason Chan","ASIA","#DE873F",0,"진이쉰"],["Faye Wong","ASIA","#16CA9C",0,"왕페이"],["Jolin Tsai","ASIA","#D035CA",0,"채의림"],["A-Mei","ASIA","#A3DC2E",0,"장혜매"],["Mayday","ASIA","#3579E9",0,"오월천"],["A.R. Rahman","ASIA","#B62B37",0,"A.R. 라흐만"],["Arijit Singh","ASIA","#23D147",0,"아리지트 싱"],["SB19","ASIA","#8323E7",0,"SB19"],["Rich Brian","ASIA","#D4B749",0,"리치 브라이언"],["NIKI","ASIA","#21B3C0",0,"니키"],["Luis Fonsi","ASIA","#E61E9C",0,"루이스 폰시"],["Ozuna","ASIA","#6CD039",0,"오수나"],["Skrillex","EDM","#3F47DE",0,"스크릴렉스"],["Fred again..","EDM","#CA4216",0,"프레드 어게인"],["Martin Garrix","EDM","#2FC680",0,"마틴 게릭스"],["Tiësto","EDM","#C23BDE",0,"티에스토"],["Armin van Buuren","EDM","#D3E935",0,"아민 반 뷰렌"],["Zedd","EDM","#2D82BE",0,"제드"],["Alan Walker","EDM","#D12357",0,"앨런 워커"],["The Chainsmokers","EDM","#24E723",0,"체인스모커스"],["Kygo","EDM","#7149D4",0,"카이고"],["Steve Aoki","EDM","#C07D21",0,"스티브 아오키"],["Diplo","EDM","#18DCC3",0,"디플로"],["DJ Snake","EDM","#D13DB9",0,"DJ 스네이크"],["Swedish House Mafia","EDM","#96DE3F",0,"스웨디시 하우스 마피아"],["Peggy Gou","EDM","#1644CA",0,"페기 구"],["Ennio Morricone","EDM","#C6342F",0,"엔니오 모리코네"],["Danny Elfman","EDM","#2EDC67",0,"대니 엘프먼"],["Howard Shore","EDM","#A535E9",0,"하워드 쇼어"],["Ludwig Göransson","EDM","#B6AA2B",0,"루드비그 괴란손"],["Ramin Djawadi","EDM","#23AED1",0,"라민 자와디"],["Yoko Kanno","EDM","#E72385",0,"칸노 요코"],["Nobuo Uematsu","EDM","#67D449",0,"우에마츠 노부오"],["Ray Charles","LEGENDS","#2D21C0",0,"레이 찰스"],["Aretha Franklin","LEGENDS","#DC6118",0,"아레사 프랭클린"],["Marvin Gaye","LEGENDS","#39D09E",0,"마빈 게이"],["Tina Turner","LEGENDS","#D83FDE",0,"티나 터너"],["Cher","LEGENDS","#9DCA16",0,"셰어"],["Johnny Cash","LEGENDS","#2F74C6",0,"조니 캐시"],["Chuck Berry","LEGENDS","#DC2E4B",0,"척 베리"],["James Brown","LEGENDS","#35E94B",0,"제임스 브라운"],["Billie Holiday","LEGENDS","#642BB6",0,"빌리 홀리데이"],["Louis Armstrong","LEGENDS","#D19E23",0,"루이 암스트롱"],["Ella Fitzgerald","LEGENDS","#23E7E6",0,"엘라 피츠제럴드"],["Miles Davis","LEGENDS","#D449AC",0,"마일스 데이비스"],["Luciano Pavarotti","LEGENDS","#63C021",0,"루치아노 파바로티"],["Andrea Bocelli","LEGENDS","#1831DC",0,"안드레아 보첼리"],["Wolfgang Amadeus Mozart","LEGENDS","#D1563D",0,"모차르트"],["Ludwig van Beethoven","LEGENDS","#3FDE88",0,"베토벤"],["Johann Sebastian Bach","LEGENDS","#9D16CA",0,"바흐"],["Frédéric Chopin","LEGENDS","#C0C62F",0,"쇼팽"]];
+
+/* ============================================================
+   ROSTER ALIASES — hand-checked native-script names (KO · JA · ZH)
+   • Shown as a secondary sub-label in that language mode and searchable
+     from every mode (e.g. "米津玄師", "周杰伦", "방탄소년단").
+   • These are the names used by local media / fandoms — never word-for-word
+     translations (Queen stays Queen → クイーン / 皇后乐队, never 여왕 / 女王;
+     The Weeknd is ザ・ウィークエンド / 威肯, never 주말 / 周末).
+   • AR · HI · ES · PT keep the official Latin name with translate="no".
+   ============================================================ */
+const ALIASES_JA = {
+  "Michael Jackson": "マイケル・ジャクソン",
+  "BTS": "防弾少年団",
+  "Taylor Swift": "テイラー・スウィフト",
+  "Queen": "クイーン",
+  "BLACKPINK": "ブラックピンク",
+  "The Beatles": "ビートルズ",
+  "Elvis Presley": "エルヴィス・プレスリー",
+  "The Weeknd": "ザ・ウィークエンド",
+  "Bruno Mars": "ブルーノ・マーズ",
+  "Drake": "ドレイク",
+  "Eminem": "エミネム",
+  "Billie Eilish": "ビリー・アイリッシュ",
+  "Adele": "アデル",
+  "Ariana Grande": "アリアナ・グランデ",
+  "Beyoncé": "ビヨンセ",
+  "Rihanna": "リアーナ",
+  "Ed Sheeran": "エド・シーラン",
+  "Justin Bieber": "ジャスティン・ビーバー",
+  "Lady Gaga": "レディー・ガガ",
+  "Bad Bunny": "バッド・バニー",
+  "Stray Kids": "ストレイキッズ",
+  "IU": "アイユー",
+  "NewJeans": "ニュージーンズ",
+  "Coldplay": "コールドプレイ",
+  "Sabrina Carpenter": "サブリナ・カーペンター",
+  "Kendrick Lamar": "ケンドリック・ラマー",
+  "Kanye West": "カニエ・ウェスト",
+  "Travis Scott": "トラヴィス・スコット",
+  "Dua Lipa": "デュア・リパ",
+  "Olivia Rodrigo": "オリヴィア・ロドリゴ",
+  "Harry Styles": "ハリー・スタイルズ",
+  "TWICE": "トゥワイス",
+  "LE SSERAFIM": "ル・セラフィム",
+  "IVE": "アイヴ",
+  "Jung Kook": "ジョングク",
+  "Lim Young-woong": "イム・ヨンウン",
+  "Cho Yong-pil": "チョー・ヨンピル",
+  "Jimin": "ジミン",
+  "Jin": "ジン",
+  "j-hope": "ジェイホープ",
+  "Suga": "シュガ",
+  "Girls' Generation": "少女時代",
+  "Park Hyo-shin": "パク・ヒョシン",
+  "Sung Si-kyung": "ソン・シギョン",
+  "Younha": "ユンナ",
+  "Taeyeon": "テヨン",
+  "Fujii Kaze": "藤井風",
+  "Kenshi Yonezu": "米津玄師",
+  "Aimyon": "あいみょん",
+  "Hikaru Utada": "宇多田ヒカル",
+  "Namie Amuro": "安室奈美恵",
+  "Official HIGE DANdism": "Official髭男dism",
+  "Teresa Teng": "テレサ・テン",
+  "JJ Lin": "リン・ジュンジェ",
+  "Eason Chan": "イーソン・チャン",
+  "Faye Wong": "フェイ・ウォン",
+  "Jolin Tsai": "ジョリン・ツァイ",
+  "A-Mei": "アーメイ",
+  "Mayday": "五月天",
+  "A.R. Rahman": "A.R.ラフマーン",
+  "Arijit Singh": "アリジット・シン",
+  "Rich Brian": "リッチ・ブライアン",
+  "Luis Fonsi": "ルイス・フォンシ",
+  "Shakira": "シャキーラ",
+  "Daft Punk": "ダフト・パンク",
+  "Calvin Harris": "カルヴィン・ハリス",
+  "Avicii": "アヴィーチー",
+  "David Guetta": "デヴィッド・ゲッタ",
+  "Marshmello": "マシュメロ",
+  "Hans Zimmer": "ハンス・ジマー",
+  "Joe Hisaishi": "久石譲",
+  "John Williams": "ジョン・ウィリアムズ",
+  "2Pac": "2パック",
+  "Nirvana": "ニルヴァーナ",
+  "Oasis": "オアシス",
+  "Radiohead": "レディオヘッド",
+  "Metallica": "メタリカ",
+  "Linkin Park": "リンキン・パーク",
+  "Green Day": "グリーン・デイ",
+  "Red Hot Chili Peppers": "レッド・ホット・チリ・ペッパーズ",
+  "Pink Floyd": "ピンク・フロイド",
+  "Led Zeppelin": "レッド・ツェッペリン",
+  "The Rolling Stones": "ローリング・ストーンズ",
+  "Madonna": "マドンナ",
+  "Whitney Houston": "ホイットニー・ヒューストン",
+  "Celine Dion": "セリーヌ・ディオン",
+  "Prince": "プリンス",
+  "David Bowie": "デヴィッド・ボウイ",
+  "Frank Sinatra": "フランク・シナトラ",
+  "Bob Marley": "ボブ・マーリー",
+  "Stevie Wonder": "スティーヴィー・ワンダー",
+  "Elton John": "エルトン・ジョン",
+  "Mariah Carey": "マライア・キャリー",
+  "Frank Ocean": "フランク・オーシャン",
+  "Lana Del Rey": "ラナ・デル・レイ",
+  "Miley Cyrus": "マイリー・サイラス",
+  "Katy Perry": "ケイティ・ペリー",
+  "Imagine Dragons": "イマジン・ドラゴンズ",
+  "Maroon 5": "マルーン5",
+  "Post Malone": "ポスト・マローン",
+  "Snoop Dogg": "スヌープ・ドッグ",
+  "Nicki Minaj": "ニッキー・ミナージュ",
+  "Doja Cat": "ドージャ・キャット",
+  "J. Cole": "J・コール",
+  "50 Cent": "50セント",
+  "Lil Wayne": "リル・ウェイン",
+  "Cardi B": "カーディ・B",
+  "A$AP Rocky": "エイサップ・ロッキー",
+  "Kid Cudi": "キッド・カディ",
+  "Juice WRLD": "ジュース・ワールド",
+  "Lil Uzi Vert": "リル・ウージー・ヴァート",
+  "Playboi Carti": "プレイボーイ・カルティ",
+  "21 Savage": "21サヴェージ",
+  "Metro Boomin": "メトロ・ブーミン",
+  "Dr. Dre": "ドクター・ドレー",
+  "Missy Elliott": "ミッシー・エリオット",
+  "OutKast": "アウトキャスト",
+  "Wu-Tang Clan": "ウータン・クラン",
+  "Red Velvet": "レッドベルベット",
+  "Usher": "アッシャー",
+  "Chris Brown": "クリス・ブラウン",
+  "Alicia Keys": "アリシア・キーズ",
+  "John Legend": "ジョン・レジェンド",
+  "Sam Smith": "サム・スミス",
+  "Shawn Mendes": "ショーン・メンデス",
+  "Camila Cabello": "カミラ・カベロ",
+  "Selena Gomez": "セレーナ・ゴメス",
+  "Demi Lovato": "デミ・ロヴァート",
+  "Justin Timberlake": "ジャスティン・ティンバーレイク",
+  "Britney Spears": "ブリトニー・スピアーズ",
+  "Christina Aguilera": "クリスティーナ・アギレラ",
+  "P!nk": "ピンク",
+  "Avril Lavigne": "アヴリル・ラヴィーン",
+  "One Direction": "ワン・ダイレクション",
+  "Michael Bublé": "マイケル・ブーブレ",
+  "Kylie Minogue": "カイリー・ミノーグ",
+  "Guns N' Roses": "ガンズ・アンド・ローゼズ",
+  "Bon Jovi": "ボン・ジョヴィ",
+  "Aerosmith": "エアロスミス",
+  "Muse": "ミューズ",
+  "Foo Fighters": "フー・ファイターズ",
+  "Arctic Monkeys": "アークティック・モンキーズ",
+  "Blink-182": "ブリンク-182",
+  "My Chemical Romance": "マイ・ケミカル・ロマンス",
+  "Evanescence": "エヴァネッセンス",
+  "Journey": "ジャーニー",
+  "Eagles": "イーグルス",
+  "The Doors": "ドアーズ",
+  "Jimi Hendrix": "ジミ・ヘンドリックス",
+  "The Who": "ザ・フー",
+  "Black Sabbath": "ブラック・サバス",
+  "Iron Maiden": "アイアン・メイデン",
+  "Slipknot": "スリップノット",
+  "System of a Down": "システム・オブ・ア・ダウン",
+  "The Smiths": "ザ・スミス",
+  "The Clash": "ザ・クラッシュ",
+  "Ramones": "ラモンズ",
+  "Skrillex": "スクリレックス",
+  "Fred again..": "フレッド・アゲイン",
+  "Martin Garrix": "マーティン・ガリックス",
+  "Tiësto": "ティエスト",
+  "Armin van Buuren": "アーミン・ヴァン・ビューレン",
+  "Zedd": "ゼッド",
+  "Alan Walker": "アラン・ウォーカー",
+  "The Chainsmokers": "ザ・チェインスモーカーズ",
+  "Kygo": "カイゴ",
+  "Steve Aoki": "スティーヴ・アオキ",
+  "Diplo": "ディプロ",
+  "DJ Snake": "DJスネイク",
+  "Swedish House Mafia": "スウェディッシュ・ハウス・マフィア",
+  "Peggy Gou": "ペギー・グー",
+  "Ennio Morricone": "エンニオ・モリコーネ",
+  "Danny Elfman": "ダニー・エルフマン",
+  "Howard Shore": "ハワード・ショア",
+  "Ludwig Göransson": "ルドウィグ・ゴランソン",
+  "Ramin Djawadi": "ラミン・ジャヴァディ",
+  "Yoko Kanno": "菅野よう子",
+  "Nobuo Uematsu": "植松伸夫",
+  "Ray Charles": "レイ・チャールズ",
+  "Aretha Franklin": "アレサ・フランクリン",
+  "Marvin Gaye": "マーヴィン・ゲイ",
+  "Tina Turner": "ティナ・ターナー",
+  "Cher": "シェール",
+  "Johnny Cash": "ジョニー・キャッシュ",
+  "Chuck Berry": "チャック・ベリー",
+  "James Brown": "ジェームズ・ブラウン",
+  "Billie Holiday": "ビリー・ホリデイ",
+  "Louis Armstrong": "ルイ・アームストロング",
+  "Ella Fitzgerald": "エラ・フィッツジェラルド",
+  "Miles Davis": "マイルス・デイヴィス",
+  "Luciano Pavarotti": "ルチアーノ・パヴァロッティ",
+  "Andrea Bocelli": "アンドレア・ボチェッリ",
+  "Wolfgang Amadeus Mozart": "モーツァルト",
+  "Ludwig van Beethoven": "ベートーヴェン",
+  "Johann Sebastian Bach": "バッハ",
+  "Frédéric Chopin": "ショパン"
+};
+const ALIASES_ZH = {
+  "Michael Jackson": "迈克尔·杰克逊",
+  "BTS": "防弹少年团",
+  "Taylor Swift": "泰勒·斯威夫特",
+  "Queen": "皇后乐队",
+  "The Beatles": "披头士",
+  "Elvis Presley": "埃尔维斯·普雷斯利",
+  "The Weeknd": "威肯",
+  "Bruno Mars": "布鲁诺·马尔斯",
+  "Drake": "德雷克",
+  "Eminem": "埃米纳姆",
+  "Billie Eilish": "比莉·艾利什",
+  "Adele": "阿黛尔",
+  "Ariana Grande": "爱莉安娜·格兰德",
+  "Beyoncé": "碧昂丝",
+  "Rihanna": "蕾哈娜",
+  "Ed Sheeran": "艾德·希兰",
+  "Justin Bieber": "贾斯汀·比伯",
+  "Coldplay": "酷玩乐队",
+  "Kendrick Lamar": "肯德里克·拉马尔",
+  "Kanye West": "坎耶·韦斯特",
+  "Travis Scott": "特拉维斯·斯科特",
+  "Dua Lipa": "杜阿·利帕",
+  "Olivia Rodrigo": "奥利维亚·罗德里戈",
+  "Harry Styles": "哈里·斯泰尔斯",
+  "IU": "李知恩",
+  "Jung Kook": "田柾国",
+  "Jimin": "朴智旻",
+  "V": "金泰亨",
+  "Jin": "金硕珍",
+  "Suga": "闵玧其",
+  "j-hope": "郑号锡",
+  "RM": "金南俊",
+  "Girls' Generation": "少女时代",
+  "Taeyeon": "金泰妍",
+  "BoA": "宝儿",
+  "Jay Chou": "周杰伦",
+  "Teresa Teng": "邓丽君",
+  "G.E.M.": "邓紫棋",
+  "JJ Lin": "林俊杰",
+  "Eason Chan": "陈奕迅",
+  "Faye Wong": "王菲",
+  "Jolin Tsai": "蔡依林",
+  "A-Mei": "张惠妹",
+  "Mayday": "五月天",
+  "Shakira": "夏奇拉",
+  "Rosalía": "罗莎莉亚",
+  "Maluma": "马鲁马",
+  "Daddy Yankee": "洋基老爹",
+  "Luis Fonsi": "路易斯·冯西",
+  "Ozuna": "奥祖纳",
+  "Rich Brian": "里奇·布莱恩",
+  "NIKI": "妮基",
+  "A.R. Rahman": "A.R.拉赫曼",
+  "Arijit Singh": "阿里吉特·辛格",
+  "Daft Punk": "蠢朋克",
+  "Calvin Harris": "加尔文·哈里斯",
+  "Avicii": "艾维奇",
+  "David Guetta": "大卫·库塔",
+  "Marshmello": "棉花糖",
+  "Hans Zimmer": "汉斯·季默",
+  "Joe Hisaishi": "久石让",
+  "John Williams": "约翰·威廉姆斯",
+  "Yoko Kanno": "菅野洋子",
+  "Nobuo Uematsu": "植松伸夫",
+  "2Pac": "图派克",
+  "Nirvana": "涅槃乐队",
+  "Oasis": "绿洲乐队",
+  "Radiohead": "电台司令",
+  "Metallica": "金属乐队",
+  "Linkin Park": "林肯公园",
+  "Green Day": "绿日乐队",
+  "Red Hot Chili Peppers": "红辣椒乐队",
+  "Pink Floyd": "平克·弗洛伊德",
+  "Led Zeppelin": "齐柏林飞船",
+  "The Rolling Stones": "滚石乐队",
+  "Madonna": "麦当娜",
+  "Whitney Houston": "惠特妮·休斯顿",
+  "Celine Dion": "席琳·迪翁",
+  "David Bowie": "大卫·鲍伊",
+  "Frank Sinatra": "弗兰克·辛纳屈",
+  "Bob Marley": "鲍勃·马利",
+  "Elton John": "艾尔顿·约翰",
+  "Mariah Carey": "玛丽亚·凯莉",
+  "Lana Del Rey": "拉娜·德雷",
+  "Miley Cyrus": "麦莉·赛勒斯",
+  "Katy Perry": "凯蒂·佩里",
+  "Imagine Dragons": "梦龙乐队",
+  "Maroon 5": "魔力红",
+  "Post Malone": "波兹·马龙",
+  "Snoop Dogg": "史努比狗狗",
+  "Nicki Minaj": "妮琪·米娜",
+  "Cardi B": "卡迪·B",
+  "Usher": "亚瑟小子",
+  "Chris Brown": "克里斯·布朗",
+  "Alicia Keys": "艾莉西亚·凯斯",
+  "John Legend": "约翰·传奇",
+  "Sam Smith": "萨姆·史密斯",
+  "Shawn Mendes": "肖恩·蒙德兹",
+  "Camila Cabello": "卡米拉·卡贝洛",
+  "Selena Gomez": "赛琳娜·戈麦斯",
+  "Demi Lovato": "黛米·洛瓦托",
+  "Justin Timberlake": "贾斯汀·汀布莱克",
+  "Britney Spears": "布兰妮·斯皮尔斯",
+  "Avril Lavigne": "艾薇儿·拉维尼",
+  "One Direction": "单向组合",
+  "Michael Bublé": "麦可·布雷",
+  "Kylie Minogue": "凯莉·米洛",
+  "Guns N' Roses": "枪炮与玫瑰",
+  "Bon Jovi": "邦乔维",
+  "Aerosmith": "史密斯飞船",
+  "Muse": "缪斯乐队",
+  "Foo Fighters": "喷火战机乐队",
+  "Arctic Monkeys": "北极泼猴",
+  "Blink-182": "眨眼182",
+  "My Chemical Romance": "我的化学浪漫",
+  "Evanescence": "伊凡塞斯",
+  "Eagles": "老鹰乐队",
+  "The Doors": "大门乐队",
+  "Jimi Hendrix": "吉米·亨德里克斯",
+  "The Who": "谁人乐队",
+  "Black Sabbath": "黑色安息日",
+  "Iron Maiden": "铁娘子乐队",
+  "Slipknot": "活结乐队",
+  "Skrillex": "史奇雷克斯",
+  "Martin Garrix": "马丁·盖瑞斯",
+  "Tiësto": "铁斯托",
+  "Armin van Buuren": "阿明·范·布伦",
+  "Zedd": "捷德",
+  "Alan Walker": "艾伦·沃克",
+  "The Chainsmokers": "烟鬼组合",
+  "Kygo": "凯戈",
+  "Steve Aoki": "史蒂夫·青木",
+  "Diplo": "迪波洛",
+  "Swedish House Mafia": "瑞典浩室黑手党",
+  "Peggy Gou": "佩吉·古",
+  "Danny Elfman": "丹尼·艾夫曼",
+  "Howard Shore": "霍华德·肖",
+  "Ramin Djawadi": "拉明·贾瓦迪",
+  "Ray Charles": "雷·查尔斯",
+  "Aretha Franklin": "艾瑞莎·弗兰克林",
+  "Marvin Gaye": "马文·盖伊",
+  "Tina Turner": "蒂娜·特纳",
+  "Cher": "雪儿",
+  "Johnny Cash": "约翰尼·卡什",
+  "Chuck Berry": "查克·贝里",
+  "James Brown": "詹姆斯·布朗",
+  "Billie Holiday": "比莉·荷莉戴",
+  "Louis Armstrong": "路易斯·阿姆斯特朗",
+  "Ella Fitzgerald": "艾拉·菲茨杰拉德",
+  "Miles Davis": "迈尔斯·戴维斯",
+  "Luciano Pavarotti": "帕瓦罗蒂",
+  "Andrea Bocelli": "安德烈·波切利",
+  "Wolfgang Amadeus Mozart": "莫扎特",
+  "Ludwig van Beethoven": "贝多芬",
+  "Johann Sebastian Bach": "巴赫",
+  "Frédéric Chopin": "肖邦"
+};
+
 
 const CATS = ['LEGENDS','POP','ROCK','HIP-HOP','K-POP','ASIA','EDM'];
 const CAT_LABEL = {
@@ -768,7 +1152,9 @@ const I18N = {
     apiRetry: 'RETRY',
     apiBadge: 'LIVE API',
     apiAdd: '+$1',
-    liveTag: 'LIVE'
+    liveTag: 'LIVE',
+    terms: 'Terms', privacy: 'Privacy', refund: 'Refund', contact: 'Contact', legalAria: 'Legal and contact',
+    blockedTitle: 'NOT ALLOWED', errBlocked: 'Inappropriate language or links are not allowed.',
   },
   ko: {
     docTitle: 'ARTIST WARS — 역대 최고 아티스트 영토 전쟁',
@@ -845,7 +1231,9 @@ const I18N = {
     apiRetry: '다시 시도',
     apiBadge: 'LIVE API',
     apiAdd: '+$1',
-    liveTag: 'LIVE'
+    liveTag: 'LIVE',
+    terms: '이용약관', privacy: '개인정보처리방침', refund: '환불정책', contact: '문의하기', legalAria: '법적 고지 및 문의',
+    blockedTitle: '사용 불가', errBlocked: '욕설·혐오 표현 또는 링크는 사용할 수 없습니다.',
   },
   zh: {
     docTitle: 'ARTIST WARS — 谁才是历史最强？',
@@ -922,7 +1310,9 @@ const I18N = {
     apiRetry: '重试',
     apiBadge: 'LIVE API',
     apiAdd: '+$1',
-    liveTag: 'LIVE'
+    liveTag: 'LIVE',
+    terms: '服务条款', privacy: '隐私政策', refund: '退款政策', contact: '联系我们', legalAria: '法律与联系',
+    blockedTitle: '不可使用', errBlocked: '不允许使用不当语言或链接。',
   },
   ja: {
     docTitle: 'ARTIST WARS — 史上最高のアーティストは誰だ？',
@@ -999,7 +1389,9 @@ const I18N = {
     apiRetry: '再試行',
     apiBadge: 'LIVE API',
     apiAdd: '+$1',
-    liveTag: 'LIVE'
+    liveTag: 'LIVE',
+    terms: '利用規約', privacy: 'プライバシーポリシー', refund: '返金ポリシー', contact: 'お問い合わせ', legalAria: '法的情報とお問い合わせ',
+    blockedTitle: '使用できません', errBlocked: '不適切な言葉やリンクは使用できません。',
   },
   es: {
     docTitle: 'ARTIST WARS — ¿Quién es el GOAT?',
@@ -1076,7 +1468,9 @@ const I18N = {
     apiRetry: 'REINTENTAR',
     apiBadge: 'LIVE API',
     apiAdd: '+$1',
-    liveTag: 'LIVE'
+    liveTag: 'LIVE',
+    terms: 'Términos', privacy: 'Privacidad', refund: 'Reembolsos', contact: 'Contacto', legalAria: 'Legal y contacto',
+    blockedTitle: 'NO PERMITIDO', errBlocked: 'No se permite lenguaje inapropiado ni enlaces.',
   },
   pt: {
     docTitle: 'ARTIST WARS — Quem é o GOAT?',
@@ -1153,7 +1547,9 @@ const I18N = {
     apiRetry: 'TENTAR DE NOVO',
     apiBadge: 'LIVE API',
     apiAdd: '+$1',
-    liveTag: 'LIVE'
+    liveTag: 'LIVE',
+    terms: 'Termos', privacy: 'Privacidade', refund: 'Reembolsos', contact: 'Contato', legalAria: 'Legal e contato',
+    blockedTitle: 'NÃO PERMITIDO', errBlocked: 'Linguagem imprópria ou links não são permitidos.',
   },
   ar: {
     docTitle: 'ARTIST WARS — من هو الأعظم؟',
@@ -1230,7 +1626,9 @@ const I18N = {
     apiRetry: 'إعادة المحاولة',
     apiBadge: 'LIVE API',
     apiAdd: '+$1',
-    liveTag: 'LIVE'
+    liveTag: 'LIVE',
+    terms: 'الشروط', privacy: 'الخصوصية', refund: 'الاسترداد', contact: 'تواصل معنا', legalAria: 'الشؤون القانونية والتواصل',
+    blockedTitle: 'غير مسموح', errBlocked: 'لا يُسمح باللغة غير اللائقة أو الروابط.',
   },
   hi: {
     docTitle: 'ARTIST WARS — सबसे महान कौन है?',
@@ -1307,7 +1705,9 @@ const I18N = {
     apiRetry: 'फिर कोशिश करें',
     apiBadge: 'LIVE API',
     apiAdd: '+$1',
-    liveTag: 'LIVE'
+    liveTag: 'LIVE',
+    terms: 'शर्तें', privacy: 'गोपनीयता', refund: 'रिफ़ंड', contact: 'संपर्क', legalAria: 'कानूनी और संपर्क',
+    blockedTitle: 'अनुमति नहीं', errBlocked: 'अभद्र भाषा या लिंक की अनुमति नहीं है।',
   }
 };
 
@@ -1372,7 +1772,8 @@ const el = {
   resetModal: $('resetModal'), resetBody: $('resetBody'), resetOk: $('resetOk'), resetCancel: $('resetCancel'), resetTitle: $('resetTitle'),
   shareOverlay: $('shareOverlay'), poster: $('poster'), posterSave: $('posterSave'), posterClose: $('posterClose'),
   toasts: $('toasts'), footSub: $('footSub'), boardPanel: $('boardPanel'),
-  demoLine: $('demoLine'), apiPanel: $('apiPanel'), apiTitle: $('apiTitle'), apiSrc: $('apiSrc'), apiNote: $('apiNote'), apiList: $('apiList')
+  demoLine: $('demoLine'), apiPanel: $('apiPanel'), apiTitle: $('apiTitle'), apiSrc: $('apiSrc'), apiNote: $('apiNote'), apiList: $('apiList'),
+  footLinks: $('footLinks'), flTerms: $('flTerms'), flPrivacy: $('flPrivacy'), flRefund: $('flRefund'), flContact: $('flContact')
 };
 
 /* ---------- helpers ---------- */
@@ -1388,6 +1789,152 @@ function slug(name){
   s = s.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
   return s;
 }
+/* ============================================================
+   USER TEXT SAFETY — one shared validator for EVERY user-entered string
+   validateUserText(raw, mode) → { ok, code, value }
+     • mode 'artist' — artist name (max 40 chars)
+     • mode 'cheer'  — paid one-line cheer message (max 60 chars)
+   Blocks: links / domains / e-mail / phone numbers, and profanity or
+   hate words in EN · KO · ZH · JA · ES · PT. Latin-script terms use
+   word boundaries + obfuscation folding, so normal names such as
+   "Lil Dicky", "Cockburn", "Glass Animals", "Diljit Dosanjh", "Snoop Dogg",
+   "Bass" and "Class" always pass.
+   Used by: + ADD ARTIST modal · zero-result one-tap add · live API
+   results · stored custom artists. For the future 60-char cheer field,
+   call validateUserText(message, 'cheer') before checkout.
+   ============================================================ */
+const USER_TEXT_LIMIT = { artist: 40, cheer: 60 };
+const TEXT_GUARD = (function(){
+  const RAW_LATIN = [
+    /* English */
+    'fuck','fucks','fucked','fucker','fuckers','fucking','motherfucker','motherfuckers','motherfucking',
+    'shit','shits','shitty','shitting','shithead','bullshit','dipshit',
+    'bitch','bitches','bitchy','sonofabitch',
+    'cunt','cunts','cunty',
+    'asshole','assholes','dumbass','dumbasses',
+    'whore','whores','slut','sluts','slutty',
+    'porn','porno','pornography','pornhub','onlyfans','xvideos','xnxx',
+    'nigger','niggers','nigga','niggas',
+    'faggot','faggots','fag','fags',
+    'kike','kikes','spic','spics','chink','chinks','wetback','wetbacks','tranny','trannies','coon','coons',
+    'retard','retards','retarded','retardation',
+    'hitler','nazi','nazis','neonazi','neonazis',
+    'rape','raped','rapes','rapist','rapists','raping',
+    'kys','stfu','nmsl',
+    /* Spanish */
+    'puta','putas','puto','putos','putita','putito',
+    'cabron','cabrones','cabrona',
+    'mierda','mierdas','joder','jodete','jodido','jodida',
+    'pendejo','pendejos','pendeja','pendejas',
+    'verga','vergas','chinga','chingar','chingada','chingado','chingon','chingona',
+    'coño','gilipollas','maricon','marica','maricas',
+    /* Portuguese */
+    'caralho','caralhos','caralhinho','porra','porras','merda','merdas','foder','fodido','fodida','fodase',
+    'viado','viados','buceta','bucetas','cacete','krl'
+  ];
+  const RAW_CJK = [
+    /* Korean — profanity + initial-consonant insults */
+    '씨발','시발','씨팔','시팔','씨빨','시빨','ㅅㅂ','ㅆㅂ','ㅂㅅ','ㅈㄹ','ㄲㅈ','ㅅㄲ',
+    '병신','븅신','병싄','빙신','개새끼','개색끼','개색기','개새기','개같','개좆','개년','개놈',
+    '존나','좆나','좆','좆같','좆까','좆밥','좆물',
+    '니애미','느금마','니엄마','느그엄마','어미새','엠창','씹새','씹창','씹년','씹놈',
+    '창녀','한남','김치녀','김치남','미친놈','미친년','닥쳐','꺼져','엿먹','염병','부랄','지랄',
+    '호로새끼','호로자식','쌍년','쌍놈','또라이년','또라이새끼',
+    /* Japanese */
+    '死ね','氏ね','しね','バカ','ばか','馬鹿','アホ','あほ','キチガイ','きちがい','殺す','ころす','ファック',
+    /* Chinese */
+    '操你妈','操你媽','肏你妈','草泥马','草泥馬','傻逼','傻屄','傻比','煞笔','傻b','你妈死了','你媽死了',
+    '婊子','贱人','賤人','他妈的','他媽的','狗娘养的','狗日的','王八蛋','去死吧','死全家','妈卖批','媽賣批',
+    '日你妈','干你娘','幹你娘','靠北'
+  ];
+  function fold(t){
+    try{ t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC'); }catch(e){}
+    return t;
+  }
+  function leet(t){
+    return t
+      .replace(/[4@]/g, 'a').replace(/8/g, 'b').replace(/3/g, 'e')
+      .replace(/[1!|]/g, 'i').replace(/0/g, 'o').replace(/[5$]/g, 's').replace(/7/g, 't');
+  }
+  function reEsc(t){ return String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function buildLatinRe(words){
+    const seen = {};
+    const parts = [];
+    words.forEach(function(w0){
+      const w = leet(fold(String(w0).toLowerCase()));
+      if(!w || seen[w] || w.length < 3) return;
+      seen[w] = 1;
+      /* first + last letters must be literal; interior letters allow "*" as an obfuscation wildcard */
+      let core = '[' + reEsc(w.charAt(0)) + ']';
+      for(let i = 1; i < w.length - 1; i++) core += '[' + reEsc(w.charAt(i)) + '*]+';
+      core += '[' + reEsc(w.charAt(w.length - 1)) + ']';
+      parts.push('(?:^|[^a-z0-9])' + core + '(?:$|[^a-z0-9])');
+    });
+    return new RegExp(parts.join('|'));
+  }
+  function buildCjkRe(terms){
+    const seen = {};
+    const parts = [];
+    terms.forEach(function(t0){
+      let t = String(t0);
+      /* scanUserText applies NFKC (full-width → ASCII, compatibility jamo → conjoining jamo) */
+      try{ t = t.normalize('NFKC'); }catch(e){}
+      t = fold(t.toLowerCase());
+      if(!t || seen[t]) return;
+      seen[t] = 1;
+      parts.push(reEsc(t));
+    });
+    return new RegExp(parts.join('|'));
+  }
+  return {
+    LATIN_RE: buildLatinRe(RAW_LATIN),
+    CJK_RE: buildCjkRe(RAW_CJK),
+    LINK_RE: /(?:https?:\/\/|hxxps?:\/\/|www\.|t\.me\/|bit\.ly\/|linktr\.ee\/|tinyurl\.com\/|discord\.gg\/|wa\.me\/|telegram\.me\/)/i,
+    DOMAIN_RE: /(?:[a-z0-9-]+\.)+(?:com|kr|net|io|xyz|org|co|ly|gg|app|dev|shop|site|online|info|biz|tv|cc|link|club|store|top|vip|icu|live)(?![a-z0-9])/i
+  };
+})();
+
+function scanUserText(text){
+  let norm = String(text == null ? '' : text);
+  try{ norm = norm.normalize('NFKC'); }catch(e){}
+  norm = norm.toLowerCase().replace(/[\u200B-\u200D\uFEFF\u2060]/g, '').replace(/\s+/g, ' ').trim();
+  if(!norm) return 'empty';
+  let folded = norm;
+  try{ folded = folded.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC'); }catch(e){}
+
+  /* 1) links, domains, e-mail handles, long phone numbers */
+  const probe = folded.replace(/\s+/g, '');
+  if(TEXT_GUARD.LINK_RE.test(folded) || TEXT_GUARD.LINK_RE.test(probe)) return 'link';
+  if(TEXT_GUARD.DOMAIN_RE.test(folded) || TEXT_GUARD.DOMAIN_RE.test(probe)) return 'link';
+  if(norm.indexOf('@') !== -1) return 'link';
+  if(/\d{8,}/.test(folded.replace(/[\s\-().+]+/g, ''))) return 'link';
+
+  /* 2) Latin-script profanity / hate (word boundaries, leet + symbol folding) */
+  const flat = folded
+    .replace(/[4@]/g, 'a').replace(/8/g, 'b').replace(/3/g, 'e')
+    .replace(/[1!|]/g, 'i').replace(/0/g, 'o').replace(/[5$]/g, 's').replace(/7/g, 't');
+  if(TEXT_GUARD.LATIN_RE.test(flat)) return 'profanity';
+  let compact = flat.replace(/[._\-'`~]+/g, '');
+  compact = compact.replace(/(?:^| )((?:[a-z0-9*] ){2,}[a-z0-9*])(?= |$)/g, function(m, run){ return ' ' + run.replace(/ /g, ''); });
+  if(TEXT_GUARD.LATIN_RE.test(compact)) return 'profanity';
+
+  /* 3) Korean / Japanese / Chinese terms (spacing & punctuation bypass folded out) */
+  const letters = flat.replace(/[^\p{L}\p{N}]+/gu, '');
+  if(TEXT_GUARD.CJK_RE.test(letters)) return 'profanity';
+  return '';
+}
+
+function validateUserText(raw, mode){
+  const m = mode === 'cheer' ? 'cheer' : 'artist';
+  const limit = USER_TEXT_LIMIT[m];
+  const value = String(raw == null ? '' : raw)
+    .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
+    .trim().replace(/\s+/g, ' ').slice(0, limit);
+  const code = scanUserText(value);
+  if(code) return { ok: false, code: code, value: value };
+  return { ok: true, code: '', value: value };
+}
+
 const DARK = '#0B0D12';
 function relLum(hex){
   const c = String(hex).replace('#','');
@@ -1424,7 +1971,7 @@ function loadArtists(){
   let seq = 0;
   ROSTER.forEach(function(row){
     const name = row[0], cat = row[1], color = row[2], v = 0, alias = row[4] || '';
-    state.artists.push({ id: slug(name), name: name, alias: alias, cat: cat, color: color, v: v, added: 0, custom: false, seq: seq++ });
+    state.artists.push({ id: slug(name), name: name, alias: alias, aliasJa: ALIASES_JA[name] || '', aliasZh: ALIASES_ZH[name] || '', cat: cat, color: color, v: v, added: 0, custom: false, seq: seq++ });
   });
   // custom artists: one localStorage key per artist
   const ck = LS.keys().filter(function(k){ return k.indexOf('goatwar.custom.') === 0; }).sort();
@@ -1432,9 +1979,11 @@ function loadArtists(){
     let o = null;
     try{ o = JSON.parse(LS.get(k) || 'null'); }catch(e){ o = null; }
     if(!o || !o.name || !o.color || !o.cat) return;
+    const storedOk = validateUserText(o.name, 'artist');
+    if(!storedOk.ok) return;
     if(state.byId.has(o.id)) return;
     state.artists.push({
-      id: String(o.id), name: String(o.name).slice(0,40), alias: '', cat: CATS.indexOf(o.cat) !== -1 ? o.cat : 'POP',
+      id: String(o.id), name: storedOk.value, alias: '', aliasJa: '', aliasZh: '', cat: CATS.indexOf(o.cat) !== -1 ? o.cat : 'POP',
       color: String(o.color), v: 0, added: 0, custom: true, live: !!o.live, seq: 100000 + (o.createdAt || 0)
     });
   });
@@ -1486,11 +2035,21 @@ function computeRanking(){
   return arr;
 }
 
+/* the alias to show as a sub-label in the current language mode (KO / JA / ZH only) */
+function aliasFor(a){
+  if(!a) return '';
+  if(state.lang === 'ja') return a.aliasJa || '';
+  if(state.lang === 'zh') return a.aliasZh || '';
+  if(state.lang === 'ko') return a.alias || '';
+  return '';
+}
 function matchesQuery(a, q){
   if(!q) return true;
   const s = q.toLowerCase();
   if(a.name.toLowerCase().indexOf(s) !== -1) return true;
   if(a.alias && a.alias.toLowerCase().indexOf(s) !== -1) return true;
+  if(a.aliasJa && a.aliasJa.toLowerCase().indexOf(s) !== -1) return true;
+  if(a.aliasZh && a.aliasZh.toLowerCase().indexOf(s) !== -1) return true;
   return false;
 }
 
@@ -1556,6 +2115,22 @@ function toast(kind, icon, title, sub, ms){
     node.classList.add('out');
     setTimeout(function(){ node.remove(); }, 280);
   }, ms || 2400);
+}
+
+function showBlockedToast(t){
+  t = t || T();
+  toast('blocked', '🚫', t.blockedTitle, t.errBlocked, 3200);
+}
+/* keeps the zero-result one-tap add button in sync with the search text */
+function syncEmptyState(t){
+  t = t || T();
+  const q = state.q.trim();
+  const verdict = q ? validateUserText(q, 'artist') : null;
+  const blocked = !!(verdict && !verdict.ok && verdict.code !== 'empty');
+  el.emptyAddBtn.classList.toggle('blocked', blocked);
+  el.emptyAddBtn.dataset.blocked = blocked ? '1' : '0';
+  el.emptySub.textContent = blocked ? t.errBlocked : t.emptySub;
+  return blocked;
 }
 
 /* ---------- battle log ---------- */
@@ -1668,7 +2243,7 @@ function renderArena(view, ranked, rankOf, total){
     el.noResTxt.textContent = t.noRes;
     el.emptyQ.textContent = q;
     el.emptyAddBtn.textContent = t.emptyAdd(q || '?');
-    el.emptySub.textContent = t.emptySub;
+    syncEmptyState(t);
     el.arenaTag.textContent = t.arenaZero;
     return;
   }
@@ -1684,10 +2259,11 @@ function renderArena(view, ranked, rankOf, total){
     const list = (view.length < state.artists.length ? view : popArtists()).slice(0, 12);
     let zhtml = '';
     for(const a of list){
-      const aliasOk = state.lang === 'ko' && a.alias && a.alias !== a.name;
+      const aliasNow = aliasFor(a);
+      const aliasOk = !!aliasNow && aliasNow !== a.name;
       zhtml += '<button type="button" class="ztile notranslate" translate="no" data-id="' + esc(a.id) + '" style="--bc:' + esc(a.color) + '" aria-label="' + esc(t.zeroAria(a.name)) + '">' +
         '<span class="ztop"><i class="sw" style="background:' + esc(a.color) + '"></i><span class="zn">' + esc(a.name) + '</span></span>' +
-        '<span class="zmeta">' + (aliasOk ? '<span class="za" translate="no">' + esc(a.alias) + '</span>' : '') + '<span class="zp" dir="ltr">+$1</span></span></button>';
+        '<span class="zmeta">' + (aliasOk ? '<span class="za" translate="no">' + esc(aliasNow) + '</span>' : '') + '<span class="zp" dir="ltr">+$1</span></span></button>';
     }
     el.zeroGrid.innerHTML = zhtml;
     el.arenaTag.textContent = t.zeroTag;
@@ -1802,11 +2378,12 @@ function renderBoard(view, ranked, rankOf, total){
       const share = total && v > 0 ? (v / total * 100).toFixed(1) + '%' : '—';
       const need = rank === 1 ? 0 : Math.max(1, leaderAmt - v + 1);
       const needTxt = zero ? esc(t.claimOne) : (rank === 1 ? esc(t.leading) : '+$' + need);
-      const aliasOk = state.lang === 'ko' && a.alias && a.alias !== a.name;
+      const aliasNow = aliasFor(a);
+      const aliasOk = !!aliasNow && aliasNow !== a.name;
       html += '<tr class="row" data-id="' + esc(a.id) + '" data-rank="' + rank + '">' +
         '<td class="rk">' + rank + '</td>' +
         '<td><div class="nm"><i class="sw" style="background:' + esc(a.color) + '"></i><div class="nz"><span class="nn notranslate" translate="no">' + esc(a.name) + '</span>' +
-        (aliasOk ? '<span class="al notranslate" translate="no">' + esc(a.alias) + '</span>' : '') +
+        (aliasOk ? '<span class="al notranslate" translate="no">' + esc(aliasNow) + '</span>' : '') +
         '</div>' + (a.live ? '<em class="lv">' + esc(t.liveTag) + '</em>' : '') + '</div></td>' +
         '<td class="r am">' + money(v) + '</td>' +
         '<td class="r sh">' + share + '</td>' +
@@ -1922,6 +2499,11 @@ function applyLang(){
   el.thNeed.textContent = t.thNeed;
   el.footSub.textContent = t.footSub;
   el.demoLine.textContent = t.demoLine;
+  el.flTerms.textContent = t.terms;
+  el.flPrivacy.textContent = t.privacy;
+  el.flRefund.textContent = t.refund;
+  el.flContact.textContent = t.contact;
+  el.footLinks.setAttribute('aria-label', t.legalAria);
   el.addBtn.textContent = t.addBtn;
   el.shareBtn.textContent = t.shareBtn;
   el.resetBtn.textContent = t.resetBtn;
@@ -1951,7 +2533,7 @@ function applyLang(){
   if(!el.emptyState.hidden){
     el.noResTxt.textContent = t.noRes;
     el.emptyAddBtn.textContent = t.emptyAdd(el.emptyQ.textContent || '?');
-    el.emptySub.textContent = t.emptySub;
+    syncEmptyState(t);
   }
   renderApiPanel();
 }
@@ -2029,14 +2611,18 @@ let newColor = PALETTE[0];
 let newCat = 'POP';
 
 function addCustomArtist(name, color, cat, isLive){
-  name = String(name).trim().replace(/\s+/g, ' ').slice(0, 40);
-  if(!name) return null;
+  const verdict = validateUserText(name, 'artist');
+  if(!verdict.ok){
+    if(verdict.code !== 'empty') showBlockedToast(T());
+    return null;
+  }
+  name = verdict.value;
   cancelLive();
   const id = 'c-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 1296).toString(36);
   const obj = { id: id, name: name, color: color, cat: cat, createdAt: Date.now() };
   if(isLive) obj.live = true;
   LS.set('goatwar.custom.' + id, JSON.stringify(obj));
-  const a = { id: id, name: name, alias: '', cat: cat, color: color, v: 0, added: 1, custom: true, live: !!isLive, seq: 200000 + obj.createdAt };
+  const a = { id: id, name: name, alias: '', aliasJa: '', aliasZh: '', cat: cat, color: color, v: 0, added: 1, custom: true, live: !!isLive, seq: 200000 + obj.createdAt };
   state.artists.push(a);
   state.byId.set(id, a);
   LS.set('goatwar.add.' + id, '1');
@@ -2174,8 +2760,12 @@ function cleanLiveItems(raw, present){
   const fresh = [];
   let presentCount = 0;
   for(const r of (raw || [])){
-    const name = String(r.name || '').trim().replace(/\s+/g, ' ').slice(0, 40);
-    if(!name) continue;
+    const rawName = String(r.name || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+    if(!rawName) continue;
+    /* safety check on every live API result — normal artist names always pass */
+    const nameVerdict = validateUserText(rawName, 'artist');
+    if(!nameVerdict.ok) continue;
+    const name = nameVerdict.value;
     const lk = name.toLowerCase();
     if(seen.has(lk)) continue;
     seen.add(lk);
@@ -2321,7 +2911,7 @@ function renderApiPanel(){
   const srcLabel = live.source === 'musicbrainz' ? t.apiSrcMb : t.apiSrcItunes;
   el.apiSrc.textContent = srcLabel;
   const present = liveNameSet();
-  const shown = (live.results || []).filter(function(r){ return !present.has(r.name.toLowerCase()); });
+  const shown = (live.results || []).filter(function(r){ return !present.has(r.name.toLowerCase()) && validateUserText(r.name, 'artist').ok; });
   live.shown = shown;
   if(!shown.length){
     el.apiNote.textContent = live.allPresent ? t.apiAllPresent : t.apiNone(live.query);
@@ -2352,7 +2942,9 @@ function addLiveArtist(item){
     render();
     return;
   }
-  addCustomArtist(item.name, item.color, item.cat, true);
+  const verdict = validateUserText(item.name, 'artist');
+  if(!verdict.ok){ showBlockedToast(T()); return; }
+  addCustomArtist(verdict.value, item.color, item.cat, true);
 }
 
 /* ---------- modals ---------- */
@@ -2412,6 +3004,7 @@ function openAddModal(prefill){
   newColor = PALETTE[Math.floor(Math.random() * PALETTE.length)];
   el.nameInput.value = prefill || '';
   el.addErr.textContent = '';
+  el.nameInput.classList.remove('bad');
   syncSwatches();
   updateCatSeg();
   el.addTitle.textContent = t.addTitle;
@@ -2421,11 +3014,22 @@ function openAddModal(prefill){
 
 function submitAdd(){
   const t = T();
-  const name = el.nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 40);
-  if(!name){ el.addErr.textContent = t.errName; return; }
+  const raw = el.nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 40);
+  if(!raw){ el.addErr.textContent = t.errName; return; }
+  const verdict = validateUserText(raw, 'artist');
+  if(!verdict.ok){
+    el.addErr.textContent = verdict.code === 'empty' ? t.errName : t.errBlocked;
+    if(verdict.code !== 'empty'){
+      el.nameInput.classList.add('bad');
+      showBlockedToast(t);
+    }
+    return;
+  }
+  const name = verdict.value;
   const dup = state.artists.some(function(a){ return a.name.toLowerCase() === name.toLowerCase(); });
   if(dup){ el.addErr.textContent = t.errDup; return; }
-  addCustomArtist(name, newColor, newCat);
+  const added = addCustomArtist(name, newColor, newCat);
+  if(!added){ el.addErr.textContent = t.errBlocked; el.nameInput.classList.add('bad'); return; }
   closeModal(el.addModal);
   Sound.tick();
 }
@@ -2725,17 +3329,26 @@ function bindEvents(){
     render();
   });
   el.emptyAddBtn.addEventListener('click', function(){
-    const name = state.q.trim().slice(0, 40);
-    if(!name) return;
+    const raw = state.q.trim().slice(0, 40);
+    if(!raw) return;
+    const verdict = validateUserText(raw, 'artist');
+    if(!verdict.ok){
+      if(verdict.code !== 'empty'){ showBlockedToast(T()); render(); }
+      return;
+    }
     const cat = state.filter !== 'ALL' ? state.filter : 'POP';
     const color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
-    addCustomArtist(name, color, cat);
+    addCustomArtist(verdict.value, color, cat);
   });
 
   el.addBtn.addEventListener('click', function(){ openAddModal(''); });
   el.addCancel.addEventListener('click', function(){ closeModal(el.addModal); });
   el.addConfirm.addEventListener('click', submitAdd);
   el.nameInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); submitAdd(); } });
+  el.nameInput.addEventListener('input', function(){
+    el.nameInput.classList.remove('bad');
+    if(el.addErr.textContent) el.addErr.textContent = '';
+  });
   el.addModal.addEventListener('click', function(e){ if(e.target === el.addModal) closeModal(el.addModal); });
 
   el.resetBtn.addEventListener('click', function(){ openModal(el.resetModal); });
@@ -2802,8 +3415,16 @@ if(state.q) el.q.value = state.q;
 render();
 if(state.q && state.q.trim().length >= 2) scheduleLive(state.q);
 
+// shared text-safety validator — also ready for the future 60-char cheer message at checkout
+window.validateUserText = validateUserText;
+window.ARTIST_WARS = window.ARTIST_WARS || {};
+window.ARTIST_WARS.validateUserText = validateUserText;
+window.ARTIST_WARS.validateArtistName = function(name){ return validateUserText(name, 'artist'); };
+/* ready for the future 60-character one-line cheer at checkout — same shared filter */
+window.ARTIST_WARS.validateCheer = function(message){ return validateUserText(message, 'cheer'); };
+
 // expose a tiny debug hook for verification (harmless)
-window.__goatwar = { state: state, render: render, vote: vote, liveSearch: fetchLive, live: live, setLang: setLang };
+window.__goatwar = { state: state, render: render, vote: vote, liveSearch: fetchLive, live: live, setLang: setLang, validateUserText: validateUserText, scanUserText: scanUserText };
 
 })();
 </script>
