@@ -255,6 +255,7 @@ button{font-family:inherit;touch-action:manipulation}
 .zero-title{margin:0;font:700 clamp(18px,3vw,25px)/1.2 var(--font-title);letter-spacing:-.01em;color:var(--accent)}
 .zero-sub{margin:3px 0 0;font:600 13.5px/1.4 var(--font-body);color:var(--ink-2)}
 .zero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.zero-grid.fill{flex:1 1 auto;grid-auto-rows:minmax(46px,1fr)}
 .ztile{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:46px;padding:6px 8px;border-radius:11px;border:1px solid var(--line-2);border-inline-start:5px solid var(--bc,var(--accent));background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;text-align:start;min-width:0;font-family:var(--font-body)}
 .ztile:active{transform:scale(.98);background:rgba(255,255,255,.12)}
 .ztile .ztop{display:flex;align-items:center;gap:6px;min-width:0}
@@ -2351,7 +2352,7 @@ const GLOBAL_SPOTLIGHT_NAMES = [
   'Fujii Kaze',        /* Japan */
   'Wizkid'             /* Nigeria / Africa */
 ];
-const ZERO_TILE_LIMIT = 12;
+const ZERO_TILE_LIMIT = 20;
 function spotlightArtists(){
   const byName = new Map();
   for(const a of state.artists){ if(!byName.has(a.name)) byName.set(a.name, a); }
@@ -2622,6 +2623,7 @@ function renderArena(view, ranked, rankOf, total){
         '<span class="zmeta">' + (aliasOk ? '<span class="za" translate="no">' + esc(aliasNow) + '</span>' : '') + '<span class="zp" dir="ltr">+$1</span></span></button>';
     }
     el.zeroGrid.innerHTML = zhtml;
+    el.zeroGrid.classList.toggle('fill', list.length >= ZERO_TILE_LIMIT);
     el.arenaTag.textContent = t.zeroTag;
     return;
   }
