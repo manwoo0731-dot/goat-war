@@ -1857,17 +1857,27 @@ const TEXT_GUARD = (function(){
       .replace(/[1!|]/g, 'i').replace(/0/g, 'o').replace(/[5$]/g, 's').replace(/7/g, 't');
   }
   function reEsc(t){ return String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  /* per-letter look-alikes: letters and digits stay inside the character class, so punctuation like "!"
+     remains a real word boundary ("fuck!" still matches) while "sh1t" / "b!tch" / "f*ck" also match */
+  const LEET_CLASS = { a: '4@', b: '8', e: '3', i: '1!|', l: '1|', o: '0', s: '5$', t: '7', u: '' };
+  /* stems where any English suffix is also profanity (fuck → fucking / fucker / Fuckemos …) */
+  const PREFIX_STEMS = { fuck:1, shit:1, bitch:1, cunt:1, whore:1, slut:1, nigger:1, nigga:1, faggot:1, asshole:1, porn:1, nazi:1, hitler:1, retard:1, motherfucker:1, bullshit:1, onlyfans:1, pornhub:1 };
+  function letterClass(ch, star){
+    const extra = LEET_CLASS[ch] || '';
+    return '[' + reEsc(ch + extra + (star ? '*' : '')) + ']';
+  }
   function buildLatinRe(words){
     const seen = {};
     const parts = [];
     words.forEach(function(w0){
-      const w = leet(fold(String(w0).toLowerCase()));
+      const w = fold(String(w0).toLowerCase()).replace(/[^a-z]/g, '');
       if(!w || seen[w] || w.length < 3) return;
       seen[w] = 1;
-      /* first + last letters must be literal; interior letters allow "*" as an obfuscation wildcard */
-      let core = '[' + reEsc(w.charAt(0)) + ']';
-      for(let i = 1; i < w.length - 1; i++) core += '[' + reEsc(w.charAt(i)) + '*]+';
-      core += '[' + reEsc(w.charAt(w.length - 1)) + ']';
+      /* first + last letters must be a real letter of that kind; interior letters allow "*" and repeats */
+      let core = letterClass(w.charAt(0), false);
+      for(let i = 1; i < w.length - 1; i++) core += letterClass(w.charAt(i), true) + '+';
+      core += letterClass(w.charAt(w.length - 1), false);
+      if(PREFIX_STEMS[w0]) core += '[a-z]*';
       parts.push('(?:^|[^a-z0-9])' + core + '(?:$|[^a-z0-9])');
     });
     return new RegExp(parts.join('|'));
@@ -1909,13 +1919,11 @@ function scanUserText(text){
   if(norm.indexOf('@') !== -1) return 'link';
   if(/\d{8,}/.test(folded.replace(/[\s\-().+]+/g, ''))) return 'link';
 
-  /* 2) Latin-script profanity / hate (word boundaries, leet + symbol folding) */
-  const flat = folded
-    .replace(/[4@]/g, 'a').replace(/8/g, 'b').replace(/3/g, 'e')
-    .replace(/[1!|]/g, 'i').replace(/0/g, 'o').replace(/[5$]/g, 's').replace(/7/g, 't');
+  /* 2) Latin-script profanity / hate (word boundaries + per-letter leet/wildcard classes) */
+  const flat = folded;
   if(TEXT_GUARD.LATIN_RE.test(flat)) return 'profanity';
   let compact = flat.replace(/[._\-'`~]+/g, '');
-  compact = compact.replace(/(?:^| )((?:[a-z0-9*] ){2,}[a-z0-9*])(?= |$)/g, function(m, run){ return ' ' + run.replace(/ /g, ''); });
+  compact = compact.replace(/(?:^| )((?:[a-z0-9*!|$@] ){2,}[a-z0-9*!|$@])(?= |$)/g, function(m, run){ return ' ' + run.replace(/ /g, ''); });
   if(TEXT_GUARD.LATIN_RE.test(compact)) return 'profanity';
 
   /* 3) Korean / Japanese / Chinese terms (spacing & punctuation bypass folded out) */
