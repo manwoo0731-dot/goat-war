@@ -2696,10 +2696,29 @@ function esc(s){
 }
 function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
 function amt(a){ return a.v + a.added; }
+/* URL slug for an artist name — accent-safe:
+     "Beyoncé" → beyonce · "Rosalía" → rosalia · "Sơn Tùng M-TP" → son-tung-m-tp · "Mỹ Tâm" → my-tam
+     "Måneskin" → maneskin · "ROSÉ" → rose · "Tiësto" → tiesto · "Michael Bublé" → michael-buble
+     "Frédéric Chopin" → frederic-chopin · "Ludwig Göransson" → ludwig-goransson
+   NFD-normalise FIRST and drop the combining diacritics, so accented letters keep their
+   base letter instead of being deleted (the old bug: Beyoncé → beyonc, ROSÉ → ros).
+   Non-Latin names (Hangul / CJK …) keep their letters, so ?artist=방탄소년단 works too. */
+const SLUG_LATIN_FOLD = { 'ß':'ss', 'æ':'ae', 'œ':'oe', 'ø':'o', 'ł':'l', 'đ':'d', 'ð':'d', 'þ':'th', 'ı':'i', 'ŋ':'n', 'ħ':'h', 'ŧ':'t' };
 function slug(name){
-  let s = String(name).toLowerCase().replace(/&/g,'and').replace(/\+/g,'plus').replace(/\$/g,'s');
-  s = s.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-  return s;
+  let s = String(name == null ? '' : name);
+  try{ s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC'); }
+  catch(e){ s = s.replace(/[\u0300-\u036f]/g, ''); }
+  s = s.replace(/[ßæœøłđðþıŋħŧÆŒØŁĐÐÞ]/g, function(c){ return SLUG_LATIN_FOLD[c.toLowerCase()] || c; });
+  s = s.toLowerCase().replace(/&/g,'and').replace(/\+/g,'plus').replace(/\$/g,'s');
+  try{ s = s.replace(/[^\p{L}\p{N}]+/gu, '-'); }
+  catch(e){ s = s.replace(/[^a-z0-9]+/g, '-'); }
+  return s.replace(/^-+|-+$/g, '');
+}
+/* the pre-2026-12-29 slug (accents deleted) — used ONLY to keep old shared links
+   like ?artist=beyonc or ?artist=ros working after the fix. */
+function slugLegacy(name){
+  let s = String(name == null ? '' : name).toLowerCase().replace(/&/g,'and').replace(/\+/g,'plus').replace(/\$/g,'s');
+  return s.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 }
 
 /* ============================================================
@@ -3996,7 +4015,13 @@ function resolveDeepLinkArtist(){
   let a = state.byId.get(v) || state.byId.get(low);
   if(!a){
     const sl = slug(v);
-    for(const x of state.artists){ if(x.id === sl || slug(x.name) === sl){ a = x; break; } }
+    for(const x of state.artists){
+      if(x.id === sl || slug(x.name) === sl){ a = x; break; }
+    }
+    /* old broken slugs (beyonc, rosal-a, ros, m-t-m …) still open the right artist */
+    if(!a){
+      for(const x of state.artists){ if(slugLegacy(x.name) === sl){ a = x; break; } }
+    }
   }
   if(!a){
     for(const x of state.artists){
@@ -5915,7 +5940,7 @@ window.ARTIST_WARS.validateArtistName = function(name){ return validateUserText(
 window.ARTIST_WARS.validateCheer = function(message){ return validateUserText(message, 'cheer'); };
 
 // expose a tiny debug hook for verification (harmless)
-window.__goatwar = { state: state, render: render, vote: vote, liveSearch: fetchLive, live: live, addLive: addLive, setLang: setLang, validateUserText: validateUserText, scanUserText: scanUserText, openArtistModal: openArtistModal, shareArtist: shareArtist, regionOf: regionOf, findPossibleDuplicate: findPossibleDuplicate, openAddModal: openAddModal, mergeLegacyDuplicates: mergeLegacyDuplicates, dupArtistKeys: dupArtistKeys, dupTypoClose: dupTypoClose, guessRegion: guessRegion, recordPioneer: recordPioneer, SEASON_END_ISO: SEASON_END_ISO, updateSeasonBadge: updateSeasonBadge };
+window.__goatwar = { state: state, slug: slug, slugLegacy: slugLegacy, resolveDeepLinkArtist: resolveDeepLinkArtist, render: render, vote: vote, liveSearch: fetchLive, live: live, addLive: addLive, setLang: setLang, validateUserText: validateUserText, scanUserText: scanUserText, openArtistModal: openArtistModal, shareArtist: shareArtist, regionOf: regionOf, findPossibleDuplicate: findPossibleDuplicate, openAddModal: openAddModal, mergeLegacyDuplicates: mergeLegacyDuplicates, dupArtistKeys: dupArtistKeys, dupTypoClose: dupTypoClose, guessRegion: guessRegion, recordPioneer: recordPioneer, SEASON_END_ISO: SEASON_END_ISO, updateSeasonBadge: updateSeasonBadge };
 window.ARTIST_WARS.SEASON_END_ISO = SEASON_END_ISO;
 
 })();
